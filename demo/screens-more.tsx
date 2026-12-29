@@ -148,7 +148,7 @@ export function Rooms() {
     <Page title="회의실" description="2026-12-29 (화)">
       <StatisticGrid label="오늘 회의실" lead><Statistic label="지금 빈 곳" value={2} unit="곳" description="남산 · 북악" /><Statistic label="오늘 예약" value={booked.length} unit="건" /><Statistic label="내 예약" value={booked.filter((b) => b.mine).length} unit="건" /></StatisticGrid>
       <Section title="시간표" actions={<Legend items={[{ label: '내 예약', color: 'blue' }, { label: '다른 예약', color: 'gray' }]} />}>
-        <Timetable label="12월 29일 회의실" rows={ROOMS} events={booked} from="09:00" to="18:00" step={30} onSlotClick={setSlot} onEventClick={(e) => toast(`${e.title} ${e.start} ~ ${e.end}`)} />
+        <Timetable label="12월 29일 회의실" date="2026-12-29" rows={ROOMS} events={booked} from="09:00" to="18:00" step={30} onSlotClick={setSlot} onEventClick={(e) => toast(`${e.title} ${e.start} ~ ${e.end}`)} />
       </Section>
       <Dialog open={slot !== null} onOpenChange={(next) => { if (!next) setSlot(null); }} size="s" title={`${room?.name ?? '회의실'} 잡기`} description={slot ? `${slot.start} ~ ${slot.end}` : undefined} footer={<><DialogClose>취소</DialogClose><Button onClick={save}>잡기</Button></>}>
         <Form><TextField label="회의 이름" value={title} onChange={(e) => setTitle(e.target.value)} /><NumberField label="인원" value={people} onValueChange={setPeople} min={1} max={12} unit="명" /></Form>

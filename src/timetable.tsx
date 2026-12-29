@@ -53,7 +53,7 @@ export function Timetable({ label, rows, events, from = '09:00', to = '18:00', s
   const [at, setAt] = useState('0,0');
   const seen = Boolean(date) && now.today === date && now.minutes !== null && now.minutes >= first && now.minutes <= last;
   const line = useRef<HTMLSpanElement>(null);
-  useEffect(() => { if (seen) line.current?.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [seen, narrow]);
+  useEffect(() => { if (seen) line.current?.scrollIntoView({ block: narrow ? 'center' : 'nearest', inline: 'center' }); }, [seen, narrow]);
 
   const hours = Array.from({ length: count }, (_, i) => first + i * step).filter((m) => m % 60 === 0);
   const read = (min: number) => D.toTime(min);

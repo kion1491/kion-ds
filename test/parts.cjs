@@ -42,7 +42,8 @@ const { launch, DEMO, axe, finish } = require('./browser.cjs');
       const p = await open('patterns/rooms'); const tt = p.locator('[data-kion=timetable]'); const n = await tt.getByRole('button', { name: /예약|회의|검토/ }).count(); const cell = tt.getByRole('button', { name: /비어 있음$/ }).first(); const name = await cell.getAttribute('aria-label'); await cell.click(); await p.waitForTimeout(300);
       const d = p.getByRole('dialog'); t('시간표: 빈 칸 → 시간이 채워진 창', (await d.innerText()).length > 0 && await d.isVisible(), name); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
       await cell.focus(); await p.keyboard.press('ArrowRight'); t('시간표: 화살표로 옮긴다', await p.evaluate(() => document.activeElement.getAttribute('aria-label')) !== name); t('시간표: 일정이 보인다', n > 0);
-      const m = await open('patterns/rooms', 390, 844); t('시간표: 휴대폰에서 넘치지 않는다', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const m = await open('patterns/rooms', 390, 844); await m.clock.setFixedTime(new Date('2026-12-29T16:10:00+09:00')); await m.reload(); await m.waitForTimeout(500); t('시간표: 휴대폰에서 지금 시각이 보이게 열린다', await m.locator('[data-kion=timetable] .bg-danger-1').first().evaluate((e) => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 40; }));
+      t('시간표: 휴대폰에서 넘치지 않는다', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }],
     ['저장 줄', async () => {
       for (const [w, h] of [[1440, 700], [390, 700]]) { const p = await open('patterns/product', w, h); const bar = p.locator('[data-kion=save-bar]'); const r = await bar.boundingBox(); t(`저장 줄 ${w}: 처음부터 아래에 보인다`, r && r.y + r.height <= h + 1 && r.y > h / 2, r); await p.evaluate(() => { scrollTo(0, 1e5); document.querySelector('main').scrollTop = 1e5; }); await p.waitForTimeout(200); const z = await bar.boundingBox(); t(`저장 줄 ${w}: 끝까지 내려도 보인다`, z.y + z.height <= h + 1, z); }
