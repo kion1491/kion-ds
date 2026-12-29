@@ -73,9 +73,8 @@ function Links({ label, links, path }: { label: string; links: Link[]; path: str
 function Nav({ path }: { path: string }) {
   return (
     <>
-      <a href={to('')} className="flex items-center gap-space-12 rounded-8 p-space-8 text-neutral-1 no-underline hover:bg-neutral-1-hover max-lg:hidden">
-        <span className="flex size-space-40 flex-none items-center justify-center rounded-8 bg-brand-1 text-inverse-1"><Mark className="w-space-28" /></span>
-        <span className="flex min-w-0 flex-col"><span className="text-body-bold">Kion DS</span><span className="truncate text-caption-regular text-neutral-3">{`v${version} · React · Tailwind`}</span></span>
+      <a href={to('')} className="flex min-w-0 flex-col rounded-8 p-space-8 text-neutral-1 no-underline hover:bg-neutral-1-hover max-lg:hidden">
+        <span className="text-body-bold">Kion DS</span><span className="truncate text-caption-regular text-neutral-3">{`v${version} · React · Tailwind`}</span>
       </a>
       <Accordion title="가이드"><Links label="가이드" links={GUIDE} path={path} /><div className="md:hidden"><List label="바깥 링크" padding="inset"><ListItem title="GitHub 저장소" href="https://github.com/kion1491/kion-ds" /></List></div></Accordion>
       <Accordion title="파운데이션"><Links label="파운데이션" links={FOUNDATIONS} path={path} /></Accordion>
