@@ -22,6 +22,8 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
         const link = side().locator(`a[href="${href}"]:visible`).first();
         if (w < 1024) await link.tap({ timeout: 3000 }); else await link.click({ timeout: 3000 });
         await p.waitForTimeout(w < 1024 ? 450 : 200);
+        // 느린 컴퓨터에서는 닫히는 데 더 걸린다 — 시간이 아니라 닫힌 것을 기다린다
+        await p.locator('[data-kion=nav-drawer]').waitFor({ state: 'detached', timeout: 5000 });
         const r = await look();
         if (r.h1 && r.h1 !== '없는 화면' && r.over <= 0 && r.hash === href && !(await p.locator('[data-kion=nav-drawer]').count())) ok++; else bad.push([href, r]);
       } catch (e) { bad.push([href, String(e).split('\n')[0]]); }
