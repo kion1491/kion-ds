@@ -1,0 +1,8 @@
+{
+  "gradient-ai-1": {"$value": "linear-gradient(90deg, {purple-500} 0%, {blue-400} 25%, {pink-300} 50%, {blue-400} 75%, {purple-500} 100%)", "$type": "gradient", "$description": "AI 검색창과 AI 입력창의 테두리에 사용합니다. 입력 중 흰색이 섞이며 흐르는 움직임은 입력창 컴포넌트에서 정합니다. 색 지점: purple/500 → blue/400 → pink/300 → blue/400 → purple/500."},
+  "gradient-ai-2": {"$value": "linear-gradient(90deg, {pink-300} 0%, {sky-300} 100%)", "$type": "gradient", "$description": "AI 결과 영역의 테두리에 사용합니다. 색 지점: pink/300 → sky/300."},
+  "gradient-brand-1": {"$value": "linear-gradient(90deg, {brand-500} 0%, {pink-600} 100%)", "$type": "gradient", "$description": "요금제 업그레이드 버튼처럼 흰 글자가 올라가는 브랜드 강조 면에 사용합니다. 흰 글자 대비를 지키려고 끝색을 pink/600으로 둡니다. 색 지점: brand/500 → pink/600."},
+  "gradient-brand-2": {"$value": "linear-gradient(90deg, {brand-500} 0%, {brand-400} 100%)", "$type": "gradient", "$description": "온보딩 체크리스트 카드처럼 흰 글자가 올라가는 브랜드 카드 면에 사용합니다. 색 지점: brand/500 → brand/400."},
+  "gradient-brand-3": {"$value": "linear-gradient(90deg, {brand-100} 0%, {pink-100} 100%)", "$type": "gradient", "$description": "강조하는 넓은 영역의 연한 배경에 사용합니다. 색 지점: brand/100 → pink/100."},
+  "gradient-brand-4": {"$value": "linear-gradient(90deg, {purple-050} 0%, {sky-050} 100%)", "$type": "gradient", "$description": "온보딩 쇼케이스처럼 넓은 영역의 연한 배경에 사용합니다. 색 지점: purple/050 → sky/050."}
+}

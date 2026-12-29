@@ -1,0 +1,27 @@
+{
+  "$description": "폭과 터치에 따라 바뀌는 크기. 적지 않은 토큰은 그대로다. tablet은 1024 미만, phone은 768 미만, touch는 손가락으로 쓰는 기기",
+  "tablet": {
+    "space-layout-margin": "24px",
+    "space-layout-section": "40px"
+  },
+  "phone": {
+    "space-layout-margin": "16px",
+    "space-layout-gutter": "16px",
+    "space-layout-top": "16px",
+    "space-layout-group": "16px",
+    "space-layout-section": "32px",
+    "space-layout-section-title": "12px",
+    "space-layout-fab": "16px",
+    "space-inset-container-m": "16px"
+  },
+  "touch": {
+    "size-control-xs": "32px",
+    "size-control-s": "36px",
+    "size-control-m": "40px",
+    "size-control-l": "48px",
+    "size-control-xl": "56px",
+    "size-list-m": "44px",
+    "size-list-l": "48px",
+    "size-layout-header": "56px"
+  }
+}

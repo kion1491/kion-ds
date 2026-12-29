@@ -1,0 +1,16 @@
+{
+  "size-layout-rail": {"$value": "64px", "$type": "dimension", "$description": "화면 맨 왼쪽, 서비스 아이콘이 있는 레일의 폭에 사용합니다."},
+  "size-layout-header": {"$value": "48px", "$type": "dimension", "$description": "화면 맨 위 헤더의 높이에 사용합니다. 안에 놓는 컨트롤은 m입니다."},
+  "size-layout-lnb": {"$value": "256px", "$type": "dimension", "$description": "서비스 안 메뉴(LNB)의 폭에 사용합니다. 안쪽 여백 16 + 내용 224 + 16입니다."},
+  "size-layout-panel-s": {"$value": "400px", "$type": "dimension", "$description": "목록을 보는 오른쪽 Panel의 폭에 사용합니다."},
+  "count-layout-columns": {"$value": "12", "$type": "number", "$description": "콘텐츠 영역의 컬럼 수에 사용합니다. 그리드 스타일 grid/web에 연결돼 있습니다."},
+  "space-layout-margin": {"$value": "{space-32}", "$type": "dimension", "$description": "콘텐츠 영역의 좌우 마진과 페이지 헤더의 좌우 여백에 사용합니다."},
+  "space-layout-gutter": {"$value": "{space-24}", "$type": "dimension", "$description": "컬럼 사이와 반복되는 아이템 사이에 사용합니다."},
+  "space-layout-top": {"$value": "{space-24}", "$type": "dimension", "$description": "헤더 아래에서 화면 첫 내용(페이지 헤더)까지의 여백에 사용합니다."},
+  "space-layout-group": {"$value": "{space-24}", "$type": "dimension", "$description": "제목 없이 나뉘는 그룹 사이와 페이지 헤더 아래에 사용합니다."},
+  "space-layout-section": {"$value": "{space-48}", "$type": "dimension", "$description": "제목(Heading 4)이 있는 1단 섹션의 위 여백에 사용합니다."},
+  "space-layout-section-title": {"$value": "{space-16}", "$type": "dimension", "$description": "섹션 제목(Heading 4) 아래에서 내용까지의 여백에 사용합니다."},
+  "size-layout-post": {"$value": "680px", "$type": "dimension", "$description": "글 · 업무이 보이는 폭에 사용합니다. 글 카드, 넓은 Panel, Dialog L이 함께 씁니다."},
+  "size-layout-panel-l": {"$value": "{size-layout-post}", "$type": "dimension", "$description": "글 · 업무 상세처럼 게시물을 읽고 고치는 넓은 Panel의 폭에 사용합니다. 값은 size/layout/post를 따릅니다."},
+  "space-layout-fab": {"$value": "{space-24}", "$type": "dimension", "$description": "Floating Button · Action Bar처럼 뜬 UI와 뜨는 영역 끝 사이, 같이 뜬 UI끼리 사이의 여백에 사용합니다."}
+}

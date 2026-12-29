@@ -1,0 +1,20 @@
+{
+  "font-sans": {"$value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'", "$type": "fontFamily", "$description": "기본 글꼴. 기기에 깔린 시스템 글꼴을 쓴다(Tailwind 4.3 기본값과 같다). 이 패키지는 글꼴 파일을 싣지 않는다. 프로젝트가 --font-sans를 정하면 모든 텍스트 스타일이 그 글꼴을 따른다."},
+  "font-weight-bold": {"$value": "700", "$type": "number", "$description": "700 · 제목, 본문 안 강조, 고른 Tab · Menu Item · 켜진 Chip · Segmented Control에서 고른 선택지, 카운트 숫자"},
+  "font-weight-medium": {"$value": "500", "$type": "number", "$description": "500 · 버튼 · 라벨 · Chip · Text Field 레이블"},
+  "font-weight-regular": {"$value": "400", "$type": "number", "$description": "400 · 본문 · 설명 · 메타 · 입력값"},
+  "font-size-28": {"$value": "28px", "$type": "dimension", "$description": "Heading 1 · 화면을 여는 가장 큰 글자. 제목은 한 화면에 하나"},
+  "font-size-24": {"$value": "24px", "$type": "dimension", "$description": "Heading 2 · 큰 영역을 여는 제목"},
+  "font-size-20": {"$value": "20px", "$type": "dimension", "$description": "Heading 3 · 화면 제목"},
+  "font-size-18": {"$value": "18px", "$type": "dimension", "$description": "Heading 4 · Dialog·영역 제목"},
+  "font-size-16": {"$value": "16px", "$type": "dimension", "$description": "Heading 5 · 카드 · Alert Dialog 제목"},
+  "font-size-14": {"$value": "14px", "$type": "dimension", "$description": "Body · 본문과 UI 기본"},
+  "font-size-12": {"$value": "12px", "$type": "dimension", "$description": "Caption · 곁들이는 정보(날짜·카운트·Chip)"},
+  "line-height-40": {"$value": "40px", "$type": "dimension", "$description": "font-size/28의 행간 · 고정값(Auto 아님)"},
+  "line-height-34": {"$value": "34px", "$type": "dimension", "$description": "font-size/24의 행간 · 고정값(Auto 아님)"},
+  "line-height-28": {"$value": "28px", "$type": "dimension", "$description": "font-size/20의 행간 · 고정값(Auto 아님)"},
+  "line-height-26": {"$value": "26px", "$type": "dimension", "$description": "font-size/18의 행간 · 고정값(Auto 아님)"},
+  "line-height-24": {"$value": "24px", "$type": "dimension", "$description": "font-size/16의 행간 · 고정값(Auto 아님)"},
+  "line-height-20": {"$value": "20px", "$type": "dimension", "$description": "font-size/14의 행간 · 고정값(Auto 아님)"},
+  "line-height-16": {"$value": "16px", "$type": "dimension", "$description": "font-size/12의 행간 · 고정값(Auto 아님)"}
+}

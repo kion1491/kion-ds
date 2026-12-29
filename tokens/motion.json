@@ -1,0 +1,4 @@
+{
+  "motion-duration-state": {"$value": "150ms", "$type": "duration", "$description": "Hover · Pressed 색, Checkbox · Radio · Toggle 값이 바뀌는 시간(ms)에 사용합니다. 웹에서만 쓰고, 앱은 OS를 따릅니다."},
+  "motion-easing-state": {"$value": "ease", "$type": "string", "$description": "Hover · Pressed 색, Checkbox · Radio · Toggle 값이 바뀌는 곡선입니다. 브라우저 기본 곡선 ease이고, 웹에서만 씁니다."}
+}

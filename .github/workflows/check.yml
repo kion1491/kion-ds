@@ -1,0 +1,19 @@
+name: 검사
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_call:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run demo:build
+      - run: npm run check
+      - name: 테스트 도구
+        run: npm i --no-save playwright axe-core && npx playwright install --with-deps chromium && npm run link
+      - run: npm test

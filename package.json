@@ -1,0 +1,84 @@
+{
+  "name": "kion-ds",
+  "version": "0.1.0",
+  "description": "React · Tailwind 4 디자인시스템 — 컴포넌트, 토큰, 다크 모드, 반응형, AI가 읽는 지침과 코드 검사기",
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "base-ui",
+    "components",
+    "dark-mode",
+    "ai"
+  ],
+  "author": "kion1491",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kion1491/kion-ds.git"
+  },
+  "homepage": "https://github.com/kion1491/kion-ds#readme",
+  "bugs": "https://github.com/kion1491/kion-ds/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "kion-check": "scripts/check.mjs"
+  },
+  "files": [
+    "dist",
+    "theme.css",
+    "docs",
+    "demo/screens.tsx",
+    "scripts/check.mjs",
+    "tokens/icons.json",
+    "CLAUDE.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "node scripts/build-theme.mjs && rm -rf dist && tsc",
+    "demo": "npm run link && npm run build && vite demo",
+    "link": "mkdir -p node_modules && ln -sfn .. node_modules/kion-ds",
+    "check": "node scripts/check.mjs demo --css demo/app.css && node scripts/contrast.mjs",
+    "brand": "node scripts/make-brand.mjs",
+    "demo:build": "npm run link && vite build demo",
+    "test": "node test/behavior.cjs && node test/modes.cjs && node test/action-bar.cjs && node test/catalog.cjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=1",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "tailwindcss": ">=4.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
