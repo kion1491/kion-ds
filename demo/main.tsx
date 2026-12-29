@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Code, Monitor, Moon, Sun } from 'lucide-react';
 import { Accordion, AppShell, EmptyState, IconButton, InfoTag, List, ListItem, Page, SegmentedControl, Toaster, useTheme } from 'kion-ds';
@@ -22,7 +22,7 @@ function arrive() {
   const el = name && [...document.querySelectorAll<HTMLElement>('#main [data-find]')].find((e) => e.dataset.find === name);
   const part = name && document.getElementById(name);
   if (part) { part.scrollIntoView({ block: 'start' }); return; }
-  if (!el) { document.getElementById('main')?.scrollTo(0, 0); return; }
+  if (!el) return;
   el.scrollIntoView({ block: 'center' });
   (el.closest('tr') ?? el).animate([{ backgroundColor: 'var(--background-color-brand-selected)' }, { backgroundColor: 'var(--background-color-brand-selected)' }, { backgroundColor: 'transparent' }], 2400);
 }
@@ -92,6 +92,8 @@ function Nav({ path }: { path: string }) {
 function App() {
   const path = usePath();
   const { theme, setTheme } = useTheme();
+  // 화면이 스스로 여는 자리(시간표의 지금 · 대화의 맨 아래)보다 먼저 맨 위로 되돌린다
+  useLayoutEffect(() => { document.getElementById('main')?.scrollTo(0, 0); }, [path]);
   useEffect(() => { const go = () => requestAnimationFrame(arrive); go(); addEventListener('hashchange', go); return () => removeEventListener('hashchange', go); }, [path]);
   return (
     <AppShell
