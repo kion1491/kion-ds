@@ -1,12 +1,12 @@
 // 컴포넌트 동작 · 키보드 · 접근성
 // 'label-content-name-mismatch'는 끈다 — "1쪽"처럼 이름에 글자를 더한 것을 틀렸다고 본다. 밝은 화면의 색 대비는 알고 있는 값이라 알리기만 한다
-const { launch, DEMO, axe, finish } = require('./browser.cjs');
+const { launch, ALL, axe, finish } = require('./browser.cjs');
 (async()=>{const b=await launch();const c=await b.newContext({viewport:{width:1440,height:900}});const p=await c.newPage();
 const errs=[];p.on('console',m=>['error','warning'].includes(m.type())&&errs.push(m.text().slice(0,300)));p.on('pageerror',e=>errs.push('PAGE '+e.message));
 let ok=0,bad=0;const t=(n,v,x='')=>{v?ok++:bad++;console.log(v?'ok  ':'FAIL',n,x);};
 const S=n=>p.locator(`section[id="${n}"]`);const K=k=>p.keyboard.press(k);const W=ms=>p.waitForTimeout(ms);
 const act=()=>p.evaluate(()=>{const a=document.activeElement;return a.getAttribute('aria-label')||a.textContent.slice(0,40)});
-const url=DEMO;await p.goto(url);
+const url=ALL;await p.goto(url);
 const run=async(n,f)=>{try{await f();}catch(e){bad++;console.log('FAIL',n,'예외',e.message.split('\n')[0].slice(0,220));await p.keyboard.press('Escape');}};
 // 토스트
 await run('toast',async()=>{const s=S('Toast');await s.getByRole('button',{name:'성공'}).click();await W(200);const T=p.locator('[data-kion=toast]:visible');t('토스트 뜸',await T.count()===1);await s.getByRole('button',{name:'오류'}).click();await W(400);t('하나만 보임',await T.count()===1,await T.allInnerTexts());await p.mouse.move(5,500);await W(4300);t('4초 뒤 사라짐',await T.count()===0);

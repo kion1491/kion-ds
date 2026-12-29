@@ -1,19 +1,46 @@
-// 카탈로그의 모든 메뉴와 예시 화면이 열린다
-const { launch, DEMO, axe, finish } = require('./browser.cjs');
-(async()=>{let fail=0;const b=await launch();
-for(const[n,w,h]of[['desktop',1440,844],['phone',390,844]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<500,isMobile:w<500});const p=await c.newPage();const errs=[],net=[];
-p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>['error','warning'].includes(m.type())&&errs.push(m.text()));p.on('request',r=>/^https?:/.test(r.url())&&net.push(r.url()));
-await p.goto(DEMO);await p.waitForTimeout(600);
-const src=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../demo/main.tsx'),'utf8');const parts=eval(src.match(/const PARTS = (\[.*?\]);/s)[1]);
-let ok=0;const bad=[];
-for(const x of parts){try{
- if(w<500){await p.locator('header').getByRole('button',{name:'메뉴 열기'}).tap({timeout:3000});await p.waitForTimeout(400)}
- await p.locator(w<500?'[role=dialog]':'nav,aside').getByText(x,{exact:true}).first().click({timeout:3000});await p.waitForTimeout(w<500?500:250);
- const r=await p.evaluate(id=>{const e=document.getElementById(id);if(!e)return null;const b=e.getBoundingClientRect();return{y:b.y,h:b.height,vh:innerHeight,dlg:!!document.querySelector('[role=dialog]')}},x);
- (r&&r.h>20&&r.y<r.vh&&r.y+r.h>0)?ok++:bad.push([x,r])}catch(e){bad.push([x,String(e).split('\n')[0]])}}
-console.log(n,'메뉴',ok+'/'+parts.length,JSON.stringify(bad));
-for(const s of['업무','대시보드','일정','설정']){await p.evaluate(s=>location.hash=s,s);await p.waitForTimeout(300);console.log(' ',s,await p.locator('h1').first().innerText(),await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth))}
-await p.evaluate(()=>location.hash='');await p.waitForTimeout(300);
-for(const i of[1,2,0]){await p.locator('header').getByRole('radio').nth(i).click({timeout:3000}).catch(async()=>{let fail=0;await p.locator('header [data-kion=segmented-control] button').nth(i).click({timeout:3000}).catch(e=>errs.push('mode '+i))});await p.waitForTimeout(150);console.log('  모드',i,await p.evaluate(()=>document.documentElement.dataset.theme+' '+getComputedStyle(document.body).backgroundColor))}
-fail+=bad.length+errs.length+net.length;console.log('  오류',errs.length,errs.slice(0,3),'외부 요청',[...new Set(net)].slice(0,5))}
-await b.close();finish('catalog',fail)})()
+// 문서 사이트의 모든 메뉴가 열린다 — 왼쪽 메뉴의 링크를 하나씩 누르고, 제목 · 가로 넘침 · 콘솔 오류 · 외부 요청을 본다
+const { launch, DEMO, finish } = require('./browser.cjs');
+const parts = require('../demo/components.json');
+(async () => {
+  let fail = 0; const b = await launch();
+  for (const [n, w, h] of [['desktop', 1440, 844], ['wide', 2560, 1200], ['phone', 390, 844]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }); const p = await c.newPage(); const errs = [], net = [], bad = [];
+    p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push(m.text())); p.on('request', (r) => /^https?:/.test(r.url()) && net.push(r.url()));
+    await p.goto(DEMO); await p.waitForTimeout(500);
+    const look = () => p.evaluate(() => ({ h1: document.querySelector('h1')?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth, hash: decodeURIComponent(location.hash) }));
+    // 헤더의 큰 갈래
+    if (w >= 1024) for (const m of ['파운데이션', '컴포넌트', '패턴', '규칙']) { await p.locator('header nav').getByRole('link', { name: m, exact: true }).click(); await p.waitForTimeout(150); const r = await look(); if (r.h1 !== m || r.over > 0) bad.push(['헤더', m, r]); }
+    // 왼쪽 메뉴(좁으면 서랍)의 모든 링크
+    const open = async () => { if (w < 1024) { await p.locator('header').getByRole('button', { name: '메뉴 열기' }).tap(); await p.waitForTimeout(350); } };
+    const side = () => p.locator(w < 1024 ? '[data-kion=nav-drawer] nav[aria-label="메뉴"]' : '[data-kion=app-shell] > div > nav');
+    await open(); const hrefs = await side().locator('a[href^="#/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href'))); if (w < 1024) await p.keyboard.press('Escape');
+    let ok = 0;
+    for (const href of hrefs) {
+      try {
+        await open();
+        const link = side().locator(`a[href="${href}"]`).first();
+        if (w < 1024) await link.tap({ timeout: 3000 }); else await link.click({ timeout: 3000 });
+        await p.waitForTimeout(w < 1024 ? 450 : 200);
+        const r = await look();
+        if (r.h1 && r.h1 !== '없는 화면' && r.over <= 0 && r.hash === href && !(await p.locator('[data-kion=nav-drawer]').count())) ok++; else bad.push([href, r]);
+      } catch (e) { bad.push([href, String(e).split('\n')[0]]); }
+    }
+    console.log(n, '메뉴', `${ok}/${hrefs.length}`, JSON.stringify(bad));
+    if (hrefs.length < parts.length + 15) bad.push(['메뉴 수', hrefs.length]);
+    // 넓은 모니터에서 틀이 1840에 멈춘다
+    if (w > 1840) { const box = await p.evaluate(() => { const r = (s) => { const x = document.querySelector(s).getBoundingClientRect(); return [Math.round(x.left), Math.round(x.width)]; }; return { header: r('header > div'), page: r('main > div') }; }); const good = box.header[1] === 1840 && box.header[0] === (w - 1840) / 2 && box.page[0] + box.page[1] <= box.header[0] + 1840; if (!good) bad.push(['폭 제한', box]); console.log('  폭 제한', JSON.stringify(box)); }
+    // 한 화면에 모두 — 컴포넌트 묶음이 다 있다
+    await p.evaluate(() => { location.hash = '/components/all'; }); await p.waitForTimeout(500);
+    const missing = await p.evaluate((ids) => ids.filter((id) => !document.getElementById(id)), parts.map((x) => x.title)); if (missing.length) bad.push(['빠진 예시', missing]);
+    // 예전 주소
+    for (const s of ['업무', '대시보드', '일정', '설정']) { await p.evaluate((s) => { location.hash = s; }, s); await p.waitForTimeout(250); const r = await look(); if (!r.h1 || r.h1 === '없는 화면' || r.over > 0) bad.push([s, r]); }
+    // 모드
+    await p.evaluate(() => { location.hash = '/'; }); await p.waitForTimeout(250);
+    for (const [name, want] of [['어둡게', 'dark'], ['밝게', 'light']]) { await p.locator('header').getByRole('radio', { name }).click({ timeout: 3000 }); await p.waitForTimeout(150); const now = await p.evaluate(() => document.documentElement.dataset.theme); if (now !== want) bad.push(['모드', name, now]); }
+    // 프롬프트 복사 버튼
+    if (!(await p.getByRole('button', { name: '프롬프트 복사' }).count())) bad.push(['시작하기에 프롬프트가 없다']);
+    fail += bad.length + errs.length + net.length; console.log('  남은 문제', JSON.stringify(bad), '오류', errs.length, errs.slice(0, 3), '외부 요청', [...new Set(net)].slice(0, 5));
+    await c.close();
+  }
+  await b.close(); finish('catalog', fail);
+})();

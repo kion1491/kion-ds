@@ -283,5 +283,7 @@ ${table('둥글기 · 그림자', '클래스', all.filter((t) => /^radius-\d/.te
 const icons = read('icons');
 const map = Object.entries(icons).filter(([k]) => !k.startsWith('$'));
 const iconDoc = readFileSync(new URL('docs/icons.md', ROOT), 'utf8');
+// 문서 사이트의 아이콘 표 — 이름표의 아이콘만 가져온다
+writeFileSync(new URL('demo/icons.gen.ts', ROOT), `// tokens/icons.json에서 만들어진다 — 손으로 고치지 않는다\nimport { ${map.map(([n]) => n).join(', ')} } from 'lucide-react';\nexport const ICONS = [${map.map(([n, use]) => `[${JSON.stringify(n)}, ${n}, ${JSON.stringify(use)}]`).join(', ')}] as const;\n`);
 writeFileSync(new URL('docs/icons.md', ROOT), iconDoc.replace(/<!-- 이름표 시작 -->[\s\S]*<!-- 이름표 끝 -->/, `<!-- 이름표 시작 -->\n| 뜻 | 이름 |\n|---|---|\n${map.map(([n, use]) => `| ${use} | \`${n}\` |`).join('\n')}\n<!-- 이름표 끝 -->`));
 console.log(`테마 ${theme.length} · 텍스트 스타일 ${textStyles.length}`);

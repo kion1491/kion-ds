@@ -163,6 +163,7 @@
 | `size-layout-rail` | 64px · 화면 맨 왼쪽, 서비스 아이콘이 있는 레일의 폭에 사용합니다. |
 | `size-layout-header` | 48px (터치 56px) · 화면 맨 위 헤더의 높이에 사용합니다. 안에 놓는 컨트롤은 m입니다. |
 | `size-layout-lnb` | 256px · 서비스 안 메뉴(LNB)의 폭에 사용합니다. 안쪽 여백 16 + 내용 224 + 16입니다. |
+| `size-layout-max` | 1840px · 넓은 모니터에서 화면 틀(헤더 안 · 메뉴 · 본문)이 멈추는 폭에 사용합니다. AppShell width="max"가 씁니다. |
 | `size-layout-panel-s` | 400px · 목록을 보는 오른쪽 Panel의 폭에 사용합니다. |
 | `space-layout-margin` | 32px (태블릿 24px · 휴대폰 16px) · 콘텐츠 영역의 좌우 마진과 페이지 헤더의 좌우 여백에 사용합니다. |
 | `space-layout-gutter` | 24px (태블릿 24px · 휴대폰 16px) · 컬럼 사이와 반복되는 아이템 사이에 사용합니다. |

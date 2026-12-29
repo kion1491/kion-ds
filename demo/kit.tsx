@@ -1,6 +1,12 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
+
+/** 예시 묶음 가운데 하나만 보인다 — 컴포넌트 페이지가 쓴다 */
+export const Only = createContext<string | null>(null);
 
 export function Section({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+  const only = useContext(Only);
+  if (only && only !== title) return null;
+  if (only) return <section id={title} className="flex flex-col gap-space-24">{children}</section>;
   return (
     <section id={title} className="scroll-mt-space-24 border-t border-neutral-2 pt-space-32">
       <h2 className="text-heading-4-bold">{title}</h2>

@@ -54,7 +54,7 @@
     "link": "mkdir -p node_modules && ln -sfn .. node_modules/kion-ds",
     "check": "node scripts/check.mjs demo --css demo/app.css && node scripts/contrast.mjs",
     "brand": "node scripts/make-brand.mjs",
-    "demo:build": "npm run link && vite build demo",
+    "demo:build": "npm run link && vite build demo && cp -r docs CLAUDE.md demo-dist/",
     "test": "node test/behavior.cjs && node test/modes.cjs && node test/action-bar.cjs && node test/catalog.cjs"
   },
   "dependencies": {

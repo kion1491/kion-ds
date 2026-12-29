@@ -2,17 +2,27 @@
 
 Tailwind 4 · Base UI · Lucide로 만든 React 디자인시스템. 밝은 · 어두운 화면과 휴대폰부터 데스크톱까지 지원한다.
 
-**[카탈로그 보기](https://kion1491.github.io/kion-ds/)** — 모든 컴포넌트와 예시 화면. main이 바뀌면 저절로 새로 올라간다.
+**[문서 사이트 보기](https://kion1491.github.io/kion-ds/)** — 시작하기 · 파운데이션 · 컴포넌트 · 패턴 · 규칙. main이 바뀌면 저절로 새로 올라간다.
 
-## 쓰기
+## 시작하기
 
-React 19 · Tailwind 4 프로젝트에서 쓴다.
+React 19 · Tailwind 4 프로젝트에서 쓴다. **AI 도구에 맡기는 것이 가장 빠르다.** 쓸 폴더를 Claude Code · Codex 같은 도구로 열고 아래를 그대로 붙여 넣는다.
+
+```text
+Kion DS(npm 패키지 kion-ds)를 이 폴더에서 쓸 수 있게 준비해 줘.
+
+1. 먼저 https://kion1491.github.io/kion-ds/docs/start.md 를 읽어 줘.
+2. 그 문서에 적힌 순서를 처음부터 끝까지 그대로 따라 줘. 문서에 없는 것은 지어내지 말고 나에게 물어봐 줘.
+3. 주소를 열 수 없으면 설치하는 척하지 말고 그렇다고 알려 줘.
+```
+
+설치 뒤에는 "○○ 화면 만들어 줘"라고 말하면 된다. AI가 따르는 순서의 원본은 [`docs/start.md`](docs/start.md)다.
+
+### 직접 하려면
 
 ```bash
 npm i kion-ds lucide-react
 ```
-
-npm에 올라가기 전이거나 아직 나오지 않은 수정을 먼저 쓰려면 깃허브에서 바로 설치한다: `npm i github:kion1491/kion-ds lucide-react`
 
 ```css
 /* 전역 CSS — 이 순서대로 */
@@ -25,20 +35,22 @@ npm에 올라가기 전이거나 아직 나오지 않은 수정을 먼저 쓰려
 앱의 가장 바깥에 한 번 둔다:
 
 ```tsx
-// Next.js는 app/layout.tsx, Vite는 index.html의 <html data-theme="light">와 main.tsx
+// Next.js는 app/layout.tsx. Vite는 docs/start.md의 4번을 본다
 <html lang="ko" suppressHydrationWarning>
   <head><ThemeScript defaultTheme="system" /></head>   {/* 밝은 · 어두운 화면. 없으면 늘 밝다 */}
   <body>{children}<Toaster /></body>
 </html>
 ```
 
-프로젝트의 `CLAUDE.md`에 한 줄 더한다:
+프로젝트의 `CLAUDE.md`와 `AGENTS.md`에 한 줄 더한다:
 
 ```md
 UI를 만들거나 고칠 때는 먼저 `node_modules/kion-ds/CLAUDE.md`를 읽는다. 문서 경로는 그 폴더 기준이다.
 ```
 
 검사: `npx kion-check src --css src/app.css` (`--json`이면 위반 수를 셀 수 있다)
+
+아직 나오지 않은 수정을 먼저 쓰려면 깃허브에서 바로 설치한다: `npm i github:kion1491/kion-ds lucide-react`
 
 ## 고치기
 
@@ -69,7 +81,10 @@ npm run demo:build && npm test
 |---|---|
 | `tokens/` | 토큰 원본. `color-role.json` 밝은 화면 · `color-dark.json` 어두운 화면 · `responsive.json` 폭과 터치 · `icons.json` 아이콘 이름표 |
 | `src/` | 컴포넌트 |
-| `CLAUDE.md` · `docs/` | AI와 사람이 읽는 지침 |
+| `CLAUDE.md` | AI가 가장 먼저 읽는 길 안내와 철칙 |
+| `docs/` | 주제마다 한 파일 — 시작하기(`start`) · 배치 · 색 · 글자 · 모양 · 아이콘 · 토큰 · 패턴 · 화면 규칙 · 검사기 |
+| `docs/components/` | 컴포넌트마다 한 파일 — 언제 쓰나 · 쓰는 법 · 규칙 |
+| `demo/` | 문서 사이트. 지침 파일을 그대로 읽어 보여 준다 |
 | `demo/screens.tsx` | 완성된 화면 예. 패키지에 함께 실린다 |
 | `scripts/check.mjs` | 화면 코드 검사 |
 | `test/` | 동작 · 키보드 · 접근성 · 모드 · 휴대폰 테스트 |
