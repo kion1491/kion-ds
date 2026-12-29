@@ -8,11 +8,11 @@ import { fieldBox, FieldFrame, INPUT, setNativeValue, type FieldFrameProps, type
 
 type Native<T extends 'input' | 'textarea'> = Omit<ComponentProps<T>, keyof FieldFrameProps | 'size' | 'children' | 'readOnly' | 'aria-label' | 'aria-invalid' | 'ref'>;
 
-/** 오른쪽 끝 버튼은 m · l에만 있고, 지우기와 다른 버튼을 함께 두지 않는다 */
+/** 오른쪽 끝 버튼은 m부터 있고, 지우기와 다른 버튼을 함께 두지 않는다 */
 type End =
-  | { size?: 's' | 'm' | 'l'; clearable?: false; trailing?: undefined }
-  | { size?: 'm' | 'l'; /** 값이 있을 때 지우기 ×를 보인다 */ clearable: true; trailing?: undefined }
-  | { size?: 'm' | 'l'; clearable?: false; /** 오른쪽 끝의 IconButton 하나(비밀번호 보기 등) */ trailing: ReactElement };
+  | { size?: FieldSize; clearable?: false; trailing?: undefined }
+  | { size?: 'm' | 'l' | 'xl'; /** 값이 있을 때 지우기 ×를 보인다 */ clearable: true; trailing?: undefined }
+  | { size?: 'm' | 'l' | 'xl'; clearable?: false; /** 오른쪽 끝의 IconButton 하나(비밀번호 보기 등) */ trailing: ReactElement };
 
 export type TextFieldProps = Native<'input'> & FieldFrameProps & End & {
   /** 입력 예. 적지 않으면 "레이블 입력" */
@@ -24,6 +24,7 @@ export type TextFieldProps = Native<'input'> & FieldFrameProps & End & {
   ref?: Ref<HTMLInputElement>;
 };
 
+/** 한 줄 글을 받는 필드 */
 export function TextField({ label, hideLabel, labelPosition, optional, help, error, success, disabled, name, className, placeholder = `${label} 입력`, icon, size = 'm', clearable, trailing, showCount, ref, onChange, ...input }: TextFieldProps) {
   const [typed, setTyped] = useState(String(input.defaultValue ?? ''));
   const length = String(input.value ?? typed).length;

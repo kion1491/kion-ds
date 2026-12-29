@@ -12,10 +12,10 @@ import { FOCUS, type Color } from './styles.js';
 
 const Ctx = createContext<{ multiple: boolean; size: 's' | 'm' }>({ multiple: false, size: 's' });
 
-type Base = { /** 무엇을 고르는지 */ label: string; size?: 's' | 'm'; disabled?: boolean; children: ReactNode; className?: string };
+type ChipBase = { /** 무엇을 고르는지 */ label: string; size?: 's' | 'm'; disabled?: boolean; children: ReactNode; className?: string };
 export type ChipGroupProps =
-  | (Base & { multiple?: false; value?: string; defaultValue?: string; onValueChange?: (value: string) => void })
-  | (Base & { /** 여럿 고르기 */ multiple: true; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void });
+  | (ChipBase & { multiple?: false; value?: string; defaultValue?: string; onValueChange?: (value: string) => void })
+  | (ChipBase & { /** 여럿 고르기 */ multiple: true; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void });
 
 /** 조건을 눌러 고르는 줄 */
 export function ChipGroup(props: ChipGroupProps) {
@@ -28,6 +28,7 @@ export function ChipGroup(props: ChipGroupProps) {
 
 export type ChipProps = { value: string; children: string; count?: number; icon?: ReactElement; disabled?: boolean };
 
+/** ChipGroup 안의 하나 */
 export function Chip({ value, children, count, icon, disabled }: ChipProps) {
   const { multiple, size } = useContext(Ctx);
   const m = size === 'm';
@@ -49,11 +50,11 @@ export function Chip({ value, children, count, icon, disabled }: ChipProps) {
     : <Radio.Root data-kion="chip" value={value} disabled={disabled} className={className}>{inner}</Radio.Root>;
 }
 
-const HOLD = 'inline-flex max-w-full flex-none items-center rounded-4 bg-neutral-3 pe-space-4 align-middle text-neutral-1 outline-1 outline-transparent hover:bg-neutral-3-hover has-[>:first-child:focus-visible]:shadow-focus has-disabled:pointer-events-none has-disabled:bg-neutral-disabled has-disabled:text-neutral-disabled';
+const HOLD = 'inline-flex max-w-full flex-none items-center rounded-4 bg-neutral-3 pe-space-2 align-middle text-neutral-1 outline-1 outline-transparent hover:bg-neutral-3-hover has-[>:first-child:focus-visible]:shadow-focus has-disabled:pointer-events-none has-disabled:bg-neutral-disabled has-disabled:text-neutral-disabled';
 const BODY = 'inline-flex h-full min-w-0 items-center rounded-[inherit] text-left whitespace-nowrap outline-none enabled:cursor-pointer';
 
 function Remove({ name, onRemove, disabled, size }: { name: string; onRemove: () => void; disabled?: boolean; size: 's' | 'm' }) {
-  return <button type="button" disabled={disabled} aria-label={`${name} 지우기`} onClick={onRemove} className={cn('flex-none cursor-pointer rounded-4 text-neutral-2 disabled:text-neutral-disabled', FOCUS, size === 'm' ? '[&>svg]:size-space-16' : '[&>svg]:size-space-12')}><X /></button>;
+  return <button type="button" disabled={disabled} aria-label={`${name} 지우기`} onClick={onRemove} className={cn('inline-flex size-space-24 flex-none cursor-pointer items-center justify-center rounded-4 text-neutral-2 hover:bg-neutral-3-pressed disabled:text-neutral-disabled', FOCUS, size === 'm' ? '[&>svg]:size-space-16' : '[&>svg]:size-space-12')}><X /></button>;
 }
 
 export type InputChipProps = {
@@ -75,7 +76,7 @@ export function InputChip({ label, value, dot, onClick, onRemove, size = 's', di
   const m = size === 'm';
   return (
     <span data-kion="input-chip" className={cn(HOLD, m ? 'h-size-control-m' : 'h-size-control-s', className)}>
-      <button type="button" disabled={disabled} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Backspace' || e.key === 'Delete') onRemove(); }} className={cn(BODY, 'gap-space-4', m ? 'pe-space-gap-icon-m ps-space-12 text-body-medium' : 'pe-space-gap-icon-s ps-space-8 text-caption-medium')}>
+      <button type="button" disabled={disabled} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Backspace' || e.key === 'Delete') onRemove(); }} className={cn(BODY, 'gap-space-4', m ? 'pe-space-4 ps-space-12 text-body-medium' : 'pe-space-2 ps-space-8 text-caption-medium')}>
         {dot && <Dot color={dot} />}
         {label && <span className={cn('flex-none', m ? 'text-body-bold' : 'text-caption-bold')}>{label}</span>}
         <span className="min-w-0 truncate">{value}</span>
@@ -89,7 +90,7 @@ export function InputChip({ label, value, dot, onClick, onRemove, size = 's', di
 export function AvatarChip({ name, src, onClick, onRemove, disabled, className }: { name: string; src?: string; onClick?: () => void; onRemove: () => void; disabled?: boolean; className?: string }) {
   return (
     <span data-kion="avatar-chip" className={cn(HOLD, 'h-size-control-m', className)}>
-      <button type="button" disabled={disabled} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Backspace' || e.key === 'Delete') onRemove(); }} className={cn(BODY, 'gap-space-gap-icon-m pe-space-gap-icon-m ps-space-4 text-body-medium')}>
+      <button type="button" disabled={disabled} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Backspace' || e.key === 'Delete') onRemove(); }} className={cn(BODY, 'gap-space-gap-icon-m pe-space-4 ps-space-4 text-body-medium')}>
         <Avatar src={src} size="s" />
         <span className="min-w-0 truncate">{name}</span>
       </button>

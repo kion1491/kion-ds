@@ -8,8 +8,8 @@
 | 하려는 일 | 쓰는 것 |
 |---|---|
 | 한 자리에서 다른 내용으로 | `Tabs` · `TabList` · `Tab` · `TabPanel` |
-| 같은 내용을 보는 방식 | `SegmentedControl`(`checkbox.md`) |
-| 서비스의 큰 갈래 | `AppShell`의 `menu`(`../layout.md`) |
+| 같은 내용을 보는 방식 | `SegmentedControl`(`segmented-control.md`) |
+| 서비스의 큰 갈래 | `AppShell`의 `menu`(`app-shell.md`) |
 
 ## 쓰는 법
 

@@ -27,6 +27,7 @@ export function RadioGroup({ label, hideLabel, optional, help, error, className,
 
 export type RadioProps = { value: string; children: ReactNode; size?: 'm' | 'l'; disabled?: boolean; className?: string };
 
+/** RadioGroup 안의 하나 */
 export function Radio({ value, children, size = 'm', disabled, className }: RadioProps) {
   const l = size === 'l';
   return (

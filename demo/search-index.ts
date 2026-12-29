@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 import { ICONS } from './icons.gen';
 import { doc, plain } from './md';
 import { FOUNDATIONS, GUIDE, PARTS, PATTERNS, RULES, to } from './routes';
-import { ICON_WORDS, LAYOUT, PAGE_WORDS, WORDS } from './search-words';
+import { ICON_WORDS, PAGE_WORDS, WORDS } from './search-words';
 
 export const KINDS = [['page', '페이지'], ['component', '컴포넌트'], ['token', '토큰'], ['icon', '아이콘'], ['rule', '규칙']] as const;
 export type Kind = (typeof KINDS)[number][0];
@@ -24,8 +24,7 @@ function build(): Hit[] {
     for (const l of links) out.push({ kind: 'page', name: l.title, tag: group, href: to(l.path), words: PAGE_WORDS[l.path] ?? '' });
   for (const [path, title, file] of DOCS) for (const m of doc(file).matchAll(/^#{2,3} (.+)$/gm)) out.push({ kind: 'page', name: plain(m[1]), tag: title, href: at(path, m[1]), words: '' });
   // 컴포넌트
-  for (const p of PARTS) for (const n of p.names) out.push({ kind: 'component', name: n, ko: WORDS[n]?.split(' | ')[0], desc: p.summary, tag: p.title === n ? p.group : p.title, href: to(`components/${p.slug}`), words: (WORDS[n] ?? '').replace(' | ', ' ') });
-  for (const n of LAYOUT) out.push({ kind: 'component', name: n, ko: WORDS[n]?.split(' | ')[0], tag: '배치', href: to('foundations/layout'), words: WORDS[n].replace(' | ', ' ') });
+  for (const p of PARTS) for (const n of p.names) out.push({ kind: 'component', name: n, ko: WORDS[n]?.split(' | ')[0] ?? (p.title.replace(/ /g, '') === n ? p.ko : undefined), desc: p.summary, tag: p.title === n ? p.group : p.title, href: to(`components/${p.slug}`), words: (WORDS[n] ?? '').replace(' | ', ' ') });
   // 토큰 — 값은 지금 모드의 것을 읽는다
   const css = getComputedStyle(document.documentElement);
   const sizes = new Map(rows(doc('docs/typography.md')).filter((r) => /^`text-.*-\*`$/.test(r[0])).map((r) => [r[0].slice(1, -2), r[1].replace(/(\d+) \/ (\d+)/, '$1px / $2px')]));
@@ -34,11 +33,11 @@ function build(): Hit[] {
     const [, name, use] = m; const read = (v: string) => css.getPropertyValue(v).trim().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3');
     const color = name.startsWith('bg-') ? read(`--background-color-${name.slice(3)}`) : name.startsWith('border-') ? read(`--border-color-${name.slice(7)}`) : name.startsWith('text-') ? read(`--text-color-${name.slice(5)}`) : '';
     const value = color || (/^(space|size)-/.test(name) ? read(`--spacing-${name}`) : name.startsWith('rounded-') ? read(`--radius-${name.slice(8)}`) : [...sizes].find(([k]) => name.startsWith(k))?.[1] ?? '');
-    const path = /^text-(heading|body|caption)/.test(name) ? 'foundations/typography' : color ? 'foundations/color' : 'foundations/shape';
+    const path = /^text-(heading|body|caption)/.test(name) ? 'foundations/typography' : color ? 'foundations/color' : name.includes('-layout-') ? 'foundations/layout' : 'foundations/shape';
     out.push({ kind: 'token', name, desc: plain(use), tag: value.length > 20 || !value ? '토큰' : value, href: at(path, name), words: `${value.replace(/ /g, '')} ${color ? '색 색상 컬러 color' : name.startsWith('text-') ? '글자 글씨 폰트 font' : name.startsWith('rounded-') ? '둥글기 모서리 radius' : name.startsWith('shadow-') ? '그림자 shadow' : '간격 여백 크기 spacing'}`, color: /^(#|rgb)/.test(color) ? color : undefined });
   }
   // 아이콘
-  for (const [name, Icon, use] of ICONS) out.push({ kind: 'icon', name, desc: use, tag: '아이콘', href: at('foundations/icons', name), words: `${use} ${ICON_WORDS[name] ?? ''}`, Icon });
+  for (const [name, Icon, use, group] of ICONS) out.push({ kind: 'icon', name, desc: use, tag: '아이콘', href: at('foundations/icons', name), words: `${use} ${group} ${ICON_WORDS[name] ?? ''}`, Icon });
   // 규칙 — 표의 ID와, 컴포넌트마다의 규칙
   for (const r of rows(doc('docs/ui-rules.md'))) if (/^[A-Z0-9]+-\d+$/.test(r[0])) out.push({ kind: 'rule', name: r[0], desc: plain(r[1]), tag: '화면 규칙', href: at('rules/ui', r[0]), words: '' });
   for (const r of rows(doc('docs/check.md'))) if (/^[A-Z0-9]+$/.test(r[0]) && r[0] !== 'ID') out.push({ kind: 'rule', name: r[0], desc: plain(r[2]), tag: `검사 · ${r[1]}`, href: at('rules/check', r[0]), words: plain(r[3]) });

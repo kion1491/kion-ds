@@ -1,6 +1,6 @@
 {
   "name": "kion-ds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React · Tailwind 4 디자인시스템 — 컴포넌트, 토큰, 다크 모드, 반응형, AI가 읽는 지침과 코드 검사기",
   "keywords": [
     "design-system",
@@ -42,6 +42,7 @@
     "theme.css",
     "docs",
     "demo/screens.tsx",
+    "demo/screens-more.tsx",
     "scripts/check.mjs",
     "tokens/icons.json",
     "CLAUDE.md",
@@ -50,12 +51,13 @@
   "scripts": {
     "prepare": "npm run build",
     "build": "node scripts/build-theme.mjs && rm -rf dist && tsc",
-    "demo": "npm run link && npm run build && vite demo",
+    "catalog": "node scripts/build-catalog.mjs",
+    "demo": "npm run link && npm run build && npm run catalog && vite demo",
     "link": "mkdir -p node_modules && ln -sfn .. node_modules/kion-ds",
     "check": "node scripts/check.mjs demo --css demo/app.css && node scripts/contrast.mjs",
     "brand": "node scripts/make-brand.mjs",
-    "demo:build": "npm run link && vite build demo && cp -r docs CLAUDE.md demo-dist/",
-    "test": "node test/behavior.cjs && node test/modes.cjs && node test/action-bar.cjs && node test/catalog.cjs && node test/search.cjs && node test/nav-resize.cjs"
+    "demo:build": "npm run link && npm run catalog && vite build demo && cp -r docs CLAUDE.md demo-dist/",
+    "test": "node test/run.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

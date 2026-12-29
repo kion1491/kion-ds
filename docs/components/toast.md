@@ -9,7 +9,7 @@
 |---|---|
 | 한 일의 결과 | `toast()` |
 | 화면에 계속 남는 안내 | `InlineBanner`(`banner.md`) |
-| 꼭 답해야 하는 것 | `AlertDialog`(`dialog.md`) |
+| 꼭 답해야 하는 것 | `AlertDialog`(`alert-dialog.md`) |
 
 ## 쓰는 법
 

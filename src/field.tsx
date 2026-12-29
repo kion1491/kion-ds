@@ -4,7 +4,7 @@ import { Field } from '@base-ui/react/field';
 import { cva } from 'class-variance-authority';
 import { cn } from './cn.js';
 
-export type FieldSize = 's' | 'm' | 'l';
+export type FieldSize = 's' | 'm' | 'l' | 'xl';
 
 /** 모든 필드가 함께 받는 것 */
 export type FieldFrameProps = {
@@ -34,6 +34,7 @@ export const fieldBox = cva('flex items-center rounded-4 border transition-color
       s: 'h-size-control-s min-h-size-control-s px-control-s gap-space-gap-icon-s text-caption-regular [&>svg]:size-space-12',
       m: 'h-size-control-m min-h-size-control-m px-control-m gap-space-gap-icon-m text-body-regular [&>svg]:size-space-16',
       l: 'h-size-control-l min-h-size-control-l px-control-l gap-space-gap-icon-l text-body-regular [&>svg]:size-space-16',
+      xl: 'h-size-control-xl min-h-size-control-xl px-control-xl gap-space-gap-icon-xl text-heading-5-regular [&>svg]:size-space-20',
     },
     state: {
       default: 'border-neutral-1 bg-neutral-1 hover:border-neutral-1-hover focus-within:border-neutral-focus has-[[aria-expanded=true]]:border-neutral-focus [&>svg]:text-neutral-3',
@@ -60,7 +61,7 @@ export function FieldFrame({ kind, label, hideLabel, labelPosition = 'top', opti
           nativeLabel={nativeLabel}
           render={nativeLabel ? undefined : <span />}
           className={cn('flex items-center gap-space-4 text-neutral-1', small ? 'text-caption-medium' : 'text-body-medium',
-            side && 'w-space-64 flex-none flex-wrap gap-y-0', side && { s: 'min-h-size-control-s', m: 'min-h-size-control-m', l: 'min-h-size-control-l' }[size])}
+            side && 'w-space-64 flex-none flex-wrap gap-y-0', side && { s: 'min-h-size-control-s', m: 'min-h-size-control-m', l: 'min-h-size-control-l', xl: 'min-h-size-control-xl' }[size])}
         >
           <span className="min-w-0 wrap-anywhere">{label}</span>
           {optional && <span className={cn('flex-none text-neutral-3', small ? 'text-caption-regular' : 'text-body-regular')}>(선택)</span>}

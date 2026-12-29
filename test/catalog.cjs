@@ -3,7 +3,7 @@ const { launch, DEMO, finish } = require('./browser.cjs');
 const parts = require('../demo/components.json');
 (async () => {
   let fail = 0; const b = await launch();
-  for (const [n, w, h] of [['desktop', 1440, 844], ['wide', 2560, 1200], ['phone', 390, 844]]) {
+  await Promise.all([['desktop', 1440, 844], ['wide', 2560, 1200], ['phone', 390, 844]].map(async ([n, w, h]) => {
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }); const p = await c.newPage(); const errs = [], net = [], bad = [];
     p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push(m.text())); p.on('request', (r) => /^https?:/.test(r.url()) && net.push(r.url()));
     await p.goto(DEMO); await p.waitForTimeout(500);
@@ -39,8 +39,8 @@ const parts = require('../demo/components.json');
     for (const [name, want] of [['어둡게', 'dark'], ['밝게', 'light']]) { await p.locator('header').getByRole('radio', { name }).click({ timeout: 3000 }); await p.waitForTimeout(150); const now = await p.evaluate(() => document.documentElement.dataset.theme); if (now !== want) bad.push(['모드', name, now]); }
     // 프롬프트 복사 버튼
     if (!(await p.getByRole('button', { name: '프롬프트 복사' }).count())) bad.push(['시작하기에 프롬프트가 없다']);
-    fail += bad.length + errs.length + net.length; console.log('  남은 문제', JSON.stringify(bad), '오류', errs.length, errs.slice(0, 3), '외부 요청', [...new Set(net)].slice(0, 5));
+    fail += bad.length + errs.length + net.length; console.log(n, '남은 문제', JSON.stringify(bad), '오류', errs.length, errs.slice(0, 3), '외부 요청', [...new Set(net)].slice(0, 5));
     await c.close();
-  }
+  }));
   await b.close(); finish('catalog', fail);
 })();

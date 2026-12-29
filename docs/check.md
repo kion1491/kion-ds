@@ -28,7 +28,7 @@ npx kion-check src --css src/app.css
 | ID | 종류 | 잡는 것 | 고치는 법 |
 |---|---|---|---|
 | COMP | 막힘 | `<button>` · `<input>` · `<textarea>` · `<select>` · `<table>` · `<dialog>` · `<div onClick>`, `Card` 안의 `Card` | 컴포넌트를 쓴다(`components.md`) |
-| COMP | 제안 | `<a>` · `<form>` · `<h1>` | `LinkButton` · `href` 속성 · `Form` · `Page`의 `title` |
+| COMP | 제안 | `<a>` · `<form>` · `<h1>` | `LinkButton` · `href` 속성 · `Form` · `Page`의 `title`. `render={<a href="…" />}`와 `brand`의 `<a>`는 잡지 않는다 |
 | NAME | 막힘 | 없는 클래스 이름(`p-4` · `text-sm` · `bg-gray-100`) | `tokens.md`에서 이름을 찾는다 |
 | VALUE | 막힘 | 임의 값(`p-[13px]`), `style`의 숫자와 색 | 토큰 클래스로 적는다 |
 | OVERRIDE | 막힘 | 컴포넌트의 `className`으로 모양을 덮었다 | `variant` · `size`로 고른다. `className`은 자리만 |

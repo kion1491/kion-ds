@@ -85,7 +85,8 @@ npm run demo:build && npm test
 | `docs/` | 주제마다 한 파일 — 시작하기(`start`) · 배치 · 색 · 글자 · 모양 · 아이콘 · 토큰 · 패턴 · 화면 규칙 · 검사기 |
 | `docs/components/` | 컴포넌트마다 한 파일 — 언제 쓰나 · 쓰는 법 · 규칙 |
 | `demo/` | 문서 사이트. 지침 파일을 그대로 읽어 보여 준다 |
-| `demo/screens.tsx` | 완성된 화면 예. 패키지에 함께 실린다 |
+| `demo/screens.tsx` · `demo/screens-more.tsx` | 완성된 화면 예. 패키지에 함께 실린다 |
+| `demo/components.json` | 컴포넌트의 묶음과 이름. 문서 사이트와 속성 표가 이것을 따른다 |
 | `scripts/check.mjs` | 화면 코드 검사 |
 | `test/` | 동작 · 키보드 · 접근성 · 모드 · 휴대폰 테스트 |
 

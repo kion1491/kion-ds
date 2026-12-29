@@ -29,6 +29,7 @@ export type UserProfileProps = {
   className?: string;
 };
 
+/** 사진 옆에 이름 · 직책 · 소속 */
 export function UserProfile({ name, title, sub, time, src, presence, size = 's', className }: UserProfileProps) {
   const xl = size === 'xl';
   const [bold, regular] = xl ? ['text-heading-5-bold', 'text-heading-5-regular'] : size === 'xs' ? ['text-caption-bold', 'text-caption-regular'] : ['text-body-bold', 'text-body-regular'];

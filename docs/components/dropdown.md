@@ -9,6 +9,7 @@
 |---|---|
 | 5개부터 하나 또는 여럿 | `Dropdown` |
 | 글 사이 · 표 줄 · 위젯 제목 옆에서 바로 고친다 | `InlineDropdown` |
+| 2~4개가 모두 보여야 한다 | `RadioGroup`(`radio.md`) |
 | 누르면 바로 하는 일 | `Menu`(`menu.md`) |
 
 ## 쓰는 법

@@ -34,6 +34,7 @@
 - 높이를 주면(`className="md:min-h-0 md:flex-1"` · `max-h-…`) 머리가 붙은 채 안에서 스크롤된다. 화면 전체를 쓰는 목록은 `Page fill`과 함께.
 - 줄이 없을 때는 `empty`에 `EmptyState`. 값이 없는 칸은 `—`.
 - Next.js에서는 `rowKey` · `cell`이 함수라 `'use client'` 파일에서 쓴다.
+- 설명 · 견주는 글처럼 자르면 안 되는 열에는 `wrap: true` — 줄을 바꾸고 그 줄이 높아진다. 나머지 열은 한 줄로 두고 잘린다.
 
 ## 함께 지키는 화면 규칙
 

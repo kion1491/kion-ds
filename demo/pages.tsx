@@ -1,14 +1,7 @@
 import type { ReactNode } from 'react';
 import { Breadcrumb, Card, CardGrid, InlineBanner, LinkButton, Page, Section } from 'kion-ds';
-import { Basic } from './basic';
-import { Data } from './data';
-import { ICONS } from './icons.gen';
-import { Input } from './input';
-import { Only } from './kit';
 import { Code, Md, doc } from './md';
-import { Overlay } from './overlay';
-import { GROUPS, to, type Part } from './routes';
-import { Show } from './show';
+import { to } from './routes';
 
 const SITE = 'https://kion1491.github.io/kion-ds/';
 const PROMPT = `Kion DS(npm 패키지 kion-ds)를 이 폴더에서 쓸 수 있게 준비해 줘.
@@ -60,9 +53,9 @@ export function Start() {
       </Section>
       <Section title="둘러보기">
         <CardGrid columns={4}>
-          <Go path="foundations" title="파운데이션">색 · 글자 · 모양 · 배치 · 아이콘과 토큰 이름</Go>
-          <Go path="components" title="컴포넌트">무엇을 쓰나, 예시, 컴포넌트마다의 규칙</Go>
-          <Go path="patterns" title="패턴">목록 · 대시보드 · 설정 · 일정 화면과 흐름</Go>
+          <Go path="foundations" title="파운데이션">색 · 글자 · 모양 · 배치 · 아이콘과 토큰 하나하나</Go>
+          <Go path="components" title="컴포넌트">플레이그라운드, 예시, 속성 표, 규칙</Go>
+          <Go path="patterns" title="패턴">목록 · 대시보드 · 로그인 · 요금제 · 칸반 · 대화 같은 화면과 흐름</Go>
           <Go path="rules" title="규칙">철칙, 화면 규칙, 검사기</Go>
         </CardGrid>
       </Section>
@@ -88,7 +81,7 @@ const STRUCTURE = `
 | \`docs/patterns.md\` | 자주 만드는 화면의 짜임과 흐름 | 패턴 › 패턴 길잡이 |
 | \`docs/ui-rules.md\` | ID가 붙은 화면 규칙 | 규칙 › 화면 규칙 |
 | \`docs/check.md\` | 검사기가 잡는 것과 결과를 다루는 법 | 규칙 › 검사기 |
-| \`demo/screens.tsx\` | 완성된 화면 예 | 패턴 › 각 화면 |
+| \`demo/screens.tsx\` · \`demo/screens-more.tsx\` | 완성된 화면 예 11개 | 패턴 › 각 화면 |
 | \`dist/*.d.ts\` | 속성의 뜻과 기본값 | — |
 
 ## AI는 이렇게 읽는다
@@ -113,103 +106,22 @@ export function DocPage({ title, file, children, crumb }: { title: string; file:
   );
 }
 
-const FOUND = { label: '파운데이션', path: 'foundations' };
-const WHERE = `
-| 정하려는 것 | 읽는 곳 |
-|---|---|
-| 면 · 글자 · 선의 색, 어두운 화면 | 색 |
-| 제목 · 본문 · 보조 글의 스타일 | 글자 |
-| 컨트롤의 크기, 둥글기, 선, 그림자, 움직임 | 모양 · 크기 |
-| 화면의 틀, 덩어리 사이의 여백, 폭에 따른 변화, 겹치는 순서 | 배치 |
-| 아이콘의 크기 · 굵기 · 색, 어떤 뜻에 어떤 아이콘 | 아이콘 |
-| 토큰의 이름 | 토큰 표 |
-
-## 하지 않는 것
-
-- Tailwind 기본 색 · 간격 · 글자 크기는 꺼져 있다. \`p-4\` · \`text-sm\` · \`bg-gray-100\`은 아무 모양도 내지 않는다.
-- 임의 값(\`p-[13px]\`), \`style\`의 숫자와 색, \`dark:\` 색, \`z-\` 숫자를 쓰지 않는다.
-- 토큰 이름을 지어내지 않는다. 토큰 표에 없으면 없는 것이다.
-- 컴포넌트가 정하는 것(안쪽 여백 · 높이 · 색)을 화면에서 다시 주지 않는다.
-`;
-
-export const Foundations = {
-  index: () => (
-    <Page title="파운데이션" description="컴포넌트에 없는 것을 직접 짤 때 쓰는 값과 고르는 법. 값은 토큰 이름으로만 쓴다.">
-      <CardGrid>
-        <Go path="foundations/color" title="색">역할로 고른다. 밝은 화면과 어두운 화면이 함께 맞는다</Go>
-        <Go path="foundations/typography" title="글자">크기 · 굵기 · 행간이 묶인 스타일 하나로 준다</Go>
-        <Go path="foundations/shape" title="모양 · 크기">컨트롤 크기, 둥글기, 선, 그림자, 움직임</Go>
-        <Go path="foundations/layout" title="배치">화면 틀, 여백, 폭에 따른 변화</Go>
-        <Go path="foundations/icons" title="아이콘">기본값과, 같은 뜻에 같은 아이콘을 쓰는 이름표</Go>
-        <Go path="foundations/tokens" title="토큰 표">이름 전체와 견본</Go>
-      </CardGrid>
-      <Gap><h2 className="mb-space-16 text-heading-4-bold">무엇을 정할 때 어디를 읽나</h2><Md source={WHERE} /></Gap>
-    </Page>
-  ),
-  color: () => <DocPage title="색" file="docs/color.md" crumb={FOUND}><Gap><Md source={doc('docs/tokens.md')} only={['글자 색', '바탕 색', '테두리 색']} samples /></Gap></DocPage>,
-  typography: () => <DocPage title="글자" file="docs/typography.md" crumb={FOUND}><Gap><Md source={doc('docs/tokens.md')} only={['글자']} samples /></Gap></DocPage>,
-  shape: () => <DocPage title="모양 · 크기" file="docs/shape.md" crumb={FOUND}><Gap><Md source={doc('docs/tokens.md')} only={['둥글기 · 그림자', '간격 · 크기']} samples /></Gap></DocPage>,
-  layout: () => <DocPage title="배치" file="docs/layout.md" crumb={FOUND} />,
-  icons: () => (
-    <Page title="아이콘" description={<Source file="docs/icons.md" />} breadcrumb={<Breadcrumb label="문서 경로" items={[{ label: FOUND.label, href: to(FOUND.path) }]} />}>
-      <Md source={doc('docs/icons.md').replace(/\| 뜻 \| 이름 \|[\s\S]*?(?=\n\n|$)/, '')} />
-      <Gap>
-        <h2 className="mb-space-16 text-heading-4-bold">이름표의 아이콘 {ICONS.length}개</h2>
-        <ul className="grid gap-space-12 md:grid-cols-3 lg:grid-cols-4">
-          {ICONS.map(([name, Icon, use]) => (
-            <li key={name} data-find={name} className="flex min-w-0 items-center gap-space-12 rounded-8 border border-neutral-2 p-space-12">
-              <Icon className="size-space-20 flex-none text-neutral-2" />
-              <span className="flex min-w-0 flex-col"><span className="text-body-medium wrap-anywhere">{name}</span><span className="text-caption-regular text-neutral-3">{use}</span></span>
-            </li>
-          ))}
-        </ul>
-      </Gap>
-    </Page>
-  ),
-  tokens: () => <Page title="토큰 표" description={<Source file="docs/tokens.md" />} breadcrumb={<Breadcrumb label="문서 경로" items={[{ label: FOUND.label, href: to(FOUND.path) }]} />}><Md source={doc('docs/tokens.md')} samples /></Page>,
-};
-
-const Examples = ({ only }: { only: string | null }) => <Only.Provider value={only}><Basic /><Show /><Input /><Overlay /><Data /></Only.Provider>;
-
-export function ComponentsIndex() {
-  return (
-    <Page title="컴포넌트" description="하려는 일로 묶었다. 카드를 누르면 예시와 그 컴포넌트의 규칙이 나온다.">
-      {GROUPS.map((g) => (
-        <Section key={g.name} title={g.name}>
-          <CardGrid>{g.parts.map((p) => <Go key={p.slug} path={`components/${p.slug}`} title={p.title}>{p.summary}</Go>)}</CardGrid>
-        </Section>
-      ))}
-      <Gap><Md source={doc('docs/components.md')} /></Gap>
-    </Page>
-  );
-}
-
-export function ComponentsAll() {
-  return (
-    <Page title="한 화면에 모두" description="모든 컴포넌트의 예시를 한 화면에 늘어놓았다. 창 폭을 줄이고 모드를 바꿔 보라." breadcrumb={<Breadcrumb label="문서 경로" items={[{ label: '컴포넌트', href: to('components') }]} />}>
-      <div className="flex min-w-0 flex-col gap-space-48"><Examples only={null} /></div>
-    </Page>
-  );
-}
-
-export function ComponentPage({ part }: { part: Part }) {
-  return (
-    <Page title={part.title} description={part.summary} breadcrumb={<Breadcrumb label="문서 경로" items={[{ label: '컴포넌트', href: to('components') }, { label: part.group, href: to('components') }]} />}>
-      <Section title="예시"><Examples only={part.title} /></Section>
-      <Gap><Md source={doc(`docs/components/${part.slug}.md`).replace(/^> .*\n/m, '')} /></Gap>
-    </Page>
-  );
-}
-
 export function PatternsIndex() {
   return (
     <Page title="패턴" description="컴포넌트를 엮어 만든 화면과 흐름. 새 화면은 가장 가까운 예를 따라 짠다.">
-      <Section title="예시 화면" description="실제로 움직이는 화면이다. 코드는 demo/screens.tsx에 있고 패키지에 함께 실린다.">
+      <Section title="예시 화면" description="실제로 움직이는 화면이다. 코드는 demo/screens.tsx와 screens-more.tsx에 있고 패키지에 함께 실린다.">
         <CardGrid columns={4}>
           <Go path="patterns/tasks" title="목록 · 표">거르기, 표, 선택 막대, 쪽 번호, 옆에서 여는 상세</Go>
           <Go path="patterns/dashboard" title="대시보드">섹션과 카드 격자, 차트와 숫자</Go>
           <Go path="patterns/settings" title="설정 · 폼">필드를 쌓은 폼과, 따로 떼어 둔 없애는 일</Go>
           <Go path="patterns/schedule" title="일정">화면을 채우는 달력</Go>
+          <Go path="patterns/login" title="로그인">가운데 한 칸과, 넓은 화면의 색 면</Go>
+          <Go path="patterns/pricing" title="요금제">첫머리와, 하나를 권하는 카드</Go>
+          <Go path="patterns/board" title="칸반 보드">단계마다 끌어 옮기는 카드</Go>
+          <Go path="patterns/chat" title="대화">아래에 붙은 입력창과 말풍선</Go>
+          <Go path="patterns/order" title="주문 상세">지금 단계, 이름과 값, 금액</Go>
+          <Go path="patterns/rooms" title="회의실 예약">큰 숫자와 시간표, 빈 칸을 눌러 여는 창</Go>
+          <Go path="patterns/product" title="긴 양식">옆의 목차, 사진 순서, 아래에 붙는 저장 줄</Go>
         </CardGrid>
       </Section>
       <Gap><Md source={doc('docs/patterns.md')} /></Gap>

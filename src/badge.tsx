@@ -13,7 +13,7 @@ export function NotificationBadge({ children, size = 's', className }: Notificat
   return (
     <span
       data-kion="notification-badge"
-      className={cn('inline-flex flex-none items-center justify-center rounded-full bg-palette-red-1 align-middle whitespace-nowrap text-inverse-1',
+      className={cn('inline-flex flex-none items-center justify-center rounded-full bg-danger-1 align-middle whitespace-nowrap text-inverse-1',
         size === 's' ? 'h-space-16 min-w-space-16 px-space-4 text-caption-bold' : 'h-space-24 min-w-space-24 px-space-6 text-body-bold', className)}
     >
       {typeof children === 'number' && children > 999 ? '999+' : children}
@@ -23,5 +23,5 @@ export function NotificationBadge({ children, size = 's', className }: Notificat
 
 /** 글 옆의 개수. unread는 읽지 않은 수 */
 export function Count({ children, unread, className }: { children: ReactNode; unread?: boolean; className?: string }) {
-  return <span data-kion="count" className={cn('flex-none text-body-regular whitespace-nowrap', unread ? 'text-palette-red-1' : 'text-neutral-3', className)}>{children}</span>;
+  return <span data-kion="count" className={cn('flex-none text-body-regular whitespace-nowrap', unread ? 'text-danger-1' : 'text-neutral-3', className)}>{children}</span>;
 }

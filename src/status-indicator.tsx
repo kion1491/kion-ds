@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, Minus, Siren } from 'lucide-react';
 import { cn } from './cn.js';
 import { FOCUS, INK, SOFT, type Color } from './styles.js';
 
+/** 색으로 구별하는 점. 옆에 글을 함께 둔다 */
 export function Dot({ color = 'gray', size = 's', className }: { color?: Color; size?: 's' | 'm' | 'l' | 'xl'; className?: string }) {
   return <span data-kion="dot" aria-hidden="true" className={cn('inline-block flex-none rounded-full bg-current align-middle forced-color-adjust-none', INK[color], { s: 'size-space-8', m: 'size-space-10', l: 'size-space-12', xl: 'size-space-20' }[size], className)} />;
 }

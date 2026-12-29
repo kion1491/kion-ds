@@ -19,6 +19,8 @@ export type Column<T> = {
   /** left(기본) 글 · center 상태 · 날짜 · 아바타 · right 금액 · 수 */
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
+  /** 긴 글을 자르지 않고 줄을 바꾼다. 그 줄이 높아진다 — 설명 · 견주는 글이 담긴 열에만 */
+  wrap?: boolean;
   /** 옆으로 밀어도 남는다. 왼쪽 열부터 차례로만 */
   sticky?: boolean;
   /** 줄에 올리면 칸 끝에 뜨는 IconButton ghost들 */
@@ -67,6 +69,7 @@ export type TableProps<T> = Rows<T> & {
 const CHECK = 40; // 16 + 좌우 12
 const MIN = 160;
 const CELL = 'relative h-size-control-l overflow-hidden px-space-inset-control-m align-middle text-ellipsis whitespace-nowrap';
+const TALL = 'relative h-size-control-l px-space-inset-control-m py-space-10 align-top wrap-anywhere';
 const ALIGN = { left: 'text-start', center: 'text-center', right: 'text-end' };
 const JUSTIFY = { left: 'justify-start', center: 'justify-center', right: 'justify-end' };
 
@@ -89,6 +92,7 @@ export function Table<T>({ label, columns, rows, groups, rowKey, rowName, select
   const pickable = every.filter((r) => rowState?.(r) !== 'disabled').map(rowKey);
   const picked = selected ? pickable.filter((k) => selected.includes(k)).length : 0;
   const name = (r: T) => rowName?.(r) ?? String((r as Record<string, unknown>)[columns[0].key] ?? rowKey(r));
+  const cell = columns.some((c) => c.wrap) ? TALL : CELL;
   const span = columns.length + (selected ? 1 : 0);
 
   const nextSort = (key: string): Sort | null => (sort?.key !== key ? { key, direction: 'asc' } : sort.direction === 'asc' ? { key, direction: 'desc' } : null);
@@ -118,19 +122,19 @@ export function Table<T>({ label, columns, rows, groups, rowKey, rowName, select
           className={cn('group/tr', on ? 'bg-brand-selected hover:bg-brand-selected-hover' : off ? 'bg-neutral-1' : 'bg-neutral-1 hover:bg-neutral-1-hover', click && (on ? 'cursor-pointer active:bg-brand-selected-pressed' : 'cursor-pointer active:bg-neutral-1-pressed'), off ? 'text-neutral-disabled' : state === 'done' && (on ? 'text-neutral-3' : 'text-neutral-4'))}
         >
           {selected && (
-            <td className={cn(CELL, 'border-b border-neutral-2 bg-inherit text-clip', sticky > 0 && 'sticky start-0 z-1')}>
+            <td className={cn(cell, 'border-b border-neutral-2 bg-inherit text-clip', sticky > 0 && 'sticky start-0 z-1')}>
               <span className="flex justify-center"><Checkbox aria-label={`${name(row)} 선택`} checked={selected.includes(key)} disabled={off} onCheckedChange={() => onSelectedChange?.(flip(selected, key))} /></span>
             </td>
           )}
           {columns.map((c, i) => {
             const value = c.cell ? c.cell(row) : ((row as Record<string, unknown>)[c.key] as ReactNode);
             const lead = i === 0;
-            const text = cn('min-w-0 truncate', state === 'done' && lead && 'text-body-strikethrough');
+            const text = cn('min-w-0', c.wrap ? 'wrap-anywhere' : 'truncate', state === 'done' && lead && 'text-body-strikethrough');
             const tree = lead && childRows;
             return (
-              <td key={c.key} style={pin(i)} className={cn(CELL, 'border-b border-neutral-2 bg-inherit', ALIGN[c.align ?? 'left'], i < sticky && 'sticky z-1', i === sticky - 1 && 'border-e border-e-neutral-1')}>
+              <td key={c.key} style={pin(i)} className={cn(cell, cell === TALL && !c.wrap && 'overflow-hidden text-ellipsis whitespace-nowrap', 'border-b border-neutral-2 bg-inherit', ALIGN[c.align ?? 'left'], i < sticky && 'sticky z-1', i === sticky - 1 && 'border-e border-e-neutral-1')}>
                 {lead || c.actions ? (
-                  <span className={cn('flex h-full min-w-0 items-center', JUSTIFY[c.align ?? 'left'])}>
+                  <span className={cn('flex min-w-0', cell === TALL ? 'items-start' : 'h-full items-center', JUSTIFY[c.align ?? 'left'])}>
                     {tree && (
                       <span className="me-space-inset-control-m flex flex-none items-center justify-end" style={{ width: 16 + (level - 1) * 24 }}>
                         {kids?.length ? <IconButton label={`${name(row)} 하위 줄`} variant="ghost" size="xs" aria-expanded={isOpen} onClick={() => setExpanded(flip(expanded, key))} className="-mx-space-4 text-neutral-3 aria-expanded:bg-transparent [&>svg]:transition-transform aria-expanded:[&>svg]:rotate-90 motion-reduce:[&>svg]:transition-none"><ChevronRight /></IconButton> : null}

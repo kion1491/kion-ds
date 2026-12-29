@@ -12,7 +12,7 @@ const LIGHT_ON = new Set(['orange', 'yellow', 'mint', 'sky', 'silver']);
 const S = ['neutral-1', 'neutral-1-hover', 'neutral-2', 'neutral-3'];
 const pairs = [
   ...['neutral-1', 'neutral-2', 'neutral-3', 'neutral-4', 'brand-1', 'danger-1', 'warning-1', 'success-1', 'info-1'].flatMap((t) => (t === 'neutral-4' ? ['neutral-1'] : S.slice(0, 3)).map((b) => [t, b, 4.5])),
-  ...['neutral-1', 'neutral-2', 'neutral-3', 'brand-selected'].map((t) => [t, 'brand-selected', 4.5]), ['neutral-1', 'brand-3', 4.5], ['brand-1', 'brand-3', 4.5],
+  ...['neutral-1', 'neutral-2', 'neutral-3', 'brand-selected'].map((t) => [t, 'brand-selected', 4.5]), ['neutral-1', 'brand-3', 4.5], ['brand-selected', 'segment', 4.5], ['brand-selected', 'segment-hover', 4.5], ['brand-1', 'brand-3', 4.5],
   ...['brand-1', 'brand-1-hover', 'brand-1-pressed', 'danger-1', 'danger-1-hover', 'inverse-1', 'inverse-2', 'inverse-2-hover'].map((b) => ['inverse-1', b, 4.5]), ['inverse-2', 'inverse-2', 4.5],
   ...['info', 'warning', 'danger', 'success'].flatMap((r) => [['neutral-1', `${r}-2`, 4.5], [`${r}-1`, `${r}-2`, 3], ['brand-1', `${r}-2`, 3]]),
   ...COLORS.flatMap((c) => [[`palette-${c}-2`, `palette-${c}-2`, 4.5], [c === 'black' ? 'palette-on-black' : LIGHT_ON.has(c) ? 'palette-on-light' : 'inverse-1', `palette-${c}-1`, 4.5], [`palette-${c}-1`, 'neutral-1', 3]]),
@@ -23,6 +23,7 @@ for (const [mode, map] of [['밝은', light], ['어두운', dark], ['어두운 �
   const low = pairs.map(([t, b, min]) => [t, b, min, ratio(map.get(t.startsWith('border:') ? `border-color-${t.slice(7)}` : `text-color-${t}`), map.get(`background-color-${b}`))]).filter((x) => x[3] < x[2]);
   console.log(`${mode} 화면: ${pairs.length}쌍 가운데 기준 미달 ${low.length}`);
   for (const [t, b, min, r] of low) console.log(`  ${t} / ${b} ${r.toFixed(2)} (기준 ${min})`);
-  if (map !== light) bad += low.length; // 밝은 화면의 미달은 알고 있는 값이라 알리기만 한다 — 고칠 때는 tokens/color-role.json
+  // 밝은 화면에서 구별하는 색(palette)의 미달은 색을 바꾸지 않기로 하고 알리기만 한다 — 상태는 늘 글을 함께 둔다. 나머지는 막는다
+  bad += low.filter(([t, b]) => map !== light || !/^palette-/.test(t) && !/^palette-/.test(b)).length;
 }
 process.exit(bad ? 1 : 0);

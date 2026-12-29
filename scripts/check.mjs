@@ -87,12 +87,12 @@ const OTHER_ICONS = /from\s+["'](react-icons(?:\/[^"']*)?|@heroicons\/[^"']*|@ra
 const LOOK = /^(?:bg|text|border|rounded|shadow|p|px|py|pt|pb|pl|pr|ps|pe|h|min-h|max-h|size|font|leading|opacity|ring|outline)(?:-|$)/;
 const VALUE = /^-?(?:bg|text|border|rounded|shadow|gap|gap-x|gap-y|space-x|space-y|p[xytblrse]?|m[xytblrse]?|size|font|leading|tracking|z|top|right|bottom|left|inset|h|min-h|max-h)-\[|^-?(?:w|min-w|max-w)-\[\d+(?:px|rem)\]/;
 /** 화면이 높이를 주는 것 */
-const SIZED = new Set(['Skeleton', 'Card', 'Table', 'Calendar', 'GanttChart', 'Chart', 'TabPanel', 'DropZone', 'LeadingTile']);
+const SIZED = new Set(['Skeleton', 'Card', 'Table', 'Calendar', 'GanttChart', 'Chart', 'TabPanel', 'DropZone', 'LeadingTile', 'ScrollArea', 'Board', 'Timetable']);
 const utility = (c) => c.replace(/^!|!$/g, '').split(/:(?![^[(]*[\])])/).pop();
 
-const ICONS = JSON.parse(readFileSync(join(SELF, 'tokens/icons.json'), 'utf8'));
+const ICONS = Object.assign({}, ...Object.values(JSON.parse(readFileSync(join(SELF, 'tokens/icons.json'), 'utf8'))).filter((g) => typeof g === 'object'));
 /** 뜻이 같은데 표에 다른 이름으로 있는 것 */
-const SAME = { Trash: 'Trash2', Edit: 'Pencil', Edit2: 'Pencil', Edit3: 'Pencil', PencilLine: 'Pencil', SquarePen: 'Pencil', Home: 'House', MoreHorizontal: 'Ellipsis', MoreVertical: 'EllipsisVertical', Filter: 'ListFilter', Funnel: 'ListFilter', AlertTriangle: 'TriangleAlert', AlertCircle: 'CircleAlert', HelpCircle: 'CircleQuestionMark', CircleHelp: 'CircleQuestionMark', CheckCircle: 'CircleCheck', CheckCircle2: 'CircleCheck', Cog: 'Settings', SlidersHorizontal: 'ListFilter', Settings2: 'Settings', BarChart: 'ChartColumn', BarChart2: 'ChartColumn', BarChart3: 'ChartColumn', RefreshCcw: 'RefreshCw', RotateCw: 'RefreshCw', UserRound: 'User', UsersRound: 'Users', MessageSquareText: 'MessageSquare', XCircle: 'X', CircleX: 'X', CirclePlus: 'Plus', PlusCircle: 'Plus', LayoutDashboard: 'ChartColumn' };
+const SAME = { Trash: 'Trash2', Edit: 'Pencil', Edit2: 'Pencil', Edit3: 'Pencil', PencilLine: 'Pencil', SquarePen: 'Pencil', Home: 'House', MoreHorizontal: 'Ellipsis', MoreVertical: 'EllipsisVertical', Filter: 'ListFilter', Funnel: 'ListFilter', AlertTriangle: 'TriangleAlert', AlertCircle: 'CircleAlert', HelpCircle: 'CircleQuestionMark', CircleHelp: 'CircleQuestionMark', CheckCircle: 'CircleCheck', CheckCircle2: 'CircleCheck', Cog: 'Settings', Sliders: 'ListFilter', SlidersHorizontal: 'ListFilter', Settings2: 'Settings', BarChart: 'ChartColumn', BarChart2: 'ChartColumn', BarChart3: 'ChartColumn', RefreshCcw: 'RefreshCw', RotateCw: 'RefreshCw', UserRound: 'User', UsersRound: 'Users', MessageSquareText: 'MessageSquare', XCircle: 'CircleX', CirclePlus: 'Plus', PlusCircle: 'Plus' };
 const ICON_SIZES = /^size-space-(?:12|16|20|24|28|32|40|48)$/;
 const FIXED = /^w-(?:size-layout-(?:post|panel-[sl])|dialog-\w+|popover-[ml])$/;
 const isNext = (file) => { for (let d = dirname(file); ; d = dirname(d)) { const p = join(d, 'package.json'); if (existsSync(p)) return /"next"\s*:/.test(readFileSync(p, 'utf8')); if (d === dirname(d)) return false; } };
@@ -114,12 +114,14 @@ for (const file of files) {
     else if (!ICONS[name] && !/^(?:type |Lucide)/.test(name)) say('제안', 'ICON', at, `${name} — 아이콘 표에 없다. 같은 뜻이 표에 있는지 본다(docs/icons.md)`);
   }
   if (!/^\s*["']use client["']/.test(code) && isNext(file)) for (const t of all) if (ours.has(t.name) && /=\{\s*(?:async\s*)?(?:\([^)]*\)|\w+)\s*=>|[{,]\s*\w+:\s*\([^)]*\)\s*=>/.test(t.attrs)) say('막힘', 'NEXT', t.index, `<${t.name}>에 함수를 넘겼다 — 서버 컴포넌트에서는 화면이 터진다. 파일 첫 줄에 'use client'`);
+  // 문서가 시키는 자리의 <a> — render={<a href />} · brand={<a>로고</a>}
+  const slots = all.filter((t) => ours.has(t.name.split('.')[0])).flatMap((t) => ['render', 'brand'].map((n) => attr(t, n))).filter(Boolean).map((a) => [a.at, a.at + a.text.length]);
   const primary = all.filter((t) => t.name === 'Button' && ours.has('Button') && !attr(t, 'variant'));
 
   for (const t of all) {
     if (lucide.has(t.name)) { const m = own(t).match(/(?:^|\s)(size|strokeWidth|absoluteStrokeWidth|color|width|height)(?==|\s|$)/); if (m) say('막힘', 'ICON', t.index, `<${t.name} ${m[1]}> — 기본값은 theme.css가 정한다. 크기는 className="size-space-20", 색은 text- 클래스`); }
     if (/^(?:div|span|li|p|section|article|td|tr|ul|h\d|img|svg)$/.test(t.name) && attr(t, 'onClick')) say('막힘', 'COMP', t.index, `<${t.name} onClick> — 키보드로 누를 수 없다. Button · ListItem · Card의 onClick을 쓴다`);
-    if (t.name === 'a') say('제안', 'COMP', t.index, '<a> — 글 속 링크면 LinkButton render, 줄 · 카드면 href 속성');
+    if (t.name === 'a' && !slots.some(([a, b]) => t.index >= a && t.index < b)) say('제안', 'COMP', t.index, '<a> — 글 속 링크면 LinkButton render, 줄 · 카드면 href 속성');
     if (t.name === 'img' && !attr(t, 'alt')) say('막힘', 'A11Y', t.index, '<img>에 alt가 없다 — 꾸밈이면 alt=""');
     if (t.name === 'form') say('제안', 'COMP', t.index, '<form> — Form을 쓰면 간격과 버튼 자리가 맞는다');
     if (/^h[1-6]$/.test(t.name) && !/text-heading|text-body|text-caption/.test(attr(t, 'className')?.text ?? '')) say('막힘', 'TEXT', t.index, `<${t.name}>에 글자 스타일이 없다 — 화면 제목은 Page, 덩어리 제목은 Section, 직접 쓰면 text-heading-*`);
@@ -158,7 +160,7 @@ for (const file of files) {
   }
 
   // 화면에 주요 버튼이 여럿 — 창 · 폼의 끝내는 버튼은 따로 센다
-  const ranges = all.filter((t) => /^(?:Dialog|Panel|Popover|AlertDialog|Form)$/.test(t.name)).map((t) => { const end = code.indexOf(`</${t.name}>`, t.start); return [t.index, /\/\s*$/.test(t.attrs) || end < 0 ? t.start + t.attrs.length : end]; });
+  const ranges = all.filter((t) => /^(?:Dialog|Panel|Popover|AlertDialog|Form|SaveBar|Hero)$/.test(t.name)).map((t) => { const end = code.indexOf(`</${t.name}>`, t.start); return [t.index, /\/\s*$/.test(t.attrs) || end < 0 ? t.start + t.attrs.length : end]; });
   const outside = primary.filter((t) => !ranges.some(([a, b]) => t.index > a && t.index < b));
 const parts = [...code.matchAll(/^(?:export )?(?:default )?(?:function\s+[A-Z]|const\s+[A-Z]\w*\s*=)/gm)].map((m) => m.index).concat(code.length);
   parts.slice(0, -1).forEach((from, i) => {

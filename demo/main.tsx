@@ -3,10 +3,15 @@ import { createRoot } from 'react-dom/client';
 import { Code, Monitor, Moon, Sun } from 'lucide-react';
 import { Accordion, AppShell, EmptyState, IconButton, InfoTag, List, ListItem, Page, SegmentedControl, Toaster, useTheme } from 'kion-ds';
 import { version } from '../package.json';
-import { ComponentPage, ComponentsAll, ComponentsIndex, DocPage, Foundations, PatternsIndex, RulesIndex, Start, Structure } from './pages';
+import { ComponentPage, ComponentsAll, ComponentsIndex } from './component-pages';
+import { Foundations } from './foundations';
+import { DocPage, PatternsIndex, RulesIndex, Start, Structure } from './pages';
+import { FRAMES } from './parts';
 import { ALIAS, FOUNDATIONS, GROUPS, GUIDE, MENU, PARTS, PATTERNS, RULES, to, type Link } from './routes';
 import { Search } from './search';
 import { Dashboard, ProjectSettings, Schedule, TaskList } from './screens';
+import { Chat, Kanban, Login, OrderDetail, Pricing, ProductForm, Rooms } from './screens-more';
+import { Frame } from './kit';
 import './app.css';
 
 const read = () => { const raw = decodeURIComponent(location.hash.replace(/^#\/?/, '').split('?')[0]); return ALIAS[raw] ?? raw; };
@@ -15,6 +20,8 @@ const spot = () => new URLSearchParams(location.hash.split('?')[1] ?? '').get('f
 function arrive() {
   const name = spot();
   const el = name && [...document.querySelectorAll<HTMLElement>('#main [data-find]')].find((e) => e.dataset.find === name);
+  const part = name && document.getElementById(name);
+  if (part) { part.scrollIntoView({ block: 'start' }); return; }
   if (!el) { document.getElementById('main')?.scrollTo(0, 0); return; }
   el.scrollIntoView({ block: 'center' });
   (el.closest('tr') ?? el).animate([{ backgroundColor: 'var(--background-color-brand-selected)' }, { backgroundColor: 'var(--background-color-brand-selected)' }, { backgroundColor: 'transparent' }], 2400);
@@ -28,8 +35,10 @@ function View({ path }: { path: string }) {
     case '': return <Start />;
     case 'guide/install': return <DocPage title="설치 지침 원본" file="docs/start.md" />;
     case 'guide/docs': return <Structure />;
+    case 'guide/changes': return <DocPage title="바뀐 것" file="CHANGELOG.md" />;
     case 'foundations': return <Foundations.index />;
     case 'foundations/color': return <Foundations.color />;
+    case 'foundations/primitives': return <Foundations.primitives />;
     case 'foundations/typography': return <Foundations.typography />;
     case 'foundations/shape': return <Foundations.shape />;
     case 'foundations/layout': return <Foundations.layout />;
@@ -42,6 +51,13 @@ function View({ path }: { path: string }) {
     case 'patterns/dashboard': return <Dashboard />;
     case 'patterns/settings': return <ProjectSettings />;
     case 'patterns/schedule': return <Schedule />;
+    case 'patterns/login': return <Page title="로그인" description="틀이 없는 화면이라 따로 띄워 보인다. 코드는 demo/screens-more.tsx"><Frame id="screen-login" title="로그인 화면" /></Page>;
+    case 'patterns/pricing': return <Pricing />;
+    case 'patterns/board': return <Kanban />;
+    case 'patterns/chat': return <Chat />;
+    case 'patterns/order': return <OrderDetail />;
+    case 'patterns/rooms': return <Rooms />;
+    case 'patterns/product': return <ProductForm />;
     case 'rules': return <RulesIndex />;
     case 'rules/ui': return <DocPage title="화면 규칙" file="docs/ui-rules.md" crumb={{ label: '규칙', path: 'rules' }} />;
     case 'rules/check': return <DocPage title="검사기" file="docs/check.md" crumb={{ label: '규칙', path: 'rules' }} />;
@@ -62,8 +78,8 @@ function Nav({ path }: { path: string }) {
         <Links label="컴포넌트" links={[{ path: 'components', title: '전체 보기' }, { path: 'components/all', title: '한 화면에 모두' }]} path={path} />
         {GROUPS.map((g) => (
           <div key={g.name}>
-            <p className="px-space-12 pt-space-12 pb-space-4 text-caption-medium text-neutral-3">{g.name}</p>
-            <Links label={g.name} links={g.parts.map((p) => ({ path: `components/${p.slug}`, title: p.title }))} path={path} />
+            <p className="flex items-baseline gap-space-6 px-space-12 pt-space-16 pb-space-4 text-caption-bold text-neutral-2">{g.name}<span className="text-caption-regular text-neutral-3">{g.parts.length}</span></p>
+            <List label={g.name} padding="inset">{g.parts.map((p) => <ListItem key={p.slug} title={p.title} href={to(`components/${p.slug}`)} current={`components/${p.slug}` === path} trailing={<span className="text-caption-regular text-neutral-3">{p.ko}</span>} />)}</List>
           </div>
         ))}
       </Accordion>
@@ -95,5 +111,9 @@ function App() {
   );
 }
 
-document.documentElement.dataset.theme ??= 'light';
-createRoot(document.getElementById('root')!).render(<><App /><Toaster /></>);
+/** 틀 전체를 쓰는 컴포넌트의 보기 — iframe이 ?frame=<이름>&theme=<모드>로 연다 */
+const query = new URLSearchParams(location.search);
+const frame = query.get('frame');
+document.documentElement.dataset.theme = (frame && query.get('theme')) || (() => { try { return localStorage.getItem('theme'); } catch { return null; } })() || 'light';
+const Alone = frame === 'screen-login' ? Login : frame ? FRAMES[frame] : undefined;
+createRoot(document.getElementById('root')!).render(<>{Alone ? <Alone /> : <App />}<Toaster /></>);

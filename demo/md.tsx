@@ -3,7 +3,7 @@ import { Copy } from 'lucide-react';
 import { Button, LinkButton, Table, toast } from 'kion-ds';
 
 // 지침 원본(.md)을 그대로 읽어 화면에 보인다. 지침에서 쓰는 문법만 안다: 제목 · 문단 · 인용 · 목록 · 표 · 코드
-const RAW = import.meta.glob<string>(['../docs/**/*.md', '../CLAUDE.md'], { query: '?raw', import: 'default', eager: true });
+const RAW = import.meta.glob<string>(['../docs/**/*.md', '../CLAUDE.md', '../CHANGELOG.md'], { query: '?raw', import: 'default', eager: true });
 export const doc = (path: string) => RAW[`../${path}`] ?? '';
 const REPO = 'https://github.com/kion1491/kion-ds/blob/main/';
 
@@ -77,7 +77,7 @@ function parse(md: string): Block[] {
 }
 
 /** 지침 한 편. skipTitle이면 첫 제목(h1)을 뺀다 — 화면 제목이 따로 있을 때. only면 그 이름의 ## 묶음만 */
-export function Md({ source, skipTitle = true, only, samples }: { source: string; skipTitle?: boolean; only?: string[]; samples?: boolean }) {
+export function Md({ source, skipTitle = true, only, samples, level = 2 }: { source: string; skipTitle?: boolean; only?: string[]; samples?: boolean; /** ## 를 몇 단계 제목으로 그리나 */ level?: 2 | 3 }) {
   let blocks = parse(source);
   if (skipTitle) blocks = blocks.filter((b, i) => !(i === 0 && b.kind === 'h' && b.level === 1));
   if (only) { let on = false; blocks = blocks.filter((b) => { if (b.kind === 'h' && b.level <= 2) on = only.includes(b.text); return on; }); }
@@ -85,8 +85,8 @@ export function Md({ source, skipTitle = true, only, samples }: { source: string
     <div className="flex min-w-0 flex-col gap-space-16">
       {blocks.map((b, i) => {
         if (b.kind === 'h') {
-          if (b.level <= 2) return <h2 key={i} data-find={plain(b.text)} className="text-heading-4-bold not-first:mt-space-24">{inline(b.text)}</h2>;
-          return <h3 key={i} data-find={plain(b.text)} className="mt-space-8 text-heading-5-bold">{inline(b.text)}</h3>;
+          if (b.level <= 2 && level === 2) return <h2 key={i} data-find={plain(b.text)} className="text-heading-4-bold not-first:mt-space-24">{inline(b.text)}</h2>;
+          return <h3 key={i} data-find={plain(b.text)} className="not-first:mt-space-16 text-heading-5-bold">{inline(b.text)}</h3>;
         }
         if (b.kind === 'p') return <p key={i} className="text-neutral-1">{inline(b.text)}</p>;
         if (b.kind === 'quote') return <div key={i} className="flex flex-col gap-space-4 rounded-8 bg-neutral-2 p-space-16 text-neutral-2">{b.text.split('\n').map((t, j) => <p key={j}>{inline(t)}</p>)}</div>;
@@ -97,7 +97,7 @@ export function Md({ source, skipTitle = true, only, samples }: { source: string
         }
         const token = samples && /^(클래스|이름)/.test(b.head[0]);
         const columns = [
-          ...b.head.map((header, c) => ({ key: String(c), header: header.replace(/`/g, '') || '항목', width: c === 0 && b.head.length > 1 ? (token ? 260 : 220) : undefined, cell: (row: string[]) => (c === 0 ? <span data-find={plain(row[0])}>{inline(row[0])}</span> : inline(row[c] ?? '')) })),
+          ...b.head.map((header, c) => ({ key: String(c), header: header.replace(/`/g, '') || '항목', width: c === 0 && b.head.length > 1 ? (token ? 260 : 220) : undefined, wrap: true, cell: (row: string[]) => (c === 0 ? <span data-find={plain(row[0])}>{inline(row[0])}</span> : inline(row[c] ?? '')) })),
           ...(token ? [{ key: 'sample', header: '보기', width: 200, cell: (row: string[]) => <Sample name={row[0].replace(/`/g, '')} /> }] : []),
         ];
         return <Table key={i} label={b.head.join(' · ').replace(/`/g, '')} rows={b.rows} rowKey={(row) => row.join('|')} columns={columns} />;

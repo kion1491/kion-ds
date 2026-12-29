@@ -9,7 +9,7 @@
 |---|---|
 | 날짜 위의 일정 | `Calendar` |
 | 여러 일의 기간 | `GanttChart`(`gantt-chart.md`) |
-| 날 하나를 고른다 | `DateField`(`date-time.md`) |
+| 날 하나를 고른다 | `DateField`(`date-field.md`) |
 
 ## 쓰는 법
 

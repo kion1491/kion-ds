@@ -27,6 +27,7 @@ export type AvatarProps = {
   className?: string;
 };
 
+/** 사람이나 프로젝트의 그림. 사진이 없으면 사람 그림 */
 export function Avatar({ src, name, size = 'm', project, icon, presence, className }: AvatarProps) {
   const label = [name, presence && PRESENCE_LABEL[presence]].filter(Boolean).join(', ');
   return (
@@ -60,6 +61,7 @@ const GRID: Record<number, string[]> = {
   4: ['top-space-2 left-space-2', 'top-space-2 right-space-2', 'bottom-space-2 left-space-2', 'right-space-2 bottom-space-2'],
 };
 
+/** 여러 사람을 겹쳐 보인다. 넘치면 +수로 접는다 */
 export function AvatarGroup({ people, layout = 'stack', className }: AvatarGroupProps) {
   const names = people.map((p) => p.name).join(', ');
   if (people.length < 2) return <Avatar {...people[0]} size={layout === 'grid' ? 'l' : 'm'} className={className} />;

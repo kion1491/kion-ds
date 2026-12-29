@@ -7,16 +7,21 @@
 
 위에서부터 보고 맞는 데서 멈춘다. 표의 이름이 그대로 `kion-ds`에서 가져오는 이름이다.
 
-**화면의 틀** (짜는 법은 `layout.md`)
+**화면의 틀** (여백과 폭은 `layout.md`, 화면마다의 짜임은 `patterns.md`)
 
 | 하려는 일 | 쓰는 것 |
 |---|---|
 | 앱의 헤더 · 왼쪽 메뉴 | `AppShell` |
 | 화면 하나 — 제목 · 버튼 · 탭 | `Page` |
+| 틀이 없는 화면(로그인 · 가입 · 초대) | `CenterPage` |
+| 처음 만나는 화면의 첫머리(소개 · 요금제) | `Hero` |
 | 제목이 붙은 덩어리 | `Section` |
 | 카드를 격자로 | `CardGrid` |
 | 표 · 목록 위의 검색과 거르기 | `Toolbar` |
 | 필드를 쌓는다 · 나란히 놓는다 | `Form` · `FormRow` |
+| 긴 양식 · 설정의 저장 버튼을 아래에 붙인다 | `Form saveBar` · `SaveBar` |
+| 긴 화면 안에서 옮겨 다닌다 | `AnchorNav` |
+| 정해진 높이 안에서 스크롤한다 | `ScrollArea` |
 
 **행동**
 
@@ -38,6 +43,7 @@
 | 한 줄 글 · 여러 줄 글 | `TextField` · `TextArea` |
 | 찾기 | `SearchField` · 자리가 좁으면 `ExpandableSearch` |
 | Enter로 보내는 글(댓글 · 채팅) | `MessageField` |
+| 수량 · 인원 · 금액 | `NumberField` |
 | 켜면 바로 반영된다 | `Toggle` |
 | 저장을 눌러야 반영된다 · 여럿 고르기 | `Checkbox` · `CheckboxGroup` |
 | 2~4개 가운데 하나 | `RadioGroup` · 보는 방식이면 `SegmentedControl` · 목록 거르기면 `ChipGroup` |
@@ -45,6 +51,7 @@
 | 고른 사람 · 조건을 보이고 뺀다 | `AvatarChip` · `InputChip` |
 | 날 · 기간 · 시각 | `DateField` · `DateRangeField` · `TimeField` |
 | 색 · 파일 | `ColorPicker` · `DropZone`과 `FileButton`을 함께 |
+| 사진을 올리고 순서를 정한다 | `ImageGrid` |
 | 표 · 상세 줄 안에서 바로 고친다 | `InlineTextField` · `InlineDropdown` · `InlineDateField` |
 
 **위에 뜬다**
@@ -65,11 +72,20 @@
 |---|---|
 | 항목마다 볼 것이 하나둘 | `List` + `ListItem` |
 | 여러 항목을 같은 칸으로 견준다 | `Table` |
+| 날짜 · 갈래로 묶은 목록 | `List` + `ListGroup` |
+| 순서를 끌어서 바꾼다 | `List onMove` |
+| 단계마다 카드를 옮긴다(칸반) | `Board` |
+| 이름과 값이 짝이다(주문 정보 · 금액) | `DescriptionList` |
+| 주고받은 대화 | `MessageList` · `Message` · `TypingIndicator` |
 | 층이 있다(조직도 · 폴더) | `Tree` |
 | 날짜 위의 일정 | `Calendar` |
+| 여러 회의실 · 사람의 하루 | `Timetable` |
 | 여러 일의 기간 | `GanttChart` |
 | 숫자 하나 · 비율 하나 · 여러 값 | `Statistic` · `Meter` · `Chart` |
-| 대상 하나나 위젯 | `Card` |
+| 큰 숫자 여럿을 나란히 | `StatisticGrid` |
+| 색이 무엇을 뜻하는지 | `Legend`(차트는 스스로 그린다) |
+| 어디까지 왔는지(주문 · 신청) | `Steps` |
+| 대상 하나나 위젯 | `Card` · 여럿 가운데 하나를 권하면 `Card highlight` |
 | 사람 · 프로젝트 | `UserProfile` · `Avatar` · `AvatarGroup` · `ColorBar` |
 | 상태 · 우선순위 | 읽기만 `StatusTag`, 눌러 바꾸면 `StatusChip` · `Priority` |
 | 이름 옆의 짧은 정보 · 읽지 않은 수 · 개수 | `InfoTag` · `NotificationBadge` · `Count` |
@@ -88,39 +104,111 @@
 
 ## 파일 색인
 
-쓰려는 컴포넌트의 파일을 **쓰기 전에** 읽는다. 여러 개를 쓰면 여러 파일을 읽는다. 화면 틀(`AppShell` · `Page` · `Section` · `CardGrid` · `Toolbar` · `Form`)은 `layout.md`에 있다.
+쓰려는 컴포넌트의 파일을 **쓰기 전에** 읽는다. 파일이 짧으니 쓰는 것만 여러 개 읽는다. 파일 이름은 컴포넌트 이름과 같다 — `DateField` → `components/date-field.md`. 아래는 한 파일에 담긴 이름들이다.
+
+**화면 틀**
 
 | 파일 | 담긴 컴포넌트 |
 |---|---|
-| `components/button.md` | `Button` · `IconButton` · `LinkButton` · `ButtonGroup` |
-| `components/split-button.md` | `SplitButton` · `FloatingButton` · `ActionBar` |
+| `components/app-shell.md` | `AppShell` |
+| `components/page.md` | `Page` · `Section` · `CardGrid` |
+| `components/center-page.md` | `CenterPage` |
+| `components/hero.md` | `Hero` |
+| `components/toolbar.md` | `Toolbar` |
+| `components/form.md` | `Form` · `FormRow` · `SaveBar` |
+| `components/anchor-nav.md` | `AnchorNav` |
+| `components/scroll-area.md` | `ScrollArea` |
+
+**행동**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
+| `components/button.md` | `Button` · `LinkButton` · `ButtonGroup` |
+| `components/icon-button.md` | `IconButton` · `IconToggle` |
+| `components/split-button.md` | `SplitButton` |
+| `components/floating-button.md` | `FloatingButton` |
+| `components/action-bar.md` | `ActionBar` |
 | `components/menu.md` | `Menu` · `MenuItem` · `MenuSection` · `MenuDivider` · `MenuCheckItem` · `MenuRadioGroup` · `MenuRadioItem` · `MenuSub` |
-| `components/text-field.md` | `TextField` |
-| `components/text-area.md` | `TextArea` · `SearchField` · `ExpandableSearch` · `InlineTextField` · `MessageField` |
-| `components/checkbox.md` | `Checkbox` · `CheckboxGroup` · `RadioGroup` · `Radio` · `Toggle` · `IconToggle` · `SegmentedControl` |
-| `components/chip.md` | `ChipGroup` · `Chip` · `InputChip` · `AvatarChip` |
+
+**입력**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
+| `components/text-field.md` | `TextField` · `InlineTextField` |
+| `components/text-area.md` | `TextArea` |
+| `components/search-field.md` | `SearchField` · `ExpandableSearch` |
+| `components/message-field.md` | `MessageField` |
+| `components/number-field.md` | `NumberField` |
 | `components/dropdown.md` | `Dropdown` · `InlineDropdown` |
-| `components/date-time.md` | `DateField` · `DateRangeField` · `TimeField` · `InlineDateField` |
-| `components/color-file.md` | `ColorPicker` · `DropZone` · `FileButton` |
+| `components/date-field.md` | `DateField` · `DateRangeField` · `InlineDateField` |
+| `components/time-field.md` | `TimeField` |
+| `components/color-picker.md` | `ColorPicker` |
+| `components/file-upload.md` | `DropZone` · `FileButton` |
+| `components/image-grid.md` | `ImageGrid` |
+
+**선택**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
+| `components/checkbox.md` | `Checkbox` · `CheckboxGroup` |
+| `components/radio.md` | `RadioGroup` · `Radio` |
+| `components/toggle.md` | `Toggle` |
+| `components/segmented-control.md` | `SegmentedControl` |
+| `components/chip.md` | `ChipGroup` · `Chip` · `InputChip` · `AvatarChip` |
+
+**겹쳐 뜨는 것**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
 | `components/tooltip.md` | `Tooltip` · `Truncate` |
 | `components/popover.md` | `Popover` · `PopoverClose` · `EmojiCell` · `AppTile` |
-| `components/dialog.md` | `Dialog` · `DialogClose` · `AlertDialog` |
+| `components/dialog.md` | `Dialog` · `DialogClose` |
+| `components/alert-dialog.md` | `AlertDialog` |
 | `components/panel.md` | `Panel` |
 | `components/toast.md` | `toast` · `Toaster` |
-| `components/list.md` | `List` · `ListItem` · `DragHandle` · `RowAction` · `LeadingTile` |
+
+**데이터**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
+| `components/list.md` | `List` · `ListItem` · `ListGroup` · `DragHandle` · `RowAction` · `LeadingTile` |
 | `components/table.md` | `Table` |
 | `components/tree.md` | `Tree` |
+| `components/board.md` | `Board` |
 | `components/calendar.md` | `Calendar` |
+| `components/timetable.md` | `Timetable` |
 | `components/gantt-chart.md` | `GanttChart` |
 | `components/chart.md` | `Chart` |
-| `components/meter.md` | `Meter` · `MeterBar` · `Statistic` |
-| `components/card.md` | `Card` · `CardGrid` |
-| `components/avatar.md` | `Avatar` · `AvatarGroup` · `UserProfile` · `Meta` |
-| `components/tag.md` | `InfoTag` · `StatusTag` · `StatusChip` · `Priority` · `NotificationBadge` · `Count` · `Dot` · `ColorBar` |
-| `components/banner.md` | `InlineBanner` · `EmptyState` · `Spinner` · `Skeleton` · `ProgressBar` |
+| `components/legend.md` | `Legend` |
+| `components/description-list.md` | `DescriptionList` · `DescriptionItem` |
+| `components/message.md` | `MessageList` · `Message` · `TypingIndicator` |
+
+**표시**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
+| `components/card.md` | `Card` |
+| `components/statistic.md` | `Statistic` · `StatisticGrid` |
+| `components/meter.md` | `Meter` · `MeterBar` |
+| `components/steps.md` | `Steps` |
+| `components/avatar.md` | `Avatar` · `AvatarGroup` |
+| `components/user-profile.md` | `UserProfile` · `Meta` |
+| `components/tag.md` | `InfoTag` |
+| `components/status.md` | `StatusTag` · `StatusChip` · `Priority` · `Dot` · `ColorBar` |
+| `components/badge.md` | `NotificationBadge` · `Count` |
+| `components/banner.md` | `InlineBanner` |
+| `components/empty-state.md` | `EmptyState` |
+| `components/loading.md` | `Spinner` · `Skeleton` · `ProgressBar` |
+
+**이동 · 나누기**
+
+| 파일 | 담긴 컴포넌트 |
+|---|---|
 | `components/tabs.md` | `Tabs` · `TabList` · `Tab` · `TabPanel` |
-| `components/breadcrumb.md` | `Breadcrumb` · `Pagination` |
-| `components/accordion.md` | `Accordion` · `Divider` |
+| `components/breadcrumb.md` | `Breadcrumb` |
+| `components/pagination.md` | `Pagination` |
+| `components/accordion.md` | `Accordion` |
+| `components/divider.md` | `Divider` |
 
 ## 어디에나 통하는 것
 

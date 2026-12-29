@@ -101,10 +101,10 @@ function lanes(events: CalendarEvent[], dates: string[]) {
     });
 }
 
-const tone = (d: string) => ['text-palette-red-1', '', '', '', '', '', 'text-palette-blue-1'][D.weekday(d)];
+const tone = (d: string) => ['text-palette-red-2', '', '', '', '', '', 'text-palette-blue-1'][D.weekday(d)];
 
 function DateMark({ date, today, dim }: { date: string; today: string; dim?: boolean }) {
-  return <time dateTime={date} className={cn('inline-flex size-space-24 flex-none items-center justify-center rounded-full text-body-regular text-neutral-1', tone(date), dim && 'text-neutral-4', date === today && 'bg-brand-1 text-body-medium text-inverse-1 forced-color-adjust-none')}>{D.day(date)}</time>;
+  return <time dateTime={date} className={cn('inline-flex size-space-24 flex-none items-center justify-center rounded-full text-body-regular text-neutral-1', tone(date), dim && 'text-neutral-3', date === today && 'bg-brand-1 text-body-medium text-inverse-1 forced-color-adjust-none')}>{D.day(date)}</time>;
 }
 
 function Month({ at, events, today, onEventClick, onSlotClick }: Shared & { at: string }) {
@@ -170,7 +170,7 @@ function CompactMonth({ at, onDate, events, today, onEventClick, onSlotClick }: 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-space-16">
       <div className="flex-none rounded-8 border border-neutral-2 bg-neutral-1 p-space-4">
-        <div aria-hidden="true" className="grid grid-cols-7">{D.WEEKDAYS.map((w, i) => <span key={w} className={cn('py-space-4 text-center text-caption-medium text-neutral-3', i === 0 && 'text-palette-red-1', i === 6 && 'text-palette-blue-1')}>{w}</span>)}</div>
+        <div aria-hidden="true" className="grid grid-cols-7">{D.WEEKDAYS.map((w, i) => <span key={w} className={cn('py-space-4 text-center text-caption-medium text-neutral-3', i === 0 && 'text-palette-red-2', i === 6 && 'text-palette-blue-1')}>{w}</span>)}</div>
         <div className="grid grid-cols-7">
           {D.days(first, rows * 7).map((d) => {
             const here = on(d);

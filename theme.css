@@ -51,11 +51,11 @@
   --text-color-neutral-2: #555555;
   --text-color-neutral-2-hover: #333333;
   --text-color-neutral-2-pressed: #111111;
-  --text-color-neutral-3: #767676;
+  --text-color-neutral-3: #666666;
   --text-color-neutral-3-hover: #555555;
   --text-color-neutral-3-pressed: #333333;
-  --text-color-neutral-4: #999999;
-  --text-color-neutral-4-hover: #767676;
+  --text-color-neutral-4: #767676;
+  --text-color-neutral-4-hover: #666666;
   --text-color-neutral-4-pressed: #555555;
   --text-color-neutral-disabled: #aaaaaa;
   --border-color-neutral-1: #dddddd;
@@ -148,9 +148,9 @@
   --background-color-warning-2: #ffece2;
   --background-color-warning-2-hover: #fed4bc;
   --background-color-warning-2-pressed: #fdc6a5;
-  --text-color-warning-1: #be5a02;
-  --text-color-warning-1-hover: #a04804;
-  --text-color-warning-1-pressed: #742f00;
+  --text-color-warning-1: #a04804;
+  --text-color-warning-1-hover: #742f00;
+  --text-color-warning-1-pressed: #4b1900;
   --border-color-warning-1: #be5a02;
   --border-color-warning-1-hover: #a04804;
   --border-color-warning-1-pressed: #742f00;
@@ -160,9 +160,9 @@
   --background-color-success-2: #e4f3e4;
   --background-color-success-2-hover: #c0e0be;
   --background-color-success-2-pressed: #aad5a8;
-  --text-color-success-1: #2b8730;
-  --text-color-success-1-hover: #196b20;
-  --text-color-success-1-pressed: #044e0e;
+  --text-color-success-1: #196b20;
+  --text-color-success-1-hover: #044e0e;
+  --text-color-success-1-pressed: #003403;
   --border-color-success-1: #2b8730;
   --border-color-success-1-hover: #196b20;
   --border-color-success-1-pressed: #044e0e;
@@ -805,8 +805,8 @@
   --border-color-palette-black-1-hover: #ffffff;
   --border-color-palette-black-1-pressed: #ffffff;
   --background-color-thumb-disabled: #5c5c5c;
-  --background-color-segment: #4d4d4d;
-  --background-color-segment-hover: #5c5c5c;
+  --background-color-segment: #424242;
+  --background-color-segment-hover: #424242;
   --text-color-palette-on-black: #333333;
   --background-color-palette-red-1: #c0302c;
   --background-color-palette-red-1-hover: #ad2725;
@@ -1130,8 +1130,8 @@
     --border-color-palette-black-1-hover: #ffffff;
     --border-color-palette-black-1-pressed: #ffffff;
     --background-color-thumb-disabled: #5c5c5c;
-    --background-color-segment: #4d4d4d;
-    --background-color-segment-hover: #5c5c5c;
+    --background-color-segment: #424242;
+    --background-color-segment-hover: #424242;
     --text-color-palette-on-black: #333333;
     --background-color-palette-red-1: #c0302c;
     --background-color-palette-red-1-hover: #ad2725;
@@ -1153,6 +1153,25 @@
 }
 
 /* 떠 있는 면 — 어두운 화면에서는 그림자가 안 보여 한 단계 밝은 면으로 구분한다. 안에 든 것의 색도 함께 올라간다 */
+/* 진한 브랜드 면 위 — 안에 든 버튼이 흰 버튼 · 흰 테두리로 바뀐다. 면의 색은 두 화면에서 모두 진하다 */
+@utility surface-strong {
+  --background-color-brand-1: #ffffff;
+  --background-color-brand-1-hover: #f3f3f3;
+  --background-color-brand-1-pressed: #e5e5e5;
+  --text-color-inverse-1: #042c63;
+  --background-color-neutral-1: transparent;
+  --background-color-neutral-1-hover: rgba(255, 255, 255, 0.14);
+  --background-color-neutral-1-pressed: rgba(255, 255, 255, 0.24);
+  --border-color-neutral-1: rgba(255, 255, 255, 0.6);
+  --text-color-neutral-1: #ffffff;
+  --text-color-neutral-2: #ffffff;
+  --text-color-neutral-2-hover: #ffffff;
+  --text-color-neutral-2-pressed: #ffffff;
+  --text-color-brand-1: #ffffff;
+  --text-color-brand-1-hover: #ffffff;
+  --text-color-brand-1-pressed: #ffffff;
+}
+
 @utility surface-raised {
   background-color: var(--background-color-neutral-1);
   @variant dark {

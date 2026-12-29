@@ -56,6 +56,7 @@ export type MenuItemProps = {
   render?: ReactElement;
 };
 
+/** 메뉴의 한 줄 — 누르면 바로 한다 */
 export function MenuItem({ children, icon, end, shortcut, danger, disabled, onClick, render }: MenuItemProps) {
   const inner = <>{icon}<Label>{children}</Label>{end}{shortcut && <span className="flex-none text-neutral-3">{shortcut}</span>}</>;
   const className = cn(ITEM, danger && 'text-danger-1 [&>svg]:text-danger-1');
@@ -75,6 +76,7 @@ export function MenuSection({ label, children }: { label?: string; children: Rea
   );
 }
 
+/** 메뉴 안의 선 — 없애는 일 앞에 */
 export function MenuDivider() {
   return <Divider className="my-space-4" />;
 }
@@ -96,6 +98,7 @@ export function MenuRadioGroup({ value, onValueChange, label, children }: { valu
   );
 }
 
+/** 하나만 고르는 줄. MenuRadioGroup 안에 */
 export function MenuRadioItem({ value, icon, children, disabled }: { value: string; icon?: ReactElement; children: ReactNode; disabled?: boolean }) {
   return <Base.RadioItem value={value} disabled={disabled} closeOnClick className={cn(ITEM, 'data-checked:bg-brand-selected data-checked:text-body-bold')}>{icon}<Label>{children}</Label></Base.RadioItem>;
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import { cn } from './cn.js';
 import * as D from './date.js';
 import { FOCUS, SOLID, SOLID_HOVER, type Color } from './styles.js';
@@ -16,6 +17,12 @@ export type GanttRow = {
   /** 마지막 날(그날까지) */
   end?: string;
   color?: Color;
+  /** 얼마나 됐는지 0 ~ 100. 막대가 그만큼 진하게 찬다 */
+  progress?: number;
+  /** 막대 바로 뒤의 짧은 글 — "60%" · "5일 늦음" */
+  note?: string;
+  /** 늦었거나 막혔다. note가 빨간 글이 되고 경고 아이콘이 붙는다 */
+  late?: boolean;
   children?: GanttRow[];
 };
 
@@ -65,6 +72,8 @@ const range = (row: GanttRow): { start: string; end: string } | null => {
   return kids.length ? { start: kids.map((k) => k.start).sort()[0], end: kids.map((k) => k.end).sort().at(-1)! } : null;
 };
 
+const noted = (row: GanttRow): boolean => Boolean(row.note || row.children?.some(noted));
+
 /** 여러 일의 기간을 한 시간 축에서 견준다. 좁은 자리에서는 왼쪽 표가 이름만 남는다 */
 export function GanttChart<T extends GanttRow>({ label, rows, scale = 'day', columns = [], nameHeader = '업무명', onChange, onRowClick, from, to, className }: GanttChartProps<T>) {
   const now = useNow();
@@ -77,10 +86,10 @@ export function GanttChart<T extends GanttRow>({ label, rows, scale = 'day', col
   const span = useMemo(() => {
     const all = rows.map(range).filter((r) => r !== null);
     const first = all.map((r) => r.start).sort()[0] ?? D.today(), end = all.map((r) => r.end).sort().at(-1) ?? first;
-    const next = { from: [D.addDays(first, -3), wide.current?.from ?? '9999'].sort()[0], to: [D.addDays(end, 7), wide.current?.to ?? ''].sort()[1] };
+    const next = { from: [D.addDays(first, -3), wide.current?.from ?? '9999'].sort()[0], to: [D.addDays(end, rows.some(noted) ? { day: 10, week: 21, month: 60, quarter: 180 }[scale] : 7), wide.current?.to ?? ''].sort()[1] };
     wide.current = next;
     return { from: from ?? next.from, to: to ?? next.to };
-  }, [rows, from, to]);
+  }, [rows, from, to, scale]);
   const units = useMemo(() => makeUnits(scale, span.from, span.to), [scale, span]);
   const w = WIDTH[scale];
   const x = (d: string) => { let i = units.findIndex((u) => D.diffDays(u.start, d) < u.days); if (i < 0) i = units.length - 1; return (i + D.diffDays(units[i].start, d) / units[i].days) * w; };
@@ -95,14 +104,14 @@ export function GanttChart<T extends GanttRow>({ label, rows, scale = 'day', col
     <div ref={box} data-kion="gantt-chart" className={cn('flex min-w-0 overflow-hidden rounded-8 border border-neutral-2 bg-neutral-1', className)}>
       <Table<T>
         label={label} rowKey={(r) => r.id} rowName={(r) => r.name} rows={rows} childRows={(r) => r.children as T[] | undefined} expanded={ids.filter((id) => !closed.includes(id))} onExpandedChange={(open) => setClosed(ids.filter((id) => !open.includes(id)))} onRowClick={onRowClick}
-        columns={[{ key: 'name', header: nameHeader }, ...(small ? [] : columns)]} narrow="scroll" className={cn(small ? 'w-space-120' : 'w-1/2', 'flex-none rounded-none border-0 border-e border-neutral-1')}
+        columns={[{ key: 'name', header: nameHeader }, ...(small ? [] : columns)]} narrow="scroll" className={cn(small ? 'w-[136px] [&_table]:min-w-0 [&_td]:px-space-8 [&_th]:px-space-8' : 'w-1/2', 'flex-none rounded-none border-0 border-e border-neutral-1')}
       />
       <div ref={line} role="group" aria-label={`${label} 막대`} className="scroll-area min-w-0 flex-1 overflow-y-hidden">
         <div className="relative" style={{ width: units.length * w }}>
           <div aria-hidden="true" className="flex h-size-control-l flex-col border-b border-neutral-1 bg-neutral-3 text-neutral-2">
-            <div className="flex min-h-0 flex-1 items-center border-b border-neutral-1 *:h-full *:content-center">{periods.map((p, i) => <span key={i} className="flex-none overflow-hidden border-neutral-1 px-space-8 text-caption-bold whitespace-nowrap not-first:border-s" style={{ width: p.count * w }}>{p.name}</span>)}</div>
+            <div className="flex min-h-0 flex-1 items-center border-b border-neutral-1 *:h-full *:content-center">{periods.map((p, i) => <span key={i} className="flex-none overflow-clip border-neutral-1 text-caption-bold whitespace-nowrap not-first:border-s" style={{ width: p.count * w }}><span className="sticky start-0 px-space-8">{p.name}</span></span>)}</div>
             <div className="flex min-h-0 flex-1">
-              {units.map((u) => <span key={u.start} className={cn('flex flex-none items-center justify-center overflow-hidden border-neutral-1 text-caption-regular whitespace-nowrap text-neutral-3 not-first:border-s', scale === 'day' && u.start === now.today && 'bg-brand-1 text-caption-bold text-inverse-1')} style={{ width: w }}>{u.name}</span>)}
+              {units.map((u) => <span key={u.start} className={cn('flex flex-none items-center justify-center overflow-hidden border-neutral-1 text-caption-regular whitespace-nowrap not-first:border-s', scale === 'day' && u.start === now.today && 'bg-brand-1 text-caption-bold text-inverse-1')} style={{ width: w }}>{u.name}</span>)}
             </div>
           </div>
           <div className="relative">
@@ -127,9 +136,19 @@ function Bar({ row, at, group, x, dayAt, onChange, onClick }: { row: GanttRow; a
   const moved = useRef(false);
   const shown = draft ?? at;
   const left = x(shown.start), width = Math.max(8, x(D.addDays(shown.end, 1)) - left);
-  const text = `${row.name}, ${D.formatDate(shown.start)} ~ ${D.formatDate(shown.end)}`;
+  const text = [row.name, `${D.formatDate(shown.start)} ~ ${D.formatDate(shown.end)}`, row.progress !== undefined && `진행률 ${row.progress}%`, row.note].filter(Boolean).join(', ');
   const place = { insetInlineStart: left, width };
-  if (group) return <span role="img" aria-label={text} className="absolute top-1/2 h-space-12 -translate-y-1/2 rounded-2 bg-neutral-4 forced-color-adjust-none" style={place} />;
+  const done = row.progress === undefined ? null : Math.min(100, Math.max(0, row.progress));
+  // 막대 뒤의 글. 끄는 동안에는 옮겨질 날짜가 보인다. 막대가 화면 밖으로 나가도 끝에 남는다
+  const note = (draft || row.note) && (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 flex items-center">
+      <span className="flex-none" style={{ width: left + width }} />
+      <span className={cn('sticky start-0 end-0 ms-space-4 inline-flex flex-none items-center gap-space-4 rounded-4 px-space-4 text-caption-medium whitespace-nowrap [&>svg]:size-space-12', draft ? 'bg-inverse-2 text-inverse-1' : cn('bg-neutral-1', row.late ? 'text-danger-1' : 'text-neutral-2'))}>
+        {draft ? `${D.formatDate(shown.start)} ~ ${D.formatDate(shown.end)}` : <>{row.late && <TriangleAlert />}{row.note}</>}
+      </span>
+    </span>
+  );
+  if (group) return <><span role="img" aria-label={text} className="absolute top-1/2 h-space-12 -translate-y-1/2 overflow-hidden rounded-2 bg-neutral-4 forced-color-adjust-none" style={place}>{done !== null && <span className="block h-full bg-inverse-4" style={{ width: `${done}%` }} />}</span>{note}</>;
 
   const shift = (kind: Way, days: number) => kind === 'move' ? { start: D.addDays(at.start, days), end: D.addDays(at.end, days) }
     : kind === 'start' ? { start: [D.addDays(at.start, days), at.end].sort()[0], end: at.end } : { start: at.start, end: [D.addDays(at.end, days), at.start].sort()[1] };
@@ -155,16 +174,20 @@ function Bar({ row, at, group, x, dayAt, onChange, onClick }: { row: GanttRow; a
     if (step && onChange) { e.preventDefault(); onChange(shift(e.shiftKey ? 'end' : 'move', step)); }
   };
   const color = row.color ?? 'gray';
-  const handle = (kind: 'start' | 'end') => <span data-way={kind} className={cn('absolute inset-y-0 flex w-[min(8px,33%)] cursor-ew-resize items-center justify-center overflow-hidden bg-overlay-3 opacity-0 group-hover/bar:opacity-100', kind === 'start' ? 'start-0 rounded-s-4' : 'end-0 rounded-e-4')}><span className="pointer-events-none h-space-12 w-space-2 rounded-full bg-thumb" /></span>;
+  const handle = (kind: 'start' | 'end') => <span data-way={kind} className={cn('absolute inset-y-0 flex w-[min(8px,33%)] cursor-ew-resize items-center justify-center bg-overlay-3 opacity-0 group-hover/bar:opacity-100 pointer-coarse:opacity-100 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-space-10 pointer-coarse:after:w-space-24', kind === 'start' ? 'after:end-0' : 'after:start-0', kind === 'start' ? 'start-0 rounded-s-4' : 'end-0 rounded-e-4')}><span className="pointer-events-none h-space-12 w-space-2 rounded-full bg-thumb" /></span>;
   return (
+    <>
     <Tooltip content={text} side="top" disabled={draft !== null}>
       <button
         type="button" aria-label={text} aria-description={onChange ? '왼쪽 오른쪽 화살표로 하루씩 옮기고, Shift와 함께 누르면 끝나는 날을 바꿉니다' : undefined} onPointerDown={down} onKeyDown={keys} onClick={() => { if (!moved.current) onClick?.(); }}
         className={cn('group/bar absolute top-1/2 h-space-20 -translate-y-1/2 rounded-4 forced-color-adjust-none', FOCUS, SOLID[color], onChange ? cn('touch-none', SOLID_HOVER[color], draft ? 'z-1 cursor-grabbing' : 'cursor-grab') : onClick ? 'cursor-pointer' : 'cursor-default')}
         style={place}
       >
+        {done !== null && <span className="pointer-events-none absolute inset-y-0 end-0 rounded-e-4 bg-neutral-1/65" style={{ width: `${100 - done}%` }} />}
         {onChange && <>{handle('start')}{handle('end')}</>}
       </button>
     </Tooltip>
+    {note}
+    </>
   );
 }

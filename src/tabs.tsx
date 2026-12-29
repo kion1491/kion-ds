@@ -32,6 +32,7 @@ export function Tabs({ onValueChange, size = 'l', fill = false, vertical = false
 
 export type TabListProps = { /** 무엇의 탭인지 */ label: string; children: ReactNode; /** 줄 오른쪽 끝의 버튼 */ end?: ReactNode; className?: string };
 
+/** 탭들이 놓이는 줄 */
 export function TabList({ label, children, end, className }: TabListProps) {
   const { vertical } = useContext(Ctx);
   const list = useRef<HTMLDivElement>(null);
@@ -64,6 +65,7 @@ export function TabList({ label, children, end, className }: TabListProps) {
 
 export type TabProps = { value: string; children: string; count?: number; icon?: ReactElement; disabled?: never };
 
+/** 탭 하나 */
 export function Tab({ value, children, count, icon }: TabProps) {
   const { size, fill, vertical } = useContext(Ctx);
   const l = size === 'l' || vertical;
@@ -82,6 +84,7 @@ export function Tab({ value, children, count, icon }: TabProps) {
   );
 }
 
+/** 탭의 내용. value가 같은 탭을 고르면 보인다 */
 export function TabPanel({ value, children, className }: { value: string; children: ReactNode; className?: string }) {
   return <Base.Panel value={value} className={cn('min-w-0 flex-1 rounded-4', FOCUS, className)}>{children}</Base.Panel>;
 }

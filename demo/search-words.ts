@@ -21,15 +21,16 @@ export const WORDS: Record<string, string> = {
   Tabs: '탭', TabList: '탭 줄', Tab: '탭 하나', TabPanel: '탭 내용', Breadcrumb: '경로 | 브레드크럼 위치', Pagination: '쪽 번호 | 페이지네이션 페이징 paging',
   Accordion: '접고 펼치기 | 아코디언 collapse', Divider: '구분선 | 디바이더 line',
   AppShell: '앱 틀 | 헤더 사이드바 메뉴 gnb lnb layout', Page: '화면 틀 | 페이지 제목', Section: '덩어리 | 섹션 구역', Toolbar: '도구 줄 | 툴바 필터 거르기', Form: '폼 | 양식 입력', FormRow: '폼 한 줄 | 나란히',
+  SaveBar: '저장 줄 | 아래 붙는 저장 버튼 sticky save', CenterPage: '가운데 한 칸 화면 | 로그인 가입 완료 login signup', Hero: '큰 머리 | 히어로 랜딩 배너 첫 화면 landing', AnchorNav: '화면 목차 | 앵커 스크롤 toc', ScrollArea: '스크롤 자리 | 넘침 scroll',
+  NumberField: '숫자 입력 | 수량 인원 금액 스테퍼 stepper number', ImageGrid: '사진 격자 | 갤러리 이미지 순서 gallery', Board: '보드 | 칸반 끌어 옮기기 드래그 kanban', Timetable: '시간표 | 회의실 예약 스케줄 booking', Legend: '범례 | 색 설명', DescriptionList: '이름과 값 | 상세 정보 요약 주문 금액 definition', DescriptionItem: '이름과 값 한 줄',
+  MessageList: '대화 | 채팅 메신저 chat', Message: '말풍선 | 채팅 메시지 bubble chat', TypingIndicator: '적는 중 표시 | 타이핑', StatisticGrid: '숫자 상자 묶음 | 통계 지표 요약 kpi', Steps: '단계 | 스테퍼 진행 순서 배송 stepper', ListGroup: '목록 묶음 | 날짜별 그룹',
 };
-/** 배치 문서에 있는 부품 */
-export const LAYOUT = ['AppShell', 'Page', 'Section', 'Toolbar', 'Form', 'FormRow'];
 
 export const PAGE_WORDS: Record<string, string> = {
-  '': '설치 프롬프트 처음 install start', 'guide/install': '설치 install', 'guide/docs': '지침 구조 파일 claude.md', 'foundations/color': '색상 컬러 다크모드 어두운 화면 color dark',
+  '': '설치 프롬프트 처음 install start', 'guide/install': '설치 install', 'guide/docs': '지침 구조 파일 claude.md', 'guide/changes': '변경 이력 새 버전 changelog', 'foundations/primitives': '팔레트 원시 색상 hex palette', 'foundations/color': '색상 컬러 다크모드 어두운 화면 color dark',
   'foundations/typography': '글꼴 폰트 타이포그래피 글씨 font', 'foundations/shape': '둥글기 그림자 선 높이 크기 radius shadow', 'foundations/layout': '레이아웃 여백 간격 그리드 반응형 폭 layout spacing',
   'foundations/icons': '아이콘 그림 lucide icon', 'foundations/tokens': '토큰 변수 값 token', 'components/all': '컴포넌트 전부', components: '컴포넌트 전체 목록',
-  'patterns/tasks': '목록 화면 표 업무 list table', 'patterns/dashboard': '대시보드 홈 통계', 'patterns/settings': '설정 폼 만들기 form', 'patterns/schedule': '일정 달력 calendar',
+  'patterns/tasks': '목록 화면 표 업무 list table', 'patterns/dashboard': '대시보드 홈 통계', 'patterns/settings': '설정 폼 만들기 form', 'patterns/schedule': '일정 달력 calendar', 'patterns/login': '로그인 가입 login signup 인증', 'patterns/pricing': '요금제 가격 추천 pricing plan 랜딩', 'patterns/board': '칸반 보드 kanban 단계 끌기', 'patterns/chat': '대화 채팅 메신저 chat', 'patterns/order': '주문 배송 결제 상세 order', 'patterns/rooms': '회의실 예약 시간표 booking', 'patterns/product': '상품 등록 긴 양식 목차 사진',
   rules: '규칙 원칙 금지 claude.md', 'rules/ui': 'UI UX 규칙', 'rules/check': '검사 린트 kion-check lint',
 };
 

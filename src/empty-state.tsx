@@ -15,6 +15,7 @@ export type EmptyStateProps = {
   className?: string;
 };
 
+/** 비었거나 불러오지 못한 자리 — 왜 그런지와 다음 행동 */
 export function EmptyState({ children, title, icon, size = 'm', actions, className }: EmptyStateProps) {
   if (size === 's') return <p data-kion="empty-state" className={cn('w-full text-body-regular text-neutral-3', className)}>{children}</p>;
   const l = size === 'l';

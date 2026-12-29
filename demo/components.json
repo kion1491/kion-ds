@@ -1,327 +1,66 @@
 [
- {
-  "slug": "button",
-  "title": "Button",
-  "group": "행동",
-  "summary": "행동을 시작하는 버튼. 묶음에 넣으면 크기를 묶음이 정한다.",
-  "names": [
-   "Button",
-   "IconButton",
-   "LinkButton",
-   "ButtonGroup"
-  ]
- },
- {
-  "slug": "split-button",
-  "title": "Split Button · Floating Button · Action Bar",
-  "group": "행동",
-  "summary": "버튼의 다른 모양 셋 — 나뉜 버튼, 떠 있는 버튼, 여럿을 골랐을 때 뜨는 막대.",
-  "names": [
-   "SplitButton",
-   "FloatingButton",
-   "ActionBar"
-  ]
- },
- {
-  "slug": "menu",
-  "title": "Menu",
-  "group": "행동",
-  "summary": "누르면 바로 하는 일의 목록.",
-  "names": [
-   "Menu",
-   "MenuItem",
-   "MenuSection",
-   "MenuDivider",
-   "MenuCheckItem",
-   "MenuRadioGroup",
-   "MenuRadioItem",
-   "MenuSub"
-  ]
- },
- {
-  "slug": "text-field",
-  "title": "Text Field",
-  "group": "입력",
-  "summary": "한 줄 글을 받는다. 레이블을 안 적으면 타입 오류가 난다.",
-  "names": [
-   "TextField"
-  ]
- },
- {
-  "slug": "text-area",
-  "title": "Text Area · Search · Message",
-  "group": "입력",
-  "summary": "글을 적는 다른 필드들 — 여러 줄, 찾기, 줄 안에서 고치기, Enter로 보내기.",
-  "names": [
-   "TextArea",
-   "SearchField",
-   "ExpandableSearch",
-   "InlineTextField",
-   "MessageField"
-  ]
- },
- {
-  "slug": "checkbox",
-  "title": "Checkbox · Radio · Toggle",
-  "group": "입력",
-  "summary": "고르고, 켜고 끈다.",
-  "names": [
-   "Checkbox",
-   "CheckboxGroup",
-   "RadioGroup",
-   "Radio",
-   "Toggle",
-   "IconToggle",
-   "SegmentedControl"
-  ]
- },
- {
-  "slug": "chip",
-  "title": "Chip",
-  "group": "입력",
-  "summary": "보이는 조건을 눌러 고르는 줄과, 고른 조건 · 사람을 보이고 빼는 조각.",
-  "names": [
-   "ChipGroup",
-   "Chip",
-   "InputChip",
-   "AvatarChip"
-  ]
- },
- {
-  "slug": "dropdown",
-  "title": "Dropdown",
-  "group": "입력",
-  "summary": "정해진 목록에서 골라 필드에 남긴다.",
-  "names": [
-   "Dropdown",
-   "InlineDropdown"
-  ]
- },
- {
-  "slug": "date-time",
-  "title": "Date · Time",
-  "group": "입력",
-  "summary": "날 · 기간 · 시각을 받는다. 값은 '2026-12-29' · '09:30' 글자로 주고받는다.",
-  "names": [
-   "DateField",
-   "DateRangeField",
-   "TimeField",
-   "InlineDateField"
-  ]
- },
- {
-  "slug": "color-file",
-  "title": "Color Picker · File Upload",
-  "group": "입력",
-  "summary": "색 고르기와 파일 올리기.",
-  "names": [
-   "ColorPicker",
-   "DropZone",
-   "FileButton"
-  ]
- },
- {
-  "slug": "tooltip",
-  "title": "Tooltip",
-  "group": "위에 뜬다",
-  "summary": "마우스를 올리거나 포커스했을 때 뜨는 짧은 설명.",
-  "names": [
-   "Tooltip",
-   "Truncate"
-  ]
- },
- {
-  "slug": "popover",
-  "title": "Popover",
-  "group": "위에 뜬다",
-  "summary": "연 자리 옆에서 값을 고르거나 짧게 고친다.",
-  "names": [
-   "Popover",
-   "PopoverClose",
-   "EmojiCell",
-   "AppTile"
-  ]
- },
- {
-  "slug": "dialog",
-  "title": "Dialog",
-  "group": "위에 뜬다",
-  "summary": "만들기 · 고치기를 한 가지 끝내는 창과, 하려는 일을 한 번 더 묻는 창.",
-  "names": [
-   "Dialog",
-   "DialogClose",
-   "AlertDialog"
-  ]
- },
- {
-  "slug": "panel",
-  "title": "Panel · 단계가 있는 창",
-  "group": "위에 뜬다",
-  "summary": "목록과 함께 보는 오른쪽 상세, 그리고 Dialog · Panel의 뒤로 · 단계.",
-  "names": [
-   "Panel"
-  ]
- },
- {
-  "slug": "toast",
-  "title": "Toast",
-  "group": "위에 뜬다",
-  "summary": "한 일의 결과를 잠깐 알린다. 하나만 뜬다.",
-  "names": [
-   "toast",
-   "Toaster"
-  ]
- },
- {
-  "slug": "list",
-  "title": "List",
-  "group": "보여 준다",
-  "summary": "항목마다 볼 것이 하나둘일 때.",
-  "names": [
-   "List",
-   "ListItem",
-   "DragHandle",
-   "RowAction",
-   "LeadingTile"
-  ]
- },
- {
-  "slug": "table",
-  "title": "Table",
-  "group": "보여 준다",
-  "summary": "여러 항목을 같은 칸으로 견준다.",
-  "names": [
-   "Table"
-  ]
- },
- {
-  "slug": "tree",
-  "title": "Tree",
-  "group": "보여 준다",
-  "summary": "층이 있는 목록 — 조직도 · 폴더. 화살표 키로 펼치고 접는다.",
-  "names": [
-   "Tree"
-  ]
- },
- {
-  "slug": "calendar",
-  "title": "Calendar",
-  "group": "보여 준다",
-  "summary": "날짜 위에 놓인 일정.",
-  "names": [
-   "Calendar"
-  ]
- },
- {
-  "slug": "gantt-chart",
-  "title": "Gantt Chart",
-  "group": "보여 준다",
-  "summary": "여러 일의 기간. 막대를 끌어 옮기고 끝을 끌어 늘린다.",
-  "names": [
-   "GanttChart"
-  ]
- },
- {
-  "slug": "chart",
-  "title": "Chart",
-  "group": "보여 준다",
-  "summary": "여러 값을 그림으로 견준다. 같은 값의 표가 화면 낭독기용으로 함께 들어 있다.",
-  "names": [
-   "Chart"
-  ]
- },
- {
-  "slug": "meter",
-  "title": "Meter · Statistic",
-  "group": "보여 준다",
-  "summary": "숫자 하나와 그 비율.",
-  "names": [
-   "Meter",
-   "MeterBar",
-   "Statistic"
-  ]
- },
- {
-  "slug": "card",
-  "title": "Card",
-  "group": "보여 준다",
-  "summary": "하나의 대상이나 위젯을 담는 상자.",
-  "names": [
-   "Card",
-   "CardGrid"
-  ]
- },
- {
-  "slug": "avatar",
-  "title": "Avatar",
-  "group": "보여 준다",
-  "summary": "사람과 프로젝트. 이름은 화면 낭독기가 읽는다.",
-  "names": [
-   "Avatar",
-   "AvatarGroup",
-   "UserProfile",
-   "Meta"
-  ]
- },
- {
-  "slug": "tag",
-  "title": "Tag · Status · Badge",
-  "group": "보여 준다",
-  "summary": "누를 수 없는 짧은 정보와, 눌러서 바꾸는 상태.",
-  "names": [
-   "InfoTag",
-   "StatusTag",
-   "StatusChip",
-   "Priority",
-   "NotificationBadge",
-   "Count",
-   "Dot",
-   "ColorBar"
-  ]
- },
- {
-  "slug": "banner",
-  "title": "Banner · Empty · Loading",
-  "group": "보여 준다",
-  "summary": "화면에 남는 안내, 빈 화면, 기다리는 동안.",
-  "names": [
-   "InlineBanner",
-   "EmptyState",
-   "Spinner",
-   "Skeleton",
-   "ProgressBar"
-  ]
- },
- {
-  "slug": "tabs",
-  "title": "Tabs",
-  "group": "나누고 옮겨 간다",
-  "summary": "한 자리에서 다른 내용으로 옮겨 간다.",
-  "names": [
-   "Tabs",
-   "TabList",
-   "Tab",
-   "TabPanel"
-  ]
- },
- {
-  "slug": "breadcrumb",
-  "title": "Breadcrumb · Pagination",
-  "group": "나누고 옮겨 간다",
-  "summary": "어디에 있는지, 몇 쪽인지.",
-  "names": [
-   "Breadcrumb",
-   "Pagination"
-  ]
- },
- {
-  "slug": "accordion",
-  "title": "Accordion · Divider",
-  "group": "나누고 옮겨 간다",
-  "summary": "접고 펼치는 묶음과 나누는 선.",
-  "names": [
-   "Accordion",
-   "Divider"
-  ]
- }
+ {"slug":"app-shell","title":"App Shell","ko":"앱 틀","group":"화면 틀","summary":"헤더 · 왼쪽 메뉴 · 본문 자리. 좁은 화면에서는 메뉴가 서랍이 된다.","names":["AppShell"]},
+ {"slug":"page","title":"Page","ko":"화면","group":"화면 틀","summary":"화면 하나 — 제목 줄, 제목이 붙은 덩어리, 카드 격자.","names":["Page","Section","CardGrid"]},
+ {"slug":"center-page","title":"Center Page","ko":"가운데 한 칸 화면","group":"화면 틀","summary":"로그인 · 가입 · 초대 수락처럼 틀이 없는 화면.","names":["CenterPage"]},
+ {"slug":"hero","title":"Hero","ko":"색 면 큰 머리","group":"화면 틀","summary":"처음 만나는 화면의 첫머리. 색 면 위에 큰 글과 버튼.","names":["Hero"]},
+ {"slug":"toolbar","title":"Toolbar","ko":"도구 줄","group":"화면 틀","summary":"표 · 목록 위의 검색과 거르기.","names":["Toolbar"]},
+ {"slug":"form","title":"Form","ko":"폼 · 저장 줄","group":"화면 틀","summary":"필드를 쌓고, 끝내는 버튼을 붙인다.","names":["Form","FormRow","SaveBar"]},
+ {"slug":"anchor-nav","title":"Anchor Nav","ko":"목차","group":"화면 틀","summary":"긴 화면의 목차. 지금 읽는 자리가 저절로 표시된다.","names":["AnchorNav"]},
+ {"slug":"scroll-area","title":"Scroll Area","ko":"스크롤 자리","group":"화면 틀","summary":"넘칠 때만 막대가 생기는 자리.","names":["ScrollArea"]},
+ {"slug":"button","title":"Button","ko":"버튼","group":"행동","summary":"행동을 시작하는 버튼. 묶음에 넣으면 크기를 묶음이 정한다.","names":["Button","LinkButton","ButtonGroup"]},
+ {"slug":"icon-button","title":"Icon Button","ko":"아이콘 버튼","group":"행동","summary":"아이콘만으로 뜻이 통하는 버튼과, 켜고 끄는 아이콘.","names":["IconButton","IconToggle"]},
+ {"slug":"split-button","title":"Split Button","ko":"나뉜 버튼","group":"행동","summary":"자주 하는 행동 하나와 같은 종류의 다른 행동.","names":["SplitButton"]},
+ {"slug":"floating-button","title":"Floating Button","ko":"떠 있는 버튼","group":"행동","summary":"내용 위에 떠 있는 버튼 — 맨 위로 · 채팅 · 새 글.","names":["FloatingButton"]},
+ {"slug":"action-bar","title":"Action Bar","ko":"선택 막대","group":"행동","summary":"여럿을 골랐을 때 아래에 뜨는 막대.","names":["ActionBar"]},
+ {"slug":"menu","title":"Menu","ko":"메뉴","group":"행동","summary":"누르면 바로 하는 일의 목록.","names":["Menu","MenuItem","MenuSection","MenuDivider","MenuCheckItem","MenuRadioGroup","MenuRadioItem","MenuSub"]},
+ {"slug":"text-field","title":"Text Field","ko":"입력창","group":"입력","summary":"한 줄 글을 받는다. 레이블을 안 적으면 타입 오류가 난다.","names":["TextField","InlineTextField"]},
+ {"slug":"text-area","title":"Text Area","ko":"여러 줄 입력","group":"입력","summary":"저장하는 여러 줄 글. 적는 만큼 늘어난다.","names":["TextArea"]},
+ {"slug":"search-field","title":"Search Field","ko":"검색창","group":"입력","summary":"찾는 말을 받는다.","names":["SearchField","ExpandableSearch"]},
+ {"slug":"message-field","title":"Message Field","ko":"댓글 입력","group":"입력","summary":"Enter로 보내는 글 — 댓글 · 채팅.","names":["MessageField"]},
+ {"slug":"number-field","title":"Number Field","ko":"숫자 입력","group":"입력","summary":"수량 · 인원처럼 하나씩 늘리고 줄이는 숫자.","names":["NumberField"]},
+ {"slug":"dropdown","title":"Dropdown","ko":"드롭다운","group":"입력","summary":"정해진 목록에서 골라 필드에 남긴다.","names":["Dropdown","InlineDropdown"]},
+ {"slug":"date-field","title":"Date Field","ko":"날짜 입력","group":"입력","summary":"날과 기간을 받는다. 값은 '2026-12-29' 글자로 주고받는다.","names":["DateField","DateRangeField","InlineDateField"]},
+ {"slug":"time-field","title":"Time Field","ko":"시각 입력","group":"입력","summary":"시각을 받는다. 값은 '09:30' 글자로 주고받는다.","names":["TimeField"]},
+ {"slug":"color-picker","title":"Color Picker","ko":"색 고르기","group":"입력","summary":"정해진 색 가운데 하나를 고른다.","names":["ColorPicker"]},
+ {"slug":"file-upload","title":"File Upload","ko":"파일 올리기","group":"입력","summary":"끌어 놓는 자리와 누르는 버튼을 함께 둔다.","names":["DropZone","FileButton"]},
+ {"slug":"image-grid","title":"Image Grid","ko":"사진 순서","group":"입력","summary":"올린 사진을 보이고, 끌어서 순서를 바꾼다.","names":["ImageGrid"]},
+ {"slug":"checkbox","title":"Checkbox","ko":"체크박스","group":"선택","summary":"여럿 고르기와, 저장을 눌러야 반영되는 켜고 끄기.","names":["Checkbox","CheckboxGroup"]},
+ {"slug":"radio","title":"Radio","ko":"라디오","group":"선택","summary":"둘에서 넷 가운데 하나.","names":["RadioGroup","Radio"]},
+ {"slug":"toggle","title":"Toggle","ko":"토글","group":"선택","summary":"누르는 순간 반영되는 켜고 끄기.","names":["Toggle"]},
+ {"slug":"segmented-control","title":"Segmented Control","ko":"보기 전환","group":"선택","summary":"같은 내용을 보는 방식 둘에서 다섯.","names":["SegmentedControl"]},
+ {"slug":"chip","title":"Chip","ko":"칩","group":"선택","summary":"보이는 조건을 눌러 고르고, 고른 조건 · 사람을 보이고 뺀다.","names":["ChipGroup","Chip","InputChip","AvatarChip"]},
+ {"slug":"tooltip","title":"Tooltip","ko":"툴팁","group":"겹쳐 뜨는 것","summary":"마우스를 올리거나 포커스했을 때 뜨는 짧은 설명.","names":["Tooltip","Truncate"]},
+ {"slug":"popover","title":"Popover","ko":"팝오버","group":"겹쳐 뜨는 것","summary":"연 자리 옆에서 값을 고르거나 짧게 고친다.","names":["Popover","PopoverClose","EmojiCell","AppTile"]},
+ {"slug":"dialog","title":"Dialog","ko":"창","group":"겹쳐 뜨는 것","summary":"만들기 · 고치기를 한 가지 끝내는 창. 단계도 둘 수 있다.","names":["Dialog","DialogClose"]},
+ {"slug":"alert-dialog","title":"Alert Dialog","ko":"확인 창","group":"겹쳐 뜨는 것","summary":"하려는 일을 한 번 더 묻는다. 답할 때까지 막는다.","names":["AlertDialog"]},
+ {"slug":"panel","title":"Panel","ko":"옆 패널","group":"겹쳐 뜨는 것","summary":"목록과 함께 보는 오른쪽 상세.","names":["Panel"]},
+ {"slug":"toast","title":"Toast","ko":"토스트","group":"겹쳐 뜨는 것","summary":"한 일의 결과를 잠깐 알린다. 하나만 뜬다.","names":["toast","Toaster"]},
+ {"slug":"list","title":"List","ko":"목록","group":"데이터","summary":"항목마다 볼 것이 하나둘일 때. 끌어서 순서도 바꾼다.","names":["List","ListItem","ListGroup","DragHandle","RowAction","LeadingTile"]},
+ {"slug":"table","title":"Table","ko":"표","group":"데이터","summary":"여러 항목을 같은 칸으로 견준다.","names":["Table"]},
+ {"slug":"tree","title":"Tree","ko":"트리","group":"데이터","summary":"층이 있는 목록 — 조직도 · 폴더. 화살표 키로 펼치고 접는다.","names":["Tree"]},
+ {"slug":"board","title":"Board","ko":"칸반 보드","group":"데이터","summary":"단계마다 열을 두고 카드를 끌어 옮긴다.","names":["Board"]},
+ {"slug":"calendar","title":"Calendar","ko":"달력","group":"데이터","summary":"날짜 위에 놓인 일정.","names":["Calendar"]},
+ {"slug":"timetable","title":"Timetable","ko":"시간표","group":"데이터","summary":"여러 회의실 · 사람의 하루. 빈 칸을 눌러 잡는다.","names":["Timetable"]},
+ {"slug":"gantt-chart","title":"Gantt Chart","ko":"간트 차트","group":"데이터","summary":"여러 일의 기간. 막대를 끌어 옮기고 끝을 끌어 늘린다.","names":["GanttChart"]},
+ {"slug":"chart","title":"Chart","ko":"차트","group":"데이터","summary":"여러 값을 그림으로 견준다. 같은 값의 표가 화면 낭독기용으로 함께 들어 있다.","names":["Chart"]},
+ {"slug":"legend","title":"Legend","ko":"색 설명","group":"데이터","summary":"색이 무엇을 뜻하는지.","names":["Legend"]},
+ {"slug":"description-list","title":"Description List","ko":"이름과 값","group":"데이터","summary":"주문 금액 · 상세 정보처럼 이름과 값이 짝인 줄들.","names":["DescriptionList","DescriptionItem"]},
+ {"slug":"message","title":"Message","ko":"대화","group":"데이터","summary":"채팅의 말풍선과 \"입력하고 있습니다\".","names":["MessageList","Message","TypingIndicator"]},
+ {"slug":"card","title":"Card","ko":"카드","group":"표시","summary":"하나의 대상이나 위젯을 담는 상자.","names":["Card"]},
+ {"slug":"statistic","title":"Statistic","ko":"큰 숫자","group":"표시","summary":"숫자 하나와 그 변화. 여럿이면 한 상자로 묶는다.","names":["Statistic","StatisticGrid"]},
+ {"slug":"meter","title":"Meter","ko":"비율 막대","group":"표시","summary":"전체 가운데 얼마인지.","names":["Meter","MeterBar"]},
+ {"slug":"steps","title":"Steps","ko":"단계","group":"표시","summary":"지금 몇 번째 단계인지 — 주문 · 배송 · 가입.","names":["Steps"]},
+ {"slug":"avatar","title":"Avatar","ko":"사람 사진","group":"표시","summary":"사람과 프로젝트의 그림.","names":["Avatar","AvatarGroup"]},
+ {"slug":"user-profile","title":"User Profile","ko":"사람 정보","group":"표시","summary":"사진 · 이름 · 소속과, 날짜 · 작성자를 잇는 보조 줄.","names":["UserProfile","Meta"]},
+ {"slug":"tag","title":"Tag","ko":"태그","group":"표시","summary":"이름 옆의 짧은 정보. 누를 수 없다.","names":["InfoTag"]},
+ {"slug":"status","title":"Status","ko":"상태","group":"표시","summary":"상태와 우선순위, 색으로 구별하는 점과 띠.","names":["StatusTag","StatusChip","Priority","Dot","ColorBar"]},
+ {"slug":"badge","title":"Badge","ko":"배지","group":"표시","summary":"읽지 않은 수와 개수.","names":["NotificationBadge","Count"]},
+ {"slug":"banner","title":"Banner","ko":"안내 띠","group":"표시","summary":"화면에 계속 남는 안내.","names":["InlineBanner"]},
+ {"slug":"empty-state","title":"Empty State","ko":"빈 화면","group":"표시","summary":"비었거나 불러오지 못했을 때.","names":["EmptyState"]},
+ {"slug":"loading","title":"Loading","ko":"기다림","group":"표시","summary":"기다리는 동안.","names":["Spinner","Skeleton","ProgressBar"]},
+ {"slug":"tabs","title":"Tabs","ko":"탭","group":"이동 · 나누기","summary":"한 자리에서 다른 내용으로 옮겨 간다.","names":["Tabs","TabList","Tab","TabPanel"]},
+ {"slug":"breadcrumb","title":"Breadcrumb","ko":"경로","group":"이동 · 나누기","summary":"어디에 있는지.","names":["Breadcrumb"]},
+ {"slug":"pagination","title":"Pagination","ko":"쪽 번호","group":"이동 · 나누기","summary":"쌓인 것을 쪽으로 나눠 본다.","names":["Pagination"]},
+ {"slug":"accordion","title":"Accordion","ko":"접고 펼치기","group":"이동 · 나누기","summary":"접고 펼치는 묶음.","names":["Accordion"]},
+ {"slug":"divider","title":"Divider","ko":"구분선","group":"이동 · 나누기","summary":"나누는 선. 가운데에 글을 둘 수 있다.","names":["Divider"]}
 ]

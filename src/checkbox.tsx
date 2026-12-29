@@ -40,6 +40,7 @@ export type CheckboxProps = Name & {
   className?: string;
 };
 
+/** 고르거나 고르지 않는다. 저장을 눌러야 반영되는 켜고 끄기 */
 export function Checkbox({ label, size = 'm', onCheckedChange, help, error, className, ...props }: CheckboxProps) {
   const l = size === 'l';
   const box = (

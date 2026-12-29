@@ -65,6 +65,7 @@ export type ButtonProps = Base & {
   children: ReactNode;
 };
 
+/** 행동을 시작하는 버튼 */
 export function Button({ variant = 'primary', size, render, className, ref, ...props }: ButtonProps) {
   const group = useContext(SizeContext);
   return useRender({
@@ -93,6 +94,7 @@ export type IconButtonProps = Omit<Base, 'aria-label' | 'title'> & {
 
 const BADGE_AT = { xs: 'top-space-4 right-space-4', s: 'top-space-6 right-space-6', m: 'top-space-6 right-space-6', l: 'top-space-8 right-space-8', xl: 'top-space-10 right-space-10' };
 
+/** 아이콘만 있는 버튼. label이 이름이자 툴팁이 된다 */
 export function IconButton({ label, variant = 'outline', size, badge, render, className, ref, children, ...props }: IconButtonProps) {
   const group = useContext(SizeContext);
   const at = size ?? group ?? 'm';
@@ -164,6 +166,7 @@ export type ButtonGroupProps = ComponentProps<'div'> & {
   size?: ControlSize;
 };
 
+/** 나란히 놓는 버튼들. 크기와 간격을 묶음이 정한다 */
 export function ButtonGroup({ align = 'right', size = 'm', className, ...props }: ButtonGroupProps) {
   return (
     <SizeContext value={size}>

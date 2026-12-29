@@ -133,6 +133,19 @@ ${DARK('    ')}
 }
 
 /* 떠 있는 면 — 어두운 화면에서는 그림자가 안 보여 한 단계 밝은 면으로 구분한다. 안에 든 것의 색도 함께 올라간다 */
+/* 진한 브랜드 면 위 — 안에 든 버튼이 흰 버튼 · 흰 테두리로 바뀐다. 면의 색은 두 화면에서 모두 진하다 */
+@utility surface-strong {
+  ${key('bg-brand-1')}: ${v('gray-white')};
+  ${key('bg-brand-1-hover')}: ${v('gray-100')};
+  ${key('bg-brand-1-pressed')}: ${v('gray-200')};
+  ${key('fg-inverse-1')}: ${v('brand-700')};
+  ${key('bg-neutral-1')}: transparent;
+  ${key('bg-neutral-1-hover')}: rgba(255, 255, 255, 0.14);
+  ${key('bg-neutral-1-pressed')}: rgba(255, 255, 255, 0.24);
+  ${key('border-neutral-1')}: rgba(255, 255, 255, 0.6);
+  ${['fg-neutral-1', 'fg-neutral-2', 'fg-neutral-2-hover', 'fg-neutral-2-pressed', 'fg-brand-1', 'fg-brand-1-hover', 'fg-brand-1-pressed'].map((n) => `${key(n)}: ${v('gray-white')};`).join('\n  ')}
+}
+
 @utility surface-raised {
   background-color: ${ref('bg-neutral-1')};
   @variant dark {
@@ -281,9 +294,10 @@ ${table('테두리 색', '클래스 (`border`와 함께)', colors('border', 'bor
 ${table('간격 · 크기', '이름 (`gap-` · `p-` · `mt-` · `h-` · `w-` 뒤에 붙인다)', all.filter((t) => /^(space|size)-/.test(t.name)).map((t) => row(t.name, `${t.value}${narrow(t.name)} · ${t.description}`)))}
 ${table('둥글기 · 그림자', '클래스', all.filter((t) => /^radius-\d/.test(t.name)).map((t) => row(t.name.replace('radius', 'rounded'), t.description)).concat(all.filter((t) => t.file === 'shadow').map((t) => row(t.name, t.description))))}`);
 const icons = read('icons');
-const map = Object.entries(icons).filter(([k]) => !k.startsWith('$'));
+const iconGroups = Object.entries(icons).filter(([k]) => !k.startsWith('$')).map(([g, list]) => [g, Object.entries(list)]);
+const map = iconGroups.flatMap(([, list]) => list);
 const iconDoc = readFileSync(new URL('docs/icons.md', ROOT), 'utf8');
 // 문서 사이트의 아이콘 표 — 이름표의 아이콘만 가져온다
-writeFileSync(new URL('demo/icons.gen.ts', ROOT), `// tokens/icons.json에서 만들어진다 — 손으로 고치지 않는다\nimport { ${map.map(([n]) => n).join(', ')} } from 'lucide-react';\nexport const ICONS = [${map.map(([n, use]) => `[${JSON.stringify(n)}, ${n}, ${JSON.stringify(use)}]`).join(', ')}] as const;\n`);
-writeFileSync(new URL('docs/icons.md', ROOT), iconDoc.replace(/<!-- 이름표 시작 -->[\s\S]*<!-- 이름표 끝 -->/, `<!-- 이름표 시작 -->\n| 뜻 | 이름 |\n|---|---|\n${map.map(([n, use]) => `| ${use} | \`${n}\` |`).join('\n')}\n<!-- 이름표 끝 -->`));
+writeFileSync(new URL('demo/icons.gen.ts', ROOT), `// tokens/icons.json에서 만들어진다 — 손으로 고치지 않는다\nimport { ${map.map(([n]) => n).join(', ')} } from 'lucide-react';\nexport const ICONS = [${iconGroups.flatMap(([g, list]) => list.map(([n, use]) => `[${JSON.stringify(n)}, ${n}, ${JSON.stringify(use)}, ${JSON.stringify(g)}]`)).join(', ')}] as const;\n`);
+writeFileSync(new URL('docs/icons.md', ROOT), iconDoc.replace(/<!-- 이름표 시작 -->[\s\S]*<!-- 이름표 끝 -->/, `<!-- 이름표 시작 -->\n${iconGroups.map(([g, list]) => `### ${g}\n\n${list.map(([n, use]) => `\`${n}\` ${use}`).join(', ')}`).join('\n\n')}\n<!-- 이름표 끝 -->`));
 console.log(`테마 ${theme.length} · 텍스트 스타일 ${textStyles.length}`);

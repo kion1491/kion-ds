@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useLayoutEffect, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from 'react';
 import { Dialog as Base } from '@base-ui/react/dialog';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import { ButtonGroup, IconButton } from './button.js';
@@ -126,7 +126,8 @@ export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav
             {navResizable && <NavHandle label={`${navLabel} 폭`} controls={navId} width={navWidth} onChange={setNavWidth} />}
           </nav>
         )}
-        {children}
+        {/* 옆으로 비켜서는 Panel(push)이 열리면 그 폭만큼 자리를 비운다 */}
+        <div className="flex min-w-0 flex-1 lg:pe-(--app-panel,0px)">{children}</div>
       </div>
     </div>
   );
@@ -142,19 +143,20 @@ export type PageProps = {
   actions?: ReactNode;
   /** 제목 아래 — <Tabs><TabList>…</TabList></Tabs> */
   tabs?: ReactNode;
-  /** full(기본) 목록 · 표 · 대시보드 · post 글 · 폼처럼 읽고 적는 화면(680) */
+  /** full(기본) 목록 · 표 · 대시보드 · post 글 · 폼처럼 읽고 적는 화면(680). 넓은 화면에서는 가운데 놓인다 */
   width?: 'full' | 'post';
   /** 화면은 그대로 두고 안의 표 · 달력만 스크롤한다. 그 요소에 className="min-h-0 flex-1" */
   fill?: boolean;
+  /** 본문은 스크롤되고 이것은 화면 아래에 늘 붙어 있다 — 대화의 MessageField. 제목도 위에 남는다 */
+  bottom?: ReactNode;
   children: ReactNode;
 };
 
 /** 화면 하나 — 제목 줄과 본문. 여백은 폭에 맞춰 스스로 줄어든다 */
-export function Page({ title, description, breadcrumb, actions, tabs, width = 'full', fill, children }: PageProps) {
-  return (
-    <main id="main" tabIndex={-1} data-kion="page" className={cn('scroll-area relative flex min-w-0 flex-1 flex-col overflow-x-hidden px-space-layout-margin pt-space-layout-top pb-space-layout-section outline-none', fill && 'md:overflow-hidden md:pb-space-layout-group')}>
-      <div className={cn('flex w-full min-w-0 flex-col', fill && 'md:min-h-0 md:flex-1', width === 'post' ? 'max-w-size-layout-post' : 'max-w-(--page-max)')}>
-        <div data-page-head="" className="mb-space-layout-group flex flex-none flex-col gap-space-8">
+export function Page({ title, description, breadcrumb, actions, tabs, width = 'full', fill, bottom, children }: PageProps) {
+  const room = width === 'post' ? 'mx-auto max-w-size-layout-post' : 'max-w-(--page-max)';
+  const head = (
+        <div data-page-head="" className={cn('flex flex-none flex-col gap-space-8', bottom ? 'mb-space-12' : 'mb-space-layout-group')}>
           {breadcrumb}
           <div className="flex flex-wrap items-center gap-x-space-16 gap-y-space-12">
             <div className="flex min-w-0 flex-1 basis-[240px] flex-col gap-space-4">
@@ -165,6 +167,18 @@ export function Page({ title, description, breadcrumb, actions, tabs, width = 'f
           </div>
           {tabs}
         </div>
+  );
+  if (bottom) return (
+    <main id="main" tabIndex={-1} data-kion="page" className="relative flex min-w-0 flex-1 flex-col pt-space-layout-top outline-none">
+      <div className="flex-none border-b border-neutral-2 px-space-layout-margin"><div className={cn('w-full', room)}>{head}</div></div>
+      <div className="scroll-area flex min-h-0 flex-1 flex-col overflow-x-hidden px-space-layout-margin py-space-16"><div className={cn('flex w-full min-w-0 flex-1 flex-col *:shrink-0', room)}>{children}</div></div>
+      <div className="flex-none px-space-layout-margin pt-space-8 pb-[calc(var(--spacing-space-16)+env(safe-area-inset-bottom))]"><div className={cn('w-full', room)}>{bottom}</div></div>
+    </main>
+  );
+  return (
+    <main id="main" tabIndex={-1} data-kion="page" className={cn('scroll-area relative flex min-w-0 flex-1 flex-col overflow-x-hidden px-space-layout-margin pt-space-layout-top pb-space-layout-section outline-none has-[[data-kion=floating-button][data-fixed]]:pb-space-96', fill && 'md:overflow-hidden md:pb-space-layout-group')}>
+      <div className={cn('flex w-full min-w-0 flex-col', fill && 'md:min-h-0 md:flex-1', room)}>
+        {head}
         {children}
       </div>
     </main>
@@ -193,10 +207,10 @@ export function Section({ title, description, actions, children }: SectionProps)
   );
 }
 
-const COLUMNS = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' };
+const COLUMNS = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4', '2:1': 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' };
 
-/** 카드 격자. 휴대폰은 한 줄, 태블릿은 둘, 데스크톱은 columns만큼. 3이 기본, 숫자 하나뿐인 카드는 4, 글과 차트가 넓은 카드는 2 */
-export function CardGrid({ columns = 3, children }: { columns?: 2 | 3 | 4; children: ReactNode }) {
+/** 카드 격자. 휴대폰은 한 줄, 태블릿은 둘, 데스크톱은 columns만큼. 3이 기본, 숫자 하나뿐인 카드는 4, 글과 차트가 넓은 카드는 2. '2:1'은 넓은 카드(차트)와 좁은 카드(비율 · 할 일)를 나란히 */
+export function CardGrid({ columns = 3, children }: { columns?: 2 | 3 | 4 | '2:1'; children: ReactNode }) {
   return <div data-kion="card-grid" className={cn('grid min-w-0 gap-space-layout-gutter', COLUMNS[columns])}>{children}</div>;
 }
 
@@ -213,15 +227,69 @@ export function Toolbar({ children, end, label = '거르기' }: { children: Reac
 export type FormProps = Omit<ComponentProps<'form'>, 'className'> & {
   /** 끝내는 버튼들 — 취소 → 저장 순서. 없애는 버튼은 여기 두지 않고 폼 아래 다른 Section에 */
   footer?: ReactNode;
+  /** footer를 화면 아래에 붙인다. 한 화면보다 긴 양식에. 글은 지금 상태 — "저장하지 않은 것이 있습니다" */
+  saveBar?: boolean | string;
 };
 
 /** 위아래로 쌓은 필드들. 폭은 Page width="post"나 Dialog가 정한다 */
-export function Form({ footer, children, ...props }: FormProps) {
+export function Form({ footer, saveBar, children, ...props }: FormProps) {
   return (
     <form noValidate {...props} data-kion="form" className="flex min-w-0 flex-col gap-space-24">
       {children}
-      {footer && <ButtonGroup>{footer}</ButtonGroup>}
+      {footer && (saveBar ? <SaveBar status={saveBar === true ? undefined : saveBar}>{footer}</SaveBar> : <ButtonGroup>{footer}</ButtonGroup>)}
     </form>
+  );
+}
+
+export type SaveBarProps = {
+  /** 지금 상태와 저장할 수 없는 까닭 — "바꾼 것이 없습니다" · "빠진 곳 2곳" */
+  status?: ReactNode;
+  /** 취소(되돌리기) → 저장 순서의 Button들 */
+  children: ReactNode;
+};
+
+/** 화면 아래에 늘 붙어 있는 저장 줄. 긴 양식과 설정에서. Page 안 맨 끝에 둔다 */
+export function SaveBar({ status, children }: SaveBarProps) {
+  return (
+    <div data-kion="save-bar" role="group" aria-label="저장" className="sticky bottom-0 z-3 mt-space-24 flex flex-none flex-wrap items-center gap-x-space-16 gap-y-space-8 border-t border-neutral-1 bg-neutral-1 pt-space-12 pb-[calc(var(--spacing-space-12)+env(safe-area-inset-bottom))] in-data-[kion=page]:-bottom-space-layout-section in-data-[kion=page]:-mb-space-layout-section in-data-[kion=page]:border-transparent in-data-[kion=page]:before:absolute in-data-[kion=page]:before:inset-y-0 in-data-[kion=page]:before:-inset-x-[100vw] in-data-[kion=page]:before:-z-1 in-data-[kion=page]:before:border-t in-data-[kion=page]:before:border-neutral-1 in-data-[kion=page]:before:bg-neutral-1">
+      {/* 바뀔 때 읽어 주도록 자리는 늘 있다 */}
+      <span role="status" className="min-w-0 flex-1 text-neutral-2 max-md:basis-full max-md:empty:hidden">{status}</span>
+      <ButtonGroup className="ms-auto max-md:flex-1 max-md:*:flex-1">{children}</ButtonGroup>
+    </div>
+  );
+}
+
+export type CenterPageProps = {
+  /** 서비스 로고나 이름 */
+  brand?: ReactNode;
+  /** 화면 제목(h1) */
+  title: string;
+  description?: ReactNode;
+  /** 1024 이상에서 왼쪽 절반을 채우는 것 — <Hero /> · <img alt="" />. 처음 만나는 화면의 인상을 정한다 */
+  aside?: ReactElement;
+  /** 상자 아래 — 가입 · 문의 링크 */
+  footer?: ReactNode;
+  /** Form 하나 */
+  children: ReactNode;
+};
+
+/** 가운데 한 칸만 있는 화면 — 로그인 · 가입 · 비밀번호 찾기 · 초대 수락. AppShell 없이 쓴다 */
+export function CenterPage({ brand, title, description, aside, footer, children }: CenterPageProps) {
+  return (
+    <div data-kion="center-page" className="flex min-h-dvh bg-neutral-1 text-body-regular text-neutral-1 md:bg-neutral-2">
+      {aside && <div className="relative min-w-0 flex-1 max-lg:hidden [&>*]:absolute [&>*]:inset-0 [&>*]:size-full [&>*]:rounded-none [&>img]:object-cover">{aside}</div>}
+      <main id="main" tabIndex={-1} className={cn('flex min-w-0 flex-1 flex-col items-center justify-center gap-space-24 px-space-layout-margin py-space-32 outline-none', aside && 'lg:bg-neutral-1')}>
+        <div className={cn('flex w-full max-w-dialog-s flex-col gap-space-32 md:rounded-16 md:border md:border-neutral-1 md:bg-neutral-1 md:p-space-40', aside && 'lg:border-transparent')}>
+          <div className="flex flex-col gap-space-8">
+            {brand && <div className="mb-space-16 flex items-center">{brand}</div>}
+            <h1 className="text-heading-2-bold wrap-anywhere">{title}</h1>
+            {description && <p className="text-neutral-2">{description}</p>}
+          </div>
+          {children}
+        </div>
+        {footer && <div className="text-neutral-2">{footer}</div>}
+      </main>
+    </div>
   );
 }
 

@@ -40,6 +40,7 @@ export type ProgressBarProps = {
   className?: string;
 };
 
+/** 끝나 가는 일이 얼마나 됐는지 */
 export function ProgressBar({ label, value, size = 'm', error, className }: ProgressBarProps) {
   const unknown = value === undefined;
   return (
