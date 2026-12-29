@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Breadcrumb, Card, CardGrid, InlineBanner, LinkButton, Page, Section } from 'kion-ds';
+import { Breadcrumb, Button, Card, CardGrid, Hero, InlineBanner, LinkButton, Page, Section } from 'kion-ds';
+import { Mark } from './logo';
 import { Code, Md, doc } from './md';
-import { to } from './routes';
+import { PARTS, to } from './routes';
 
 const SITE = 'https://kion1491.github.io/kion-ds/';
 const PROMPT = `Kion DS(npm 패키지 kion-ds)를 이 폴더에서 쓸 수 있게 준비해 줘.
@@ -26,6 +27,7 @@ const Go = ({ path, title, children }: { path: string; title: string; children: 
 export function Start() {
   return (
     <Page title="시작하기" description="Kion DS를 프로젝트에 바로 가져다 쓰는 법. AI 도구에 프롬프트 하나를 붙여 넣으면 설치부터 확인까지 끝난다.">
+      <Hero title="한 벌로 맞는 화면" description={`React 19 · Tailwind 4 디자인시스템. 컴포넌트 ${PARTS.length}가지와 AI가 읽는 지침이 함께 들어 있다.`} media={<Mark className="hero-mark mx-auto block max-w-full" />} actions={<><Button render={<a href={to('components')} />}>컴포넌트 보기</Button><Button variant="secondary" render={<a href={to('patterns')} />}>화면 예 보기</Button></>} />
       <Section title="AI에게 맡기기 — 프롬프트 하나로 시작" description="개발을 몰라도 된다. 폴더를 열고 붙여 넣는다.">
         <div className="flex min-w-0 flex-col gap-space-16">
           <InlineBanner tone="warning">웹 · 모바일 채팅처럼 파일을 만들 수 없는 AI에서는 설치되지 않습니다. 폴더에서 명령을 실행할 수 있는 도구(Claude Code · Codex 등)에 붙여 넣으세요.</InlineBanner>

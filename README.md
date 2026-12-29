@@ -84,6 +84,7 @@ npm run demo:build && npm test
 | `CLAUDE.md` | AI가 가장 먼저 읽는 길 안내와 철칙 |
 | `docs/` | 주제마다 한 파일 — 시작하기(`start`) · 배치 · 색 · 글자 · 모양 · 아이콘 · 토큰 · 패턴 · 화면 규칙 · 검사기 |
 | `docs/components/` | 컴포넌트마다 한 파일 — 언제 쓰나 · 쓰는 법 · 규칙 |
+| `demo/logo.tsx` · `demo/favicon.*` | Kion 공식 로고와 탭 아이콘. 문서 사이트에서만 쓰고 패키지에는 싣지 않는다 |
 | `demo/` | 문서 사이트. 지침 파일을 그대로 읽어 보여 준다 |
 | `demo/screens.tsx` · `demo/screens-more.tsx` | 완성된 화면 예. 패키지에 함께 실린다 |
 | `demo/components.json` | 컴포넌트의 묶음과 이름. 문서 사이트와 속성 표가 이것을 따른다 |

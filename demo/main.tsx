@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Code, Monitor, Moon, Sun } from 'lucide-react';
-import { Accordion, AppShell, EmptyState, IconButton, InfoTag, List, ListItem, Page, SegmentedControl, Toaster, useTheme } from 'kion-ds';
+import { Accordion, AppShell, EmptyState, IconButton, List, ListItem, Page, SegmentedControl, Toaster, useTheme } from 'kion-ds';
 import { version } from '../package.json';
 import { ComponentPage, ComponentsAll, ComponentsIndex } from './component-pages';
 import { Foundations } from './foundations';
 import { DocPage, PatternsIndex, RulesIndex, Start, Structure } from './pages';
 import { FRAMES } from './parts';
 import { ALIAS, FOUNDATIONS, GROUPS, GUIDE, MENU, PARTS, PATTERNS, RULES, to, type Link } from './routes';
+import { Logo, Mark } from './logo';
 import { Search } from './search';
 import { Dashboard, ProjectSettings, Schedule, TaskList } from './screens';
 import { Chat, Kanban, Login, OrderDetail, Pricing, ProductForm, Rooms } from './screens-more';
@@ -72,6 +73,10 @@ function Links({ label, links, path }: { label: string; links: Link[]; path: str
 function Nav({ path }: { path: string }) {
   return (
     <>
+      <a href={to('')} className="flex items-center gap-space-12 rounded-8 p-space-8 text-neutral-1 no-underline hover:bg-neutral-1-hover max-lg:hidden">
+        <span className="flex size-space-40 flex-none items-center justify-center rounded-8 bg-brand-1 text-inverse-1"><Mark className="w-space-28" /></span>
+        <span className="flex min-w-0 flex-col"><span className="text-body-bold">Kion DS</span><span className="truncate text-caption-regular text-neutral-3">{`v${version} · React · Tailwind`}</span></span>
+      </a>
       <Accordion title="가이드"><Links label="가이드" links={GUIDE} path={path} /><div className="md:hidden"><List label="바깥 링크" padding="inset"><ListItem title="GitHub 저장소" href="https://github.com/kion1491/kion-ds" /></List></div></Accordion>
       <Accordion title="파운데이션"><Links label="파운데이션" links={FOUNDATIONS} path={path} /></Accordion>
       <Accordion title="컴포넌트" count={PARTS.length}>
@@ -99,7 +104,7 @@ function App() {
     <AppShell
       width="max"
       navResizable
-      brand={<a href={to('')} className="flex items-center gap-space-8 text-heading-5-bold text-neutral-1 no-underline"><span className="size-space-8 rounded-full bg-palette-yellow-1" aria-hidden="true" />Kion DS<InfoTag size="xs" className="max-md:hidden">{`v${version}`}</InfoTag></a>}
+      brand={<a href={to('')} aria-label="Kion DS 처음으로" className="flex items-center gap-space-8 text-heading-4-bold text-neutral-1 no-underline"><Logo className="logo-ink h-space-28 w-auto" />DS</a>}
       menu={MENU.map((m) => ({ label: m.label, href: to(m.path), current: path === m.path || path.startsWith(`${m.path}/`) }))}
       header={<>
         <Search />

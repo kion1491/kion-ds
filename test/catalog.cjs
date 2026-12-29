@@ -1,6 +1,7 @@
 // 문서 사이트의 모든 메뉴가 열린다 — 왼쪽 메뉴의 링크를 하나씩 누르고, 제목 · 가로 넘침 · 콘솔 오류 · 외부 요청을 본다
 const { launch, DEMO, finish } = require('./browser.cjs');
 const parts = require('../demo/components.json');
+const { existsSync } = require('node:fs'); const { resolve } = require('node:path');
 (async () => {
   let fail = 0; const b = await launch();
   await Promise.all([['desktop', 1440, 844], ['wide', 2560, 1200], ['phone', 390, 844]].map(async ([n, w, h]) => {
@@ -11,14 +12,14 @@ const parts = require('../demo/components.json');
     // 헤더의 큰 갈래
     if (w >= 1024) for (const m of ['파운데이션', '컴포넌트', '패턴', '규칙']) { await p.locator('header nav').getByRole('link', { name: m, exact: true }).click(); await p.waitForTimeout(150); const r = await look(); if (r.h1 !== m || r.over > 0) bad.push(['헤더', m, r]); }
     // 왼쪽 메뉴(좁으면 서랍)의 모든 링크
-    const open = async () => { if (w < 1024) { await p.locator('header').getByRole('button', { name: '메뉴 열기' }).tap(); await p.waitForTimeout(350); } };
+    const open = async () => { if (w < 1024) { await p.locator('header').getByRole('button', { name: '메뉴 열기' }).tap({ timeout: 3000 }); await p.waitForTimeout(350); } };
     const side = () => p.locator(w < 1024 ? '[data-kion=nav-drawer] nav[aria-label="메뉴"]' : '[data-kion=app-shell] > div > nav');
-    await open(); const hrefs = await side().locator('a[href^="#/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href'))); if (w < 1024) await p.keyboard.press('Escape');
+    await open(); const hrefs = await side().locator('a[href^="#/"]:visible').evaluateAll((a) => a.map((x) => x.getAttribute('href'))); if (w < 1024) await p.keyboard.press('Escape');
     let ok = 0;
     for (const href of hrefs) {
       try {
         await open();
-        const link = side().locator(`a[href="${href}"]`).first();
+        const link = side().locator(`a[href="${href}"]:visible`).first();
         if (w < 1024) await link.tap({ timeout: 3000 }); else await link.click({ timeout: 3000 });
         await p.waitForTimeout(w < 1024 ? 450 : 200);
         const r = await look();
@@ -37,6 +38,9 @@ const parts = require('../demo/components.json');
     // 모드
     await p.evaluate(() => { location.hash = '/'; }); await p.waitForTimeout(250);
     for (const [name, want] of [['어둡게', 'dark'], ['밝게', 'light']]) { await p.locator('header').getByRole('radio', { name }).click({ timeout: 3000 }); await p.waitForTimeout(150); const now = await p.evaluate(() => document.documentElement.dataset.theme); if (now !== want) bad.push(['모드', name, now]); }
+    // 로고와 탭 아이콘
+    const logo = await p.evaluate(() => ({ seen: (document.querySelector('header svg[aria-label=Kion]')?.getBoundingClientRect().width ?? 0) > 40, icons: [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map((l) => l.getAttribute('href')) }));
+    if (!logo.seen || logo.icons.length !== 3 || logo.icons.some((x) => !existsSync(resolve(__dirname, '../demo-dist', x)))) bad.push(['로고', logo]);
     // 프롬프트 복사 버튼
     if (!(await p.getByRole('button', { name: '프롬프트 복사' }).count())) bad.push(['시작하기에 프롬프트가 없다']);
     fail += bad.length + errs.length + net.length; console.log(n, '남은 문제', JSON.stringify(bad), '오류', errs.length, errs.slice(0, 3), '외부 요청', [...new Set(net)].slice(0, 5));
