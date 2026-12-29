@@ -5,6 +5,7 @@
 ## 다음 버전
 
 - `AppShell`에 `menu`(헤더의 큰 갈래 메뉴)와 `width="max"`(넓은 모니터에서 1840에 멈춘다)를 더했다. 토큰 `size-layout-max`
+- `AppShell`에 `navResizable`을 더했다 — 왼쪽 메뉴의 폭을 끌어서 바꾼다
 - 지침을 나눴다 — `docs/start.md`(설치와 연결) · `docs/components/<이름>.md`(컴포넌트마다) · `patterns.md` · `typography.md` · `shape.md` · `check.md`. `ui-rules.md`에 창(DLG) · 폭과 터치(RSP)를 더했다
 - 화면 규칙에서 글의 말투(TXT-01)를 지웠다. 말투는 만드는 서비스를 따른다
 - 문서 사이트에 검색을 넣었다 — 컴포넌트 · 토큰 · 아이콘 · 규칙을 이름, 다른 이름, 쓰임, 색 코드로 찾는다(Ctrl+K · /)

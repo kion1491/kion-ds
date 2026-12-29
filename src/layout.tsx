@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { Dialog as Base } from '@base-ui/react/dialog';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import { ButtonGroup, IconButton } from './button.js';
@@ -21,18 +21,60 @@ export type AppShellProps = {
   nav?: ReactNode;
   /** 왼쪽 메뉴의 이름 */
   navLabel?: string;
+  /** 왼쪽 메뉴의 오른쪽 선을 끌어 폭을 바꾼다(200 ~ 480). 더블클릭하면 처음 폭. 바꾼 폭은 그 브라우저에 남는다 */
+  navResizable?: boolean;
   /** full(기본) 화면 끝까지 · max 넓은 모니터에서 size-layout-max(1840)에 멈추고 가운데 둔다 — 문서처럼 읽는 화면 */
   width?: 'full' | 'max';
   /** <Page> 하나 */
   children: ReactNode;
 };
 
+const NAV_KEY = 'kion-nav-width', NAV_MIN = 200, NAV_MAX = 480;
+const saveNav = (width: number | null) => { try { if (width === null) localStorage.removeItem(NAV_KEY); else localStorage.setItem(NAV_KEY, String(width)); } catch { /* 저장할 수 없는 브라우저에서는 이번 화면에만 */ } };
+
+/** 왼쪽 메뉴와 본문 사이의 손잡이 */
+function NavHandle({ label, controls, width, onChange }: { label: string; controls: string; width: number | null; onChange: (width: number | null) => void }) {
+  const [base, setBase] = useState(256);
+  const now = () => document.getElementById(controls)!.offsetWidth;
+  const fit = (next: number) => Math.min(NAV_MAX, Math.max(NAV_MIN, Math.round(next)));
+  // 처음 폭은 토큰이 정한다. 화면 읽기가 읽을 값만 잰다
+  useEffect(() => { if (width === null && now()) setBase(now()); }, [width]);
+  const set = (next: number | null) => { onChange(next); saveNav(next); };
+  const drag = (e: PointerEvent<HTMLElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const el = e.currentTarget, from = e.clientX, start = now();
+    let last: number | null = null;
+    el.setPointerCapture(e.pointerId);
+    el.onpointermove = (m) => { last = fit(start + m.clientX - from); onChange(last); };
+    el.onlostpointercapture = () => { el.onpointermove = null; el.onlostpointercapture = null; if (last !== null) saveNav(last); };
+  };
+  const nudge = (e: KeyboardEvent) => {
+    const next = { ArrowLeft: now() - 16, ArrowRight: now() + 16, Home: NAV_MIN, End: NAV_MAX, Enter: null }[e.key];
+    if (next === undefined) return;
+    e.preventDefault(); set(next === null ? null : fit(next));
+  };
+  return (
+    <span
+      data-kion="nav-handle" role="separator" aria-orientation="vertical" aria-label={label} aria-controls={controls} aria-valuemin={NAV_MIN} aria-valuemax={NAV_MAX} aria-valuenow={width ?? base} tabIndex={0}
+      onPointerDown={drag} onDoubleClick={() => set(null)} onKeyDown={nudge}
+      className="absolute inset-y-0 -end-space-4 z-1 w-space-8 cursor-col-resize touch-none outline-none after:absolute after:inset-y-0 after:start-space-4 after:w-space-2 after:bg-tab-active after:opacity-0 after:transition-opacity hover:after:opacity-100 focus-visible:after:opacity-100 active:after:opacity-100 pointer-coarse:-end-space-16 pointer-coarse:w-space-20"
+    />
+  );
+}
 
 /** 앱의 틀 — 헤더 · 왼쪽 메뉴 · 본문. 앱에 한 번 둔다 */
-export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav, navLabel = '메뉴', width = 'full', children }: AppShellProps) {
+export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav, navLabel = '메뉴', navResizable, width = 'full', children }: AppShellProps) {
   const max = width === 'max';
   const drawer = nav || menu;
   const [open, setOpen] = useState(false);
+  const navId = useId();
+  const [navWidth, setNavWidth] = useState<number | null>(null);
+  // 첫 그림 전에 읽어 메뉴가 움찔하지 않게 한다
+  useLayoutEffect(() => {
+    if (!navResizable) { setNavWidth(null); return; }
+    try { const kept = Number(localStorage.getItem(NAV_KEY)); if (kept >= NAV_MIN && kept <= NAV_MAX) setNavWidth(kept); } catch { /* 읽을 수 없으면 처음 폭 */ }
+  }, [navResizable]);
   useEffect(() => {
     const wide = matchMedia('(width >= 1024px)');
     const close = () => { if (wide.matches) setOpen(false); };
@@ -40,7 +82,7 @@ export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav
     return () => wide.removeEventListener('change', close);
   }, []);
   return (
-    <div data-kion="app-shell" className={cn('flex h-dvh flex-col bg-neutral-1 text-body-regular text-neutral-1', max && (nav ? '[--page-max:calc(var(--spacing-size-layout-max)_-_var(--spacing-size-layout-lnb)_-_2_*_var(--spacing-space-layout-margin))]' : '[--page-max:calc(var(--spacing-size-layout-max)_-_2_*_var(--spacing-space-layout-margin))]'))}>
+    <div data-kion="app-shell" style={navWidth === null ? undefined : { '--app-nav': `${navWidth}px` } as CSSProperties} className={cn('flex h-dvh flex-col bg-neutral-1 text-body-regular text-neutral-1 [--app-nav:var(--spacing-size-layout-lnb)]', max && (nav ? '[--page-max:calc(var(--spacing-size-layout-max)_-_var(--app-nav)_-_2_*_var(--spacing-space-layout-margin))]' : '[--page-max:calc(var(--spacing-size-layout-max)_-_2_*_var(--spacing-space-layout-margin))]'))}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-space-8 focus:left-space-8 focus:z-layer focus:rounded-4 focus:bg-inverse-2 focus:px-space-12 focus:py-space-8 focus:text-inverse-1">본문으로 건너뛰기</a>
       <header className="flex-none border-b border-neutral-2">
         <div className={cn('flex h-size-layout-header items-center gap-space-12 px-space-16', max && 'mx-auto max-w-size-layout-max')}>
@@ -78,7 +120,12 @@ export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav
         </div>
       </header>
       <div className={cn('flex min-h-0 flex-1', max && 'ps-[max(0px,calc((100vw_-_var(--spacing-size-layout-max))_/_2))]')}>
-        {nav && <nav aria-label={navLabel} className="scroll-area flex w-size-layout-lnb flex-none flex-col gap-space-12 border-e border-neutral-2 p-space-16 max-lg:hidden">{nav}</nav>}
+        {nav && (
+          <nav id={navId} aria-label={navLabel} className="relative flex w-(--app-nav) flex-none border-e border-neutral-2 max-lg:hidden">
+            <div className="scroll-area flex min-w-0 flex-1 flex-col gap-space-12 p-space-16">{nav}</div>
+            {navResizable && <NavHandle label={`${navLabel} 폭`} controls={navId} width={navWidth} onChange={setNavWidth} />}
+          </nav>
+        )}
         {children}
       </div>
     </div>

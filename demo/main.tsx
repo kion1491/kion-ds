@@ -80,6 +80,7 @@ function App() {
   return (
     <AppShell
       width="max"
+      navResizable
       brand={<a href={to('')} className="flex items-center gap-space-8 text-heading-5-bold text-neutral-1 no-underline"><span className="size-space-8 rounded-full bg-palette-yellow-1" aria-hidden="true" />Kion DS<InfoTag size="xs" className="max-md:hidden">{`v${version}`}</InfoTag></a>}
       menu={MENU.map((m) => ({ label: m.label, href: to(m.path), current: path === m.path || path.startsWith(`${m.path}/`) }))}
       header={<>
