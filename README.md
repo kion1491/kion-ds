@@ -2,6 +2,8 @@
 
 Tailwind 4 · Base UI · Lucide로 만든 React 디자인시스템. 밝은 · 어두운 화면과 휴대폰부터 데스크톱까지 지원한다.
 
+**[카탈로그 보기](https://kion1491.github.io/kion-ds/)** — 모든 컴포넌트와 예시 화면. main이 바뀌면 저절로 새로 올라간다.
+
 ## 쓰기
 
 React 19 · Tailwind 4 프로젝트에서 쓴다.
