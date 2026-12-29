@@ -73,7 +73,7 @@ npm run demo:build && npm test
 
 1. `CHANGELOG.md`에 바뀐 것을 적고 커밋한다
 2. `npm version patch`(고쳐도 되는 수정) 또는 `npm version minor`(쓰던 코드를 고쳐야 하는 변경)
-3. `git push --follow-tags` — 깃허브가 검사하고 npm에 올린다
+3. main에 올린다 — `package.json`의 버전이 npm에 아직 없으면 깃허브가 검사하고 npm에 올린다. 이미 있는 버전이면 아무 일도 없다
 
 첫 버전만 직접 올린다: `npm login` → `npm publish`. 그다음 npmjs.com의 kion-ds → Settings → Trusted Publisher에 GitHub Actions · `kion1491` · `kion-ds` · `publish.yml`을 등록한다.
 

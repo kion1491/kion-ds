@@ -1,10 +1,30 @@
-# v0.2.0 같은 태그가 올라오면 검사하고 npm에 올린다. 비밀 토큰은 쓰지 않는다 — npm의 Trusted Publisher에 이 파일을 등록해 둔다
+# main의 package.json 버전이 npm에 아직 없으면 검사하고 npm에 올린다. 이미 있는 버전이면 아무것도 하지 않는다.
+# 비밀 토큰은 쓰지 않는다 — npm의 Trusted Publisher에 이 파일(publish.yml)을 등록해 둔다
 name: npm에 올리기
 on:
-  push: { tags: ['v*'] }
+  push: { branches: [main] }
+  workflow_dispatch:
+concurrency: { group: npm, cancel-in-progress: false }
+permissions: { contents: read }
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs: { fresh: '${{ steps.look.outputs.fresh }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - id: look
+        name: npm에 없는 버전인지
+        run: |
+          version=$(node -p "require('./package.json').version")
+          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/kion-ds/$version")
+          case "$code" in
+            200) echo "fresh=false" >> "$GITHUB_OUTPUT"; echo "$version — 이미 npm에 있다" ;;
+            404) echo "fresh=true" >> "$GITHUB_OUTPUT"; echo "$version — 새 버전이다" ;;
+            *) echo "npm에 물어보지 못했다 ($code)"; exit 1 ;;
+          esac
   check:
-    permissions: { contents: read }
+    needs: version
+    if: github.ref == 'refs/heads/main' && needs.version.outputs.fresh == 'true'
     uses: ./.github/workflows/check.yml
   publish:
     needs: check
@@ -14,7 +34,5 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
-      - name: 태그와 package.json의 버전이 같은지
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm ci
       - run: npm publish
