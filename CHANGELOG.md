@@ -6,6 +6,7 @@
 
 - `AppShell`에 `menu`(헤더의 큰 갈래 메뉴)와 `width="max"`(넓은 모니터에서 1840에 멈춘다)를 더했다. 토큰 `size-layout-max`
 - 지침을 나눴다 — `docs/start.md`(설치와 연결) · `docs/components/<이름>.md`(컴포넌트마다) · `patterns.md` · `typography.md` · `shape.md` · `check.md`. `ui-rules.md`에 창(DLG) · 폭과 터치(RSP)를 더했다
+- 화면 규칙에서 글의 말투(TXT-01)를 지웠다. 말투는 만드는 서비스를 따른다
 - 문서 사이트를 시작하기 · 파운데이션 · 컴포넌트 · 패턴 · 규칙으로 다시 짰다
 
 ## 0.1.0

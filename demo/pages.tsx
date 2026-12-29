@@ -222,7 +222,7 @@ export function RulesIndex() {
     <Page title="규칙" description="AI와 사람이 함께 지키는 것. 세 겹이다 — 늘 지키는 철칙, 판단이 필요한 화면 규칙, 기계가 잡는 검사.">
       <CardGrid>
         <Go path="rules" title="철칙">AI가 가장 먼저 읽는 CLAUDE.md — 순서, 하지 않는 것, 보고에 적는 것</Go>
-        <Go path="rules/ui" title="화면 규칙">버튼 · 폼 · 결과 · 없애는 일 · 창 · 폭 · 글 · 접근성. ID가 붙어 있다</Go>
+        <Go path="rules/ui" title="화면 규칙">버튼 · 폼 · 결과 · 없애는 일 · 창 · 폭 · 날짜와 숫자 · 접근성. ID가 붙어 있다</Go>
         <Go path="rules/check" title="검사기">kion-check가 막는 것과 결과를 다루는 법</Go>
       </CardGrid>
       <Gap><p className="mb-space-16 text-neutral-3"><Source file="CLAUDE.md" /></p><Md source={doc('CLAUDE.md')} /></Gap>
