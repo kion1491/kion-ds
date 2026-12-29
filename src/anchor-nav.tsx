@@ -11,7 +11,7 @@ export type AnchorNavProps = {
     /** 옮겨 갈 요소의 id */
     id: string;
     label: string;
-    /** 2면 한 단 들여 쓴다 */
+    /** 2면 바로 위 항목에 딸린 것 — 들여 쓰고 글자가 작아진다 */
     level?: 1 | 2;
     /** 긴 양식에서 — done 다 적음 · error 빠지거나 틀린 것이 있음 */
     state?: 'done' | 'error';
@@ -25,13 +25,16 @@ export function AnchorNav({ label = '이 화면의 목차', items, className }: 
   const ids = items.map((it) => it.id).join('\n');
   useEffect(() => {
     const read = () => {
-      let at = items[0]?.id, last = false;
-      for (const it of items) { const top = document.getElementById(it.id)?.getBoundingClientRect().top; if (top !== undefined && top < innerHeight / 3) at = it.id; }
-      // 끝까지 내렸으면 마지막 것
+      // 덩어리들이 놓인 스크롤 영역 안에서 잰다 — 화면 전체가 아니라 상자만 스크롤될 수도 있다
       const end = document.getElementById(items.at(-1)?.id ?? '');
       let el = end?.parentElement; while (el && !/auto|scroll/.test(getComputedStyle(el).overflowY)) el = el.parentElement;
       const box = el ?? document.scrollingElement;
-      if (box) last = box.scrollHeight > box.clientHeight && box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
+      if (!box) return;
+      const line = el ? el.getBoundingClientRect().top + el.clientHeight / 3 : innerHeight / 3;
+      let at = items[0]?.id;
+      for (const it of items) { const top = document.getElementById(it.id)?.getBoundingClientRect().top; if (top !== undefined && top < line) at = it.id; }
+      // 끝까지 내렸으면 마지막 것
+      const last = box.scrollHeight > box.clientHeight && box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
       setNow(last && end ? items.at(-1)!.id : at);
     };
     read();
@@ -54,7 +57,8 @@ export function AnchorNav({ label = '이 화면의 목차', items, className }: 
         {items.map((it) => (
           <li key={it.id} className="min-w-0">
             <a href={`#${it.id}`} onClick={(e) => go(e, it.id)} aria-current={it.id === now ? 'location' : undefined}
-              className={cn('-ms-px flex min-w-0 items-center gap-space-6 rounded-e-4 border-s border-transparent py-space-4 pe-space-8 text-neutral-3 no-underline transition-colors hover:text-neutral-1 aria-[current=location]:border-brand-1 aria-[current=location]:text-body-bold aria-[current=location]:text-neutral-1', it.level === 2 ? 'ps-space-28' : 'ps-space-12', FOCUS)}>
+              className={cn('-ms-px flex min-w-0 items-center gap-space-6 rounded-e-4 border-s border-transparent pe-space-8 no-underline transition-colors hover:text-neutral-1 aria-[current=location]:border-brand-1 aria-[current=location]:text-neutral-1',
+                it.level === 2 ? 'py-space-2 ps-space-24 text-caption-regular text-neutral-3 aria-[current=location]:text-caption-bold' : 'py-space-4 ps-space-12 text-body-medium text-neutral-2 aria-[current=location]:text-body-bold', FOCUS)}>
               <span className="min-w-0 truncate">{it.label}</span>
               {it.state === 'done' && <Check role="img" aria-label="다 적음" className="size-space-16 flex-none text-success-1" />}
               {it.state === 'error' && <CircleAlert role="img" aria-label="고칠 것이 있음" className="size-space-16 flex-none text-danger-1" />}

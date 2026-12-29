@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Bell, CalendarDays, House, Inbox, Plus, Settings, Sparkles } from 'lucide-react';
-import { AnchorNav, AppShell, Avatar, Button, Card, CardGrid, CenterPage, Checkbox, DateField, Dropdown, Form, FormRow, Hero, IconButton, InlineDropdown, LinkButton, List, ListItem, Meta, Page, RadioGroup, Radio, ScrollArea, SearchField, Section, SegmentedControl, TextArea, TextField, Toolbar } from 'kion-ds';
+import { AnchorNav, AppShell, Avatar, Button, Card, CardGrid, CenterPage, Checkbox, DateField, Dropdown, Form, FormRow, Hero, IconButton, InlineDropdown, LinkButton, List, ListItem, Meta, NumberField, Page, RadioGroup, Radio, ScrollArea, SearchField, Section, SegmentedControl, TextArea, TextField, Toolbar } from 'kion-ds';
 import { Ex, Frame, type Frames, type Part } from '../kit';
 import { flag, play, select, text } from '../play';
 import { jsx } from '../jsx';
@@ -53,13 +53,19 @@ const settings = (
 /** 따로 띄우는 화면들 — main.tsx가 ?frame=<이름>으로 연다 */
 export const FRAMES: Frames = { shell: () => shell, page: () => <AppShell brand={<span className="text-heading-5-bold">서비스 이름</span>}>{page}</AppShell>, login: () => login, signup: () => signup, settings: () => <AppShell brand={<span className="text-heading-5-bold">서비스 이름</span>}>{settings}</AppShell> };
 
-const SECTIONS = [{ id: 'nav-basic', label: '기본 정보', state: 'done' as const }, { id: 'nav-price', label: '가격', state: 'error' as const }, { id: 'nav-price-sale', label: '할인', level: 2 as const }, { id: 'nav-ship', label: '배송' }];
+const SECTIONS: { id: string; label: string; level?: 1 | 2; state?: 'done' | 'error'; fields: ReactNode }[] = [
+  { id: 'nav-basic', label: '기본 정보', state: 'done', fields: <><TextField label="상품 이름" defaultValue="여름 티셔츠" /><TextArea label="설명" optional /></> },
+  { id: 'nav-price', label: '가격', state: 'error', fields: <NumberField label="파는 값" unit="원" hideButtons error="파는 값을 적어 주세요." /> },
+  { id: 'nav-price-sale', label: '할인', level: 2, fields: <FormRow><NumberField label="할인율" defaultValue={10} min={0} max={100} unit="%" /><DateField label="끝나는 날" defaultValue="2027-01-31" /></FormRow> },
+  { id: 'nav-price-bulk', label: '여러 개 살 때', level: 2, fields: <FormRow><NumberField label="몇 개부터" defaultValue={3} min={2} unit="개" /><NumberField label="깎는 값" defaultValue={1000} step={500} unit="원" /></FormRow> },
+  { id: 'nav-ship', label: '배송', fields: <><RadioGroup label="배송 방법" defaultValue="post"><Radio value="post">택배</Radio><Radio value="visit">직접 받기</Radio></RadioGroup><TextField label="보내는 곳" optional /></> },
+];
 
 function Follow() {
   return (
-    <div className="grid gap-space-24 md:grid-cols-3">
-      <AnchorNav label="양식의 목차" items={SECTIONS} />
-      <ScrollArea label="양식" className="mock-tall md:col-span-2">{SECTIONS.map((s) => <section key={s.id} id={s.id} className="flex thumb flex-col gap-space-8 border-b border-neutral-2 py-space-16 outline-none"><h4 className="text-body-bold">{s.label}</h4><p className="text-neutral-2">목차를 누르면 이 자리로 옵니다.</p></section>)}</ScrollArea>
+    <div className="flex gap-space-24 max-md:flex-col-reverse">
+      <ScrollArea label="상품 등록" className="mock-tall min-w-0 flex-1 max-md:flex-none"><div className="flex flex-col gap-space-32 pe-space-16 pb-space-24">{SECTIONS.map((s) => <section key={s.id} id={s.id} className="flex flex-col gap-space-16 outline-none"><h4 className={s.level === 2 ? 'text-body-bold' : 'text-heading-5-bold'}>{s.label}</h4>{s.fields}</section>)}</div></ScrollArea>
+      <AnchorNav label="상품 등록 목차" items={SECTIONS} className="flex-none md:w-space-120" />
     </div>
   );
 }
@@ -98,8 +104,8 @@ export const LAYOUT: Record<string, Part> = {
     Examples: () => <><Ex title="아래에 붙는 저장 줄" note="한 화면보다 긴 양식 — saveBar. 스크롤해도 저장 버튼이 보인다" block code={jsx(settings) ?? undefined}><Frame id="settings" title="저장 줄이 붙은 양식" /></Ex></>,
   },
   'anchor-nav': {
-    play: play({ states: flag(true, '적은 상태'), level: flag(true, '들여쓰기') }, ({ states, level }) => <AnchorNav items={[{ id: 'a', label: '기본 정보', state: states ? 'done' : undefined }, { id: 'b', label: '가격', state: states ? 'error' : undefined }, { id: 'c', label: '할인', level: level ? 2 : undefined }, { id: 'd', label: '배송' }]} />, { single: true }),
-    Examples: () => <Ex title="긴 양식의 목차" note="스크롤하면 지금 읽는 자리가 표시된다" block code={'<AnchorNav label="양식의 목차" items={[\n  { id: \'basic\', label: \'기본 정보\', state: \'done\' },\n  { id: \'price\', label: \'가격\', state: \'error\' },\n  { id: \'sale\', label: \'할인\', level: 2 },\n  { id: \'ship\', label: \'배송\' },\n]} />'}><Follow /></Ex>,
+    play: play({ states: flag(true, '적은 상태'), level: flag(true, '딸린 항목') }, ({ states, level }) => <AnchorNav items={[{ id: 'a', label: '기본 정보', state: states ? 'done' : undefined }, { id: 'b', label: '가격', state: states ? 'error' : undefined }, { id: 'c', label: '할인', level: level ? 2 : undefined }, { id: 'e', label: '여러 개 살 때', level: level ? 2 : undefined }, { id: 'd', label: '배송' }]} />, { single: true }),
+    Examples: () => <Ex title="긴 양식의 목차" note="왼쪽을 스크롤하면 지금 자리가 표시되고, 목차를 누르면 그 자리로 간다" block code={'<AnchorNav label="양식의 목차" items={[\n  { id: \'basic\', label: \'기본 정보\', state: \'done\' },\n  { id: \'price\', label: \'가격\', state: \'error\' },\n  { id: \'sale\', label: \'할인\', level: 2 },\n  { id: \'bulk\', label: \'여러 개 살 때\', level: 2 },\n  { id: \'ship\', label: \'배송\' },\n]} />'}><Follow /></Ex>,
   },
   'scroll-area': {
     play: play({ lines: select([3, 12, 30], 12, '줄 수') }, ({ lines }) => <div className="w-popover-m max-w-full rounded-8 border border-neutral-1 p-space-16"><ScrollArea label="이용 약관" className="thumb">{Array.from({ length: lines }, (_, i) => <p key={i} className="py-space-4">{i + 1}. 넘칠 때만 막대가 보입니다.</p>)}</ScrollArea></div>, { single: true }),
