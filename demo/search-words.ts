@@ -1,0 +1,37 @@
+/** 사람들이 부르는 다른 이름 — 검색이 이 말로도 찾는다. | 앞이 화면에 함께 보이는 한글 이름 */
+export const WORDS: Record<string, string> = {
+  Button: '버튼 | btn cta', IconButton: '아이콘 버튼 | btn', LinkButton: '링크 버튼 | 하이퍼링크 link', ButtonGroup: '버튼 묶음 | btn',
+  SplitButton: '나뉜 버튼 | 분할 btn', FloatingButton: '떠 있는 버튼 | 플로팅 fab btn', ActionBar: '선택 막대 | 액션바 일괄 bulk',
+  Menu: '메뉴 | 더보기 컨텍스트 context', MenuItem: '메뉴 줄', MenuSection: '메뉴 묶음', MenuDivider: '메뉴 구분선', MenuCheckItem: '메뉴 체크', MenuRadioGroup: '메뉴 하나 고르기', MenuRadioItem: '메뉴 하나 고르기 줄', MenuSub: '하위 메뉴 | 서브메뉴 submenu',
+  TextField: '입력창 | 텍스트 인풋 필드 비밀번호 이메일 input', TextArea: '여러 줄 입력 | 텍스트에어리어 textarea', SearchField: '검색창 | 찾기 search', ExpandableSearch: '펼쳐지는 검색 | 찾기', InlineTextField: '줄 안 입력 | 인라인 input', MessageField: '댓글 입력 | 채팅 메시지 comment',
+  Checkbox: '체크박스 | 여럿 고르기 check', CheckboxGroup: '체크박스 묶음 | 전체 선택', RadioGroup: '라디오 묶음 | 하나 고르기', Radio: '라디오', Toggle: '토글 | 스위치 켜고 끄기 switch', IconToggle: '아이콘 토글 | 즐겨찾기 좋아요 북마크', SegmentedControl: '세그먼트 | 보기 전환 segment',
+  ChipGroup: '칩 묶음 | 필터 거르기 filter', Chip: '칩 | 필터 거르기 filter', InputChip: '입력 칩 | 고른 조건 필터', AvatarChip: '사람 칩 | 담당자',
+  Dropdown: '드롭다운 | 셀렉트 콤보박스 선택 상자 select combobox', InlineDropdown: '줄 안 드롭다운 | 셀렉트 select',
+  DateField: '날짜 입력 | 데이트피커 달력 date picker', DateRangeField: '기간 입력 | 날짜 range', TimeField: '시각 입력 | 시간 time', InlineDateField: '줄 안 날짜',
+  ColorPicker: '색 고르기 | 컬러피커 색상 color', DropZone: '파일 놓는 자리 | 드래그 업로드 첨부 upload', FileButton: '파일 버튼 | 업로드 첨부 upload',
+  Tooltip: '툴팁 | 말풍선 도움말 설명 hint', Truncate: '글 자르기 | 말줄임 ellipsis', Popover: '팝오버 | 팝업 말풍선 popup', PopoverClose: '팝오버 닫기', EmojiCell: '이모지 칸 | 이모티콘', AppTile: '앱 칸 | 바로가기',
+  Dialog: '창 | 팝업 모달 다이얼로그 modal popup', DialogClose: '창 닫기 버튼', AlertDialog: '확인 창 | 되묻기 삭제 확인 알럿 팝업 경고 confirm alert', Panel: '옆 패널 | 사이드 상세 드로어 drawer side',
+  toast: '토스트 | 알림 스낵바 결과 snackbar', Toaster: '토스트 자리 | 알림',
+  List: '목록 | 리스트', ListItem: '목록 줄 | 리스트', DragHandle: '끄는 손잡이 | 드래그 순서', RowAction: '줄 끝 더보기', LeadingTile: '줄 앞 그림 칸',
+  Table: '표 | 테이블 그리드 데이터 grid', Tree: '트리 | 조직도 폴더 계층', Calendar: '달력 | 캘린더 일정', GanttChart: '간트 차트 | 일정 타임라인', Chart: '차트 | 그래프 막대 선 도넛 통계 graph',
+  Meter: '비율 막대 | 진행률 게이지 gauge', MeterBar: '비율 막대만 | 게이지', Statistic: '큰 숫자 | 통계 지표 kpi', Card: '카드 | 위젯 상자 box', CardGrid: '카드 격자 | 그리드 grid',
+  Avatar: '사람 사진 | 아바타 프로필', AvatarGroup: '사람 사진 묶음 | 참여자', UserProfile: '사람 정보 | 프로필', Meta: '보조 정보 줄 | 날짜 작성자',
+  InfoTag: '정보 태그 | 라벨 뱃지 label', StatusTag: '상태 태그 | 라벨', StatusChip: '상태 칩 | 상태 바꾸기', Priority: '우선순위 | 긴급', NotificationBadge: '알림 숫자 | 뱃지 배지 badge', Count: '개수 | 숫자', Dot: '점 | 색', ColorBar: '색 띠',
+  InlineBanner: '안내 띠 | 배너 경고 알림 alert', EmptyState: '빈 화면 | 없음 empty', Spinner: '기다림 | 로딩 스피너 loading', Skeleton: '뼈대 | 로딩 스켈레톤 loading', ProgressBar: '진행 막대 | 로딩 업로드 progress',
+  Tabs: '탭', TabList: '탭 줄', Tab: '탭 하나', TabPanel: '탭 내용', Breadcrumb: '경로 | 브레드크럼 위치', Pagination: '쪽 번호 | 페이지네이션 페이징 paging',
+  Accordion: '접고 펼치기 | 아코디언 collapse', Divider: '구분선 | 디바이더 line',
+  AppShell: '앱 틀 | 헤더 사이드바 메뉴 gnb lnb layout', Page: '화면 틀 | 페이지 제목', Section: '덩어리 | 섹션 구역', Toolbar: '도구 줄 | 툴바 필터 거르기', Form: '폼 | 양식 입력', FormRow: '폼 한 줄 | 나란히',
+};
+/** 배치 문서에 있는 부품 */
+export const LAYOUT = ['AppShell', 'Page', 'Section', 'Toolbar', 'Form', 'FormRow'];
+
+export const PAGE_WORDS: Record<string, string> = {
+  '': '설치 프롬프트 처음 install start', 'guide/install': '설치 install', 'guide/docs': '지침 구조 파일 claude.md', 'foundations/color': '색상 컬러 다크모드 어두운 화면 color dark',
+  'foundations/typography': '글꼴 폰트 타이포그래피 글씨 font', 'foundations/shape': '둥글기 그림자 선 높이 크기 radius shadow', 'foundations/layout': '레이아웃 여백 간격 그리드 반응형 폭 layout spacing',
+  'foundations/icons': '아이콘 그림 lucide icon', 'foundations/tokens': '토큰 변수 값 token', 'components/all': '컴포넌트 전부', components: '컴포넌트 전체 목록',
+  'patterns/tasks': '목록 화면 표 업무 list table', 'patterns/dashboard': '대시보드 홈 통계', 'patterns/settings': '설정 폼 만들기 form', 'patterns/schedule': '일정 달력 calendar',
+  rules: '규칙 원칙 금지 claude.md', 'rules/ui': 'UI UX 규칙', 'rules/check': '검사 린트 kion-check lint',
+};
+
+/** 아이콘을 뜻이 아니라 생김새로 부르는 말 */
+export const ICON_WORDS: Record<string, string> = { Trash2: '휴지통', Settings: '톱니바퀴 gear', Search: '돋보기', Ellipsis: '점 세 개 더보기 dots', Menu: '햄버거 줄 세 개', X: '엑스 닫기', Star: '별', Pencil: '연필', Bell: '종', House: '집', Lock: '자물쇠', Eye: '눈', Paperclip: '클립', ThumbsUp: '엄지', Pin: '압정', Folder: '폴더', Sun: '해', Moon: '달', Link: '사슬', Users: '사람들', User: '사람', Plus: '더하기', Minus: '빼기', ListFilter: '깔때기', RefreshCw: '새로고침', Clock: '시계', TriangleAlert: '세모 느낌표' };

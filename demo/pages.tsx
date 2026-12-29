@@ -157,7 +157,7 @@ export const Foundations = {
         <h2 className="mb-space-16 text-heading-4-bold">이름표의 아이콘 {ICONS.length}개</h2>
         <ul className="grid gap-space-12 md:grid-cols-3 lg:grid-cols-4">
           {ICONS.map(([name, Icon, use]) => (
-            <li key={name} className="flex min-w-0 items-center gap-space-12 rounded-8 border border-neutral-2 p-space-12">
+            <li key={name} data-find={name} className="flex min-w-0 items-center gap-space-12 rounded-8 border border-neutral-2 p-space-12">
               <Icon className="size-space-20 flex-none text-neutral-2" />
               <span className="flex min-w-0 flex-col"><span className="text-body-medium wrap-anywhere">{name}</span><span className="text-caption-regular text-neutral-3">{use}</span></span>
             </li>

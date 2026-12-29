@@ -31,6 +31,9 @@ function inline(text: string): ReactNode {
   });
 }
 
+/** 서식을 뺀 글 — 검색이 이 글로 자리를 찾는다 */
+export const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`|\*\*/g, '');
+
 const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim());
 
 /** 토큰 이름 옆에 보이는 견본 */
@@ -45,7 +48,7 @@ function Sample({ name }: { name: string }) {
   return null;
 }
 
-type Block = { kind: 'h'; level: number; text: string } | { kind: 'p' | 'quote'; text: string } | { kind: 'code'; text: string } | { kind: 'list'; ordered: boolean; items: { text: string; sub: string[] }[] } | { kind: 'table'; head: string[]; rows: string[][] };
+type Block = { kind: 'h'; level: number; text: string } | { kind: 'p'; text: string } | { kind: 'quote'; text: string } | { kind: 'code'; text: string } | { kind: 'list'; ordered: boolean; items: { text: string; sub: string[] }[] } | { kind: 'table'; head: string[]; rows: string[][] };
 
 function parse(md: string): Block[] {
   const lines = md.replace(/<!--[\s\S]*?-->\n?/g, '').split('\n');
@@ -82,19 +85,19 @@ export function Md({ source, skipTitle = true, only, samples }: { source: string
     <div className="flex min-w-0 flex-col gap-space-16">
       {blocks.map((b, i) => {
         if (b.kind === 'h') {
-          if (b.level <= 2) return <h2 key={i} className="text-heading-4-bold not-first:mt-space-24">{inline(b.text)}</h2>;
-          return <h3 key={i} className="mt-space-8 text-heading-5-bold">{inline(b.text)}</h3>;
+          if (b.level <= 2) return <h2 key={i} data-find={plain(b.text)} className="text-heading-4-bold not-first:mt-space-24">{inline(b.text)}</h2>;
+          return <h3 key={i} data-find={plain(b.text)} className="mt-space-8 text-heading-5-bold">{inline(b.text)}</h3>;
         }
         if (b.kind === 'p') return <p key={i} className="text-neutral-1">{inline(b.text)}</p>;
         if (b.kind === 'quote') return <div key={i} className="flex flex-col gap-space-4 rounded-8 bg-neutral-2 p-space-16 text-neutral-2">{b.text.split('\n').map((t, j) => <p key={j}>{inline(t)}</p>)}</div>;
         if (b.kind === 'code') return <Code key={i}>{b.text}</Code>;
         if (b.kind === 'list') {
-          const items = b.items.map((it, j) => <li key={j}>{inline(it.text)}{it.sub.length > 0 && <ul className="mt-space-4 flex list-disc flex-col gap-space-4 ps-space-20">{it.sub.map((s, k) => <li key={k}>{inline(s)}</li>)}</ul>}</li>);
+          const items = b.items.map((it, j) => <li key={j} data-find={plain(it.text)}>{inline(it.text)}{it.sub.length > 0 && <ul className="mt-space-4 flex list-disc flex-col gap-space-4 ps-space-20">{it.sub.map((s, k) => <li key={k}>{inline(s)}</li>)}</ul>}</li>);
           return b.ordered ? <ol key={i} className="flex list-decimal flex-col gap-space-8 ps-space-20">{items}</ol> : <ul key={i} className="flex list-disc flex-col gap-space-8 ps-space-20">{items}</ul>;
         }
         const token = samples && /^(클래스|이름)/.test(b.head[0]);
         const columns = [
-          ...b.head.map((header, c) => ({ key: String(c), header: header.replace(/`/g, '') || '항목', width: c === 0 && b.head.length > 1 ? (token ? 260 : 220) : undefined, cell: (row: string[]) => inline(row[c] ?? '') })),
+          ...b.head.map((header, c) => ({ key: String(c), header: header.replace(/`/g, '') || '항목', width: c === 0 && b.head.length > 1 ? (token ? 260 : 220) : undefined, cell: (row: string[]) => (c === 0 ? <span data-find={plain(row[0])}>{inline(row[0])}</span> : inline(row[c] ?? '')) })),
           ...(token ? [{ key: 'sample', header: '보기', width: 200, cell: (row: string[]) => <Sample name={row[0].replace(/`/g, '')} /> }] : []),
         ];
         return <Table key={i} label={b.head.join(' · ').replace(/`/g, '')} rows={b.rows} rowKey={(row) => row.join('|')} columns={columns} />;
