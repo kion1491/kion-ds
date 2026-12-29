@@ -39,7 +39,7 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
     await p.evaluate(() => { location.hash = '/'; }); await p.waitForTimeout(250);
     for (const [name, want] of [['어둡게', 'dark'], ['밝게', 'light']]) { await p.locator('header').getByRole('radio', { name }).click({ timeout: 3000 }); await p.waitForTimeout(150); const now = await p.evaluate(() => document.documentElement.dataset.theme); if (now !== want) bad.push(['모드', name, now]); }
     // 로고와 탭 아이콘
-    const logo = await p.evaluate(() => ({ seen: (document.querySelector('header svg[aria-label=Kion]')?.getBoundingClientRect().width ?? 0) > 40, icons: [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map((l) => l.getAttribute('href')) }));
+    const logo = await p.evaluate(() => ({ seen: (document.querySelector('header a[aria-label^="Kion DS"] svg')?.getBoundingClientRect().width ?? 0) > 20, icons: [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map((l) => l.getAttribute('href')) }));
     if (!logo.seen || logo.icons.length !== 3 || logo.icons.some((x) => !existsSync(resolve(__dirname, '../demo-dist', x)))) bad.push(['로고', logo]);
     // 프롬프트 복사 버튼
     if (!(await p.getByRole('button', { name: '프롬프트 복사' }).count())) bad.push(['시작하기에 프롬프트가 없다']);

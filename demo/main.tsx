@@ -8,7 +8,7 @@ import { Foundations } from './foundations';
 import { DocPage, PatternsIndex, RulesIndex, Start, Structure } from './pages';
 import { FRAMES } from './parts';
 import { ALIAS, FOUNDATIONS, GROUPS, GUIDE, MENU, PARTS, PATTERNS, RULES, to, type Link } from './routes';
-import { Logo, Mark } from './logo';
+import { Mark } from './logo';
 import { Search } from './search';
 import { Dashboard, ProjectSettings, Schedule, TaskList } from './screens';
 import { Chat, Kanban, Login, OrderDetail, Pricing, ProductForm, Rooms } from './screens-more';
@@ -104,7 +104,7 @@ function App() {
     <AppShell
       width="max"
       navResizable
-      brand={<a href={to('')} aria-label="Kion DS 처음으로" className="flex items-center gap-space-8 text-heading-4-bold text-neutral-1 no-underline"><Logo className="logo-ink h-space-28 w-auto" />DS</a>}
+      brand={<a href={to('')} aria-label="Kion DS 처음으로" className="flex items-center gap-space-8 text-heading-4-bold text-neutral-1 no-underline"><Mark className="logo-ink h-space-28 w-auto" /><span className="lg:hidden">Kion DS</span></a>}
       menu={MENU.map((m) => ({ label: m.label, href: to(m.path), current: path === m.path || path.startsWith(`${m.path}/`) }))}
       header={<>
         <Search />

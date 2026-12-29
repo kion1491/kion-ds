@@ -1,8 +1,4 @@
 // Kion 공식 로고(Kion-Duo-NoEye). 원본의 선을 그대로 쓰고 색만 바탕을 따른다 — 밝은 화면 #1b4b90, 어두운 화면과 브랜드 색 면 위에서는 흰색
 const BEAR = 'M 166 605 C 364 482 398 242 729 242 C 890 242 1000 349 951 449 C 870 411 826 427 761 486 C 690 420 611 535 704 577 C 604 756 732 822 782 924 C 713 691 1056 636 986 549 Q 979 540 941 522 Q 925 513 949 502 C 1077 452 1084 461 1059 558 C 1089 698 798 704 854 966 C 551 1005 414 716 218 866 C 279 692 410 564 612 517 C 450 475 294 599 166 605 Z';
-const WORD = 'M 4 120 C 1 104 18 47 30 23 Q 41 16 68 13 Q 52 39 42 73 C 72 26 98 0 140 3 C 112 18 90 53 66 73 C 87 113 126 142 168 150 C 123 155 74 149 38 99 Q 34 112 32 127 Q 16 127 4 120 Z M 114 55 Q 130 46 151 47 Q 137 83 130 121 Q 112 120 101 106 Q 105 80 114 55 Z M 120 42 C 121 17 144 8 164 15 Q 153 44 120 42 Z M 150 81 C 164 41 206 36 223 57 C 245 85 218 129 181 129 C 151 129 141 108 150 81 Z M 179 88 C 169 122 194 112 201 85 C 208 55 187 62 179 88 Z M 242 51 Q 257 45 275 47 L 270 63 C 292 39 328 39 321 76 C 317 97 303 115 321 132 C 275 135 280 108 289 78 C 293 65 274 71 265 94 Q 258 113 257 124 Q 239 131 223 125 Z';
 
-/** 그림만 */
 export const Mark = ({ className }: { className?: string }) => <svg viewBox="156 232 938 744" fill="currentColor" fillRule="evenodd" aria-hidden="true" className={className}><path d={BEAR} /></svg>;
-/** 그림과 이름을 나란히 */
-export const Logo = ({ className }: { className?: string }) => <svg viewBox="28 50 2716 790" fill="currentColor" fillRule="evenodd" role="img" aria-label="Kion" className={className}><path transform="translate(490 430) translate(-618 -606)" d={BEAR} /><path transform="translate(1940 426) scale(5) translate(-162 -74)" d={WORD} /></svg>;
