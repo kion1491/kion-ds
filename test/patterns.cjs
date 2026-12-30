@@ -1,6 +1,6 @@
 // 가져다 쓰는 화면(patterns/) — 모두를 두 폭 · 두 모드로 열어 보고, 새로 짠 흐름을 눌러 본다
 const { readFileSync, existsSync } = require('node:fs'); const { join } = require('node:path');
-const { launch, DEMO, axe, finish } = require('./browser.cjs');
+const { launch, DEMO, axe, settle, finish } = require('./browser.cjs');
 const root = join(__dirname, '..'); const { patterns } = JSON.parse(readFileSync(join(root, 'demo/patterns.gen.json'), 'utf8'));
 const VIEWS = { states: ['loading', 'empty', 'error', 'ready'], 'not-found': ['missing', 'locked', 'broken'], 'quick-add': ['', 'open'] };
 (async () => {
@@ -25,7 +25,7 @@ const VIEWS = { states: ['loading', 'empty', 'error', 'ready'], 'not-found': ['m
       const q = getComputedStyle(e, '::before'); const out = /(^|\s)hover:before:bg-/.test(e.className) ? [parseFloat(q.left), parseFloat(q.right)] : [0, 0]; const row = e.firstElementChild; const pad = getComputedStyle(row); const l = parseFloat(pad.paddingLeft) - out[0], r = parseFloat(pad.paddingRight) - out[1];
       return l < 6 || r < 6 ? [[e.innerText.slice(0, 20), l, r]] : []; }));
     if (tight.length) t(`${name}: 줄의 바탕이 내용에 붙었다`, false, tight.slice(0, 3));
-    await p.addScriptTag({ content: code });
+    await settle(p); await p.addScriptTag({ content: code });
     const v = await p.evaluate(() => axe.run(document, { rules: { 'label-content-name-mismatch': { enabled: false } } }).then((r) => r.violations.flatMap((x) => x.nodes.filter((n) => !(x.id === 'color-contrast' && document.querySelector(n.target[0])?.closest('[class*=palette]'))).map((n) => [x.id, n.html.slice(0, 140)]))));
     t(`${name}: 접근성`, !v.length, v.slice(0, 3)); await p.context().close();
   }

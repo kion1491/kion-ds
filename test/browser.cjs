@@ -19,6 +19,11 @@ async function launch() {
   };
   return { newContext, close: () => browser.close() };
 }
+/** 색이 다 바뀔 때까지 — 느린 컴퓨터에서는 모드를 바꾼 뒤 바뀌는 도중의 색을 재게 된다. 끝없이 도는 것(불러오는 중)은 빼고 본다 */
+const settle = async (page) => {
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity), null, { timeout: 15000 });
+};
 /** 하나라도 틀리면 종료 코드 1 */
 const finish = (name, bad) => { if (bad) process.exitCode = 1; console.log(`${name}: ${bad ? `실패 ${bad}` : '통과'}`); };
-module.exports = { launch, DEMO, ALL, axe, finish };
+module.exports = { launch, DEMO, ALL, axe, settle, finish };

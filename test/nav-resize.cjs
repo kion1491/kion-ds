@@ -1,5 +1,5 @@
 // 왼쪽 메뉴의 폭 — 끌기, 한계, 더블클릭, 키보드, 새로고침 뒤에도 남기, 좁은 화면, 접근성
-const { launch, DEMO, axe, finish } = require('./browser.cjs');
+const { launch, DEMO, axe, settle, finish } = require('./browser.cjs');
 (async () => {
   const b = await launch(); let bad = 0; const t = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, v ? '' : JSON.stringify(x)); };
   const errs = [];
@@ -20,7 +20,7 @@ const { launch, DEMO, axe, finish } = require('./browser.cjs');
     await bar.focus(); await p.keyboard.press('ArrowRight'); t(`${w} 화살표`, await wide() === 272, await wide()); await p.keyboard.press('End'); const end = await wide(); await p.keyboard.press('Home'); const home = await wide(); await p.keyboard.press('Enter'); t(`${w} End · Home · Enter`, end === 480 && home === 200 && await wide() === 256, [end, home, await wide()]);
     await p.reload(); await p.waitForTimeout(300); t(`${w} 되돌린 것도 남는다`, await wide() === 256);
     await pull(150); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(200); t(`${w} 좁은 화면에는 손잡이가 없다`, !(await bar.isVisible()) && await over() <= 0);
-    if (w === 1440) { await p.setViewportSize({ width: 1440, height: 900 }); await p.addScriptTag({ content: axe() }); for (const m of ['dark', 'light']) { await p.evaluate((m) => { document.documentElement.dataset.theme = m; }, m); await p.waitForTimeout(200); const v = await p.evaluate((dark) => axe.run(document, { rules: { 'label-content-name-mismatch': { enabled: false }, 'color-contrast': { enabled: dark } } }).then((r) => r.violations.map((x) => [x.id, x.nodes[0].html.slice(0, 120)])), m === 'dark'); t(`접근성 ${m}`, !v.length, v); } }
+    if (w === 1440) { await p.setViewportSize({ width: 1440, height: 900 }); await p.addScriptTag({ content: axe() }); for (const m of ['dark', 'light']) { await p.evaluate((m) => { document.documentElement.dataset.theme = m; }, m); await p.waitForTimeout(200); await settle(p); const v = await p.evaluate((dark) => axe.run(document, { rules: { 'label-content-name-mismatch': { enabled: false }, 'color-contrast': { enabled: dark } } }).then((r) => r.violations.map((x) => [x.id, x.nodes[0].html.slice(0, 120)])), m === 'dark'); t(`접근성 ${m}`, !v.length, v); } }
     // 저장된 값이 이상하면 처음 폭
     if (w === 1024) { await p.setViewportSize({ width: 1024, height: 900 }); for (const x of ['abc', '9999', '']) { await p.evaluate((x) => localStorage.setItem('kion-nav-width', x), x); await p.reload(); await p.waitForTimeout(200); t(`저장값 "${x}"은 버린다`, await wide() === 256); } }
     await c.close();

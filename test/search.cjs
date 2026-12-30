@@ -1,5 +1,5 @@
 // 문서 검색 — 찾는 말마다 맨 위에 오는 것, 키보드, 자리로 옮겨 가기, 휴대폰, 접근성
-const { launch, DEMO, axe, finish } = require('./browser.cjs');
+const { launch, DEMO, axe, settle, finish } = require('./browser.cjs');
 const parts = require('../demo/components.json');
 (async () => {
   const b = await launch(); let bad = 0; const t = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, v ? '' : JSON.stringify(x)); };
@@ -17,7 +17,7 @@ const parts = require('../demo/components.json');
   // 종류로 좁히기 · 더 보기
   await box.fill('색'); await p.waitForTimeout(100); await p.locator('[data-search]').getByRole('radio', { name: /^토큰/ }).click(); await p.waitForTimeout(100); let r = await look(p); t('종류로 좁힌다', r.kinds.length > 0 && r.kinds.every((k) => k === 'token'), r); t('창이 닫히지 않는다', await p.locator('[data-search]').isVisible());
   const before = r.kinds.length; await p.getByRole('button', { name: /더 보기/ }).click({ timeout: 3000 }); await p.waitForTimeout(100); t('더 보기', (await look(p)).kinds.length > before);
-  await scan(p, '밝은 화면'); await p.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); await p.waitForTimeout(200); await box.fill('버튼'); await p.waitForTimeout(200); await scan(p, '어두운 화면');
+  await scan(p, '밝은 화면'); await p.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); await p.waitForTimeout(200); await box.fill('버튼'); await p.waitForTimeout(200); await settle(p); await scan(p, '어두운 화면');
   // 키보드
   await box.fill('버튼'); await p.waitForTimeout(100); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); t('화살표로 고른다', await p.locator('[role=option]').nth(2).getAttribute('aria-selected') === 'true'); await p.keyboard.press('ArrowUp'); await p.keyboard.press('ArrowUp');
   await p.keyboard.press('Enter'); await p.waitForTimeout(250); t('Enter로 간다', await p.locator('h1').innerText() === 'Button' && !(await p.locator('[data-search]').count()), [await p.locator('h1').innerText(), p.url().slice(-40)]);
