@@ -104,7 +104,7 @@ export function GanttChart<T extends GanttRow>({ label, rows, scale = 'day', col
     <div ref={box} data-kion="gantt-chart" className={cn('flex min-w-0 overflow-hidden rounded-8 border border-neutral-2 bg-neutral-1', className)}>
       <Table<T>
         label={label} rowKey={(r) => r.id} rowName={(r) => r.name} rows={rows} childRows={(r) => r.children as T[] | undefined} expanded={ids.filter((id) => !closed.includes(id))} onExpandedChange={(open) => setClosed(ids.filter((id) => !open.includes(id)))} onRowClick={onRowClick}
-        columns={[{ key: 'name', header: nameHeader }, ...(small ? [] : columns)]} narrow="scroll" className={cn(small ? 'w-[136px] [&_table]:min-w-0 [&_td]:px-space-8 [&_th]:px-space-8' : 'w-1/2', 'flex-none rounded-none border-0 border-e border-neutral-1')}
+        columns={[{ key: 'name', header: nameHeader, width: small ? 135 : undefined }, ...(small ? [] : columns)]} narrow="scroll" className={cn(small ? 'w-[136px] [&_td]:px-space-8 [&_th]:px-space-8' : 'w-1/2', 'flex-none rounded-none border-0 border-e border-neutral-1')}
       />
       <div ref={line} role="group" aria-label={`${label} 막대`} className="scroll-area min-w-0 flex-1 overflow-y-hidden">
         <div className="relative" style={{ width: units.length * w }}>

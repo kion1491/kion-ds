@@ -197,7 +197,7 @@ export type SectionProps = {
 /** 화면 안에서 제목이 붙은 덩어리. 섹션 안에 섹션을 넣지 않는다 */
 export function Section({ title, description, actions, children }: SectionProps) {
   return (
-    <section data-kion="section" className="min-w-0 not-first:mt-space-layout-section [[data-page-head]+&]:mt-0">
+    <section data-kion="section" className="min-w-0 not-first:mt-space-layout-section [[data-page-head]+&]:mt-0 [[data-kion=form]>&]:not-first:mt-space-24">
       <div className="mb-space-layout-section-title flex flex-wrap items-center gap-space-8">
         <div className="min-w-0 flex-1"><h2 className="text-heading-4-bold">{title}</h2>{description && <p className="mt-space-4 text-neutral-3">{description}</p>}</div>
         {actions && <ButtonGroup size="s" className="flex-none">{actions}</ButtonGroup>}
@@ -277,7 +277,7 @@ export type CenterPageProps = {
 export function CenterPage({ brand, title, description, aside, footer, children }: CenterPageProps) {
   return (
     <div data-kion="center-page" className="flex min-h-dvh bg-neutral-1 text-body-regular text-neutral-1 md:bg-neutral-2">
-      {aside && <div className="relative min-w-0 flex-1 max-lg:hidden [&>*]:absolute [&>*]:inset-0 [&>*]:size-full [&>*]:rounded-none [&>img]:object-cover">{aside}</div>}
+      {aside && <aside aria-label="소개" className="relative min-w-0 flex-1 max-lg:hidden [&>*]:absolute [&>*]:inset-0 [&>*]:size-full [&>*]:rounded-none [&>img]:object-cover">{aside}</aside>}
       <main id="main" tabIndex={-1} className={cn('flex min-w-0 flex-1 flex-col items-center justify-center gap-space-24 px-space-layout-margin py-space-32 outline-none', aside && 'lg:bg-neutral-1')}>
         <div className={cn('flex w-full max-w-dialog-s flex-col gap-space-32 md:rounded-16 md:border md:border-neutral-1 md:bg-neutral-1 md:p-space-40', aside && 'lg:border-transparent')}>
           <div className="flex flex-col gap-space-8">

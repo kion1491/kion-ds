@@ -1,5 +1,6 @@
 // 문서 사이트가 보이는 것을 코드에서 뽑는다 — 손으로 적으면 코드와 어긋난다
 //   속성: dist/*.d.ts의 타입과 설명, src/*.tsx의 기본값    쓰는 토큰: src/*.tsx의 클래스
+//   패턴: patterns/*.tsx의 머리글과 import → demo/patterns.gen.json, docs/patterns.md의 고르는 표
 // 결과: demo/props.gen.json   npm run demo · demo:build가 스스로 돌린다
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
@@ -138,3 +139,31 @@ if (missing.length) { console.error('컴포넌트를 찾지 못했다:', missing
 writeFileSync(root + 'demo/props.gen.json', JSON.stringify({ components: out, tokens: Object.fromEntries(parts.map((p) => [p.slug, p.tokens])) }));
 console.log(`demo/props.gen.json — 컴포넌트 ${Object.keys(out).length} · 속성 ${Object.values(out).reduce((n, c) => n + c.props.length, 0)}`);
 if (process.argv.includes('--show')) for (const [n, c] of Object.entries(out)) console.log(`\n## ${n} (${c.file}) ${c.base ?? ''} — ${c.desc}\n` + c.props.map((x) => `  ${x.required ? '*' : ' '}${x.name}: ${x.type.slice(0, 90)}${x.default ? ` = ${x.default}` : ''} — ${x.desc.slice(0, 60)}`).join('\n'));
+
+// 패턴 — 갈래와 차례는 여기, 이름 · 언제 · 짜임 · 바꿀 것은 파일의 머리글에서
+const KINDS = [
+  ['목록 · 찾기', '여럿을 늘어놓고 거르고 찾는다', 'tasks projects search'], ['대시보드', '숫자와 할 일을 한눈에 본다', 'dashboard my-day report'], ['상세', '하나를 열어 읽고 고친다', 'order task-detail customer'],
+  ['만들기 · 입력', '새로 만들거나 신청한다', 'product step-form quick-add'], ['설정 · 관리', '값과 사람을 다룬다', 'settings account members'], ['로그인 · 시작', '들어오고 처음 시작한다', 'login signup onboarding'],
+  ['소개 · 결제', '알리고 고르게 하고 돈을 받는다', 'landing pricing checkout'], ['일정 · 예약', '날과 시간을 다룬다', 'schedule rooms booking'], ['업무 진행', '단계와 기간을 따라 일을 옮긴다', 'board roadmap approvals'],
+  ['대화 · 소식', '글을 주고받고 알린다', 'chat notifications post'], ['결과 · 상태', '끝났거나 볼 수 없음을 알린다', 'complete not-found states'],
+];
+const slugOf = new Map(parts.flatMap((p) => p.names.map((n) => [n, p.slug])));
+const patterns = readdirSync(root + 'patterns').filter((f) => f.endsWith('.tsx')).map((f) => {
+  const text = read(`patterns/${f}`); const slug = f.slice(0, -4);
+  const line = (key) => text.match(new RegExp(`^// ${key}: (.+)$`, 'm'))?.[1];
+  const [, title, group] = text.match(/^\/\/ (.+) — (.+)$/m) ?? [];
+  const p = { slug, title, group, when: line('언제'), shape: line('짜임'), swap: line('바꿀 것'), alone: line('틀') === '혼자 쓴다', name: text.match(/^export function (\w+)/m)?.[1], parts: [...new Set((text.match(/import \{([^}]*)\} from 'kion-ds'/)?.[1] ?? '').split(',').map((n) => slugOf.get(n.trim())).filter(Boolean))] };
+  const lack = Object.entries(p).filter(([, v]) => v === undefined).map(([k]) => k);
+  const kind = KINDS.find(([, , slugs]) => slugs.split(' ').includes(slug));
+  if (lack.length || !text.startsWith("'use client';") || (slug !== 'frame' && kind?.[0] !== group)) { console.error(`patterns/${f}: 머리글이 모자라거나 갈래가 다르다 — ${lack.join(', ') || `${group} / ${kind?.[0]}`}`); process.exit(1); }
+  return p;
+});
+const bySlug = (slug) => patterns.find((p) => p.slug === slug) ?? (console.error(`patterns/${slug}.tsx가 없다`), process.exit(1));
+const kinds = KINDS.map(([name, note, slugs]) => ({ name, note, slugs: slugs.split(' ') }));
+writeFileSync(root + 'demo/patterns.gen.json', JSON.stringify({ kinds, patterns: [bySlug('frame'), ...kinds.flatMap((k) => k.slugs.map(bySlug))] }));
+const table = kinds.map((k) => `### ${k.name}\n\n| 파일 | 화면 | 언제 |\n|---|---|---|\n${k.slugs.map(bySlug).map((p) => `| \`${p.slug}.tsx\` | ${p.title} | ${p.when} |`).join('\n')}`).join('\n\n');
+const guide = read('docs/patterns.md'); const mark = /(<!-- 고르는 표 시작 -->\n)[\s\S]*?(\n<!-- 고르는 표 끝 -->)/;
+if (!mark.test(guide)) { console.error('docs/patterns.md에 고르는 표의 자리가 없다'); process.exit(1); }
+const next = guide.replace(mark, (_, a, b) => a + table + b);
+if (next !== guide) writeFileSync(root + 'docs/patterns.md', next);
+console.log(`demo/patterns.gen.json — 패턴 ${patterns.length - 1} · 갈래 ${kinds.length}`);

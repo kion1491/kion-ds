@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Breadcrumb, Button, Card, CardGrid, Hero, InlineBanner, LinkButton, Page, Section } from 'kion-ds';
 import { Mark } from './logo';
 import { Code, Md, doc } from './md';
-import { PARTS, to } from './routes';
+import { PARTS, SCREENS, to } from './routes';
 
 const SITE = 'https://kion1491.github.io/kion-ds/';
 const PROMPT = `Kion DS(npm 패키지 kion-ds)를 이 폴더에서 쓸 수 있게 준비해 줘.
@@ -57,7 +57,7 @@ export function Start() {
         <CardGrid columns={4}>
           <Go path="foundations" title="파운데이션">색 · 글자 · 모양 · 배치 · 아이콘과 토큰 하나하나</Go>
           <Go path="components" title="컴포넌트">플레이그라운드, 예시, 속성 표, 규칙</Go>
-          <Go path="patterns" title="패턴">목록 · 대시보드 · 로그인 · 요금제 · 칸반 · 대화 같은 화면과 흐름</Go>
+          <Go path="patterns" title="패턴">가져다 쓰는 화면 {SCREENS.length - 1}가지 — 목록 · 상세 · 가입 · 결제 · 결재함</Go>
           <Go path="rules" title="규칙">철칙, 화면 규칙, 검사기</Go>
         </CardGrid>
       </Section>
@@ -80,18 +80,19 @@ const STRUCTURE = `
 | \`docs/tokens.md\` | 토큰 이름 전체 — \`tokens/\`에서 만들어진다 | 파운데이션 › 토큰 표 |
 | \`docs/components.md\` | 무엇을 쓰나(고르는 표)와 파일 색인 | 컴포넌트 › 전체 보기 |
 | \`docs/components/<이름>.md\` | 컴포넌트마다 — 언제 쓰나 · 쓰는 법 · 규칙 | 컴포넌트 › 각 화면 |
-| \`docs/patterns.md\` | 자주 만드는 화면의 짜임과 흐름 | 패턴 › 패턴 길잡이 |
+| \`docs/patterns.md\` | 가져다 쓸 화면을 고르는 표와, 화면의 짜임 · 흐름 | 패턴 › 쓰는 법 |
 | \`docs/ui-rules.md\` | ID가 붙은 화면 규칙 | 규칙 › 화면 규칙 |
 | \`docs/check.md\` | 검사기가 잡는 것과 결과를 다루는 법 | 규칙 › 검사기 |
-| \`demo/screens.tsx\` · \`demo/screens-more.tsx\` | 완성된 화면 예 11개 | 패턴 › 각 화면 |
+| \`patterns/<이름>.tsx\` | 가져다 쓰는 화면 — 파일 하나가 화면 하나 | 패턴 › 각 화면 |
 | \`dist/*.d.ts\` | 속성의 뜻과 기본값 | — |
 
 ## AI는 이렇게 읽는다
 
 1. 프로젝트의 \`CLAUDE.md\` · \`AGENTS.md\`에 이어 둔 블록을 보고 \`node_modules/kion-ds/CLAUDE.md\`를 연다.
 2. 하려는 일에 맞는 문서를 표에서 찾아 그것만 읽는다. 전부 읽지 않는다.
-3. 컴포넌트를 쓰기 전에 \`docs/components/<이름>.md\`를 읽는다.
-4. 만든 뒤 \`kion-check\`를 돌리고, 정해진 항목으로 보고한다.
+3. 새 화면이면 \`docs/patterns.md\`의 표에서 가까운 패턴을 골라 \`patterns/<이름>.tsx\`를 복사하고 데이터를 바꾼다. 없을 때만 처음부터 짠다.
+4. 컴포넌트를 쓰기 전에 \`docs/components/<이름>.md\`를 읽는다.
+5. 만든 뒤 \`kion-check\`를 돌리고, 정해진 항목으로 보고한다.
 `;
 
 export function Structure() {
@@ -104,29 +105,6 @@ export function DocPage({ title, file, children, crumb }: { title: string; file:
     <Page title={title} description={<Source file={file} />} breadcrumb={crumb && <Breadcrumb label="문서 경로" items={[{ label: crumb.label, href: to(crumb.path) }]} />}>
       <Md source={doc(file)} />
       {children}
-    </Page>
-  );
-}
-
-export function PatternsIndex() {
-  return (
-    <Page title="패턴" description="컴포넌트를 엮어 만든 화면과 흐름. 새 화면은 가장 가까운 예를 따라 짠다.">
-      <Section title="예시 화면" description="실제로 움직이는 화면이다. 코드는 demo/screens.tsx와 screens-more.tsx에 있고 패키지에 함께 실린다.">
-        <CardGrid columns={4}>
-          <Go path="patterns/tasks" title="목록 · 표">거르기, 표, 선택 막대, 쪽 번호, 옆에서 여는 상세</Go>
-          <Go path="patterns/dashboard" title="대시보드">섹션과 카드 격자, 차트와 숫자</Go>
-          <Go path="patterns/settings" title="설정 · 폼">필드를 쌓은 폼과, 따로 떼어 둔 없애는 일</Go>
-          <Go path="patterns/schedule" title="일정">화면을 채우는 달력</Go>
-          <Go path="patterns/login" title="로그인">가운데 한 칸과, 넓은 화면의 색 면</Go>
-          <Go path="patterns/pricing" title="요금제">첫머리와, 하나를 권하는 카드</Go>
-          <Go path="patterns/board" title="칸반 보드">단계마다 끌어 옮기는 카드</Go>
-          <Go path="patterns/chat" title="대화">아래에 붙은 입력창과 말풍선</Go>
-          <Go path="patterns/order" title="주문 상세">지금 단계, 이름과 값, 금액</Go>
-          <Go path="patterns/rooms" title="회의실 예약">큰 숫자와 시간표, 빈 칸을 눌러 여는 창</Go>
-          <Go path="patterns/product" title="긴 양식">옆의 목차, 사진 순서, 아래에 붙는 저장 줄</Go>
-        </CardGrid>
-      </Section>
-      <Gap><Md source={doc('docs/patterns.md')} /></Gap>
     </Page>
   );
 }

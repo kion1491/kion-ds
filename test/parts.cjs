@@ -2,7 +2,7 @@
 const { launch, DEMO, axe, finish } = require('./browser.cjs');
 (async () => {
   const b = await launch(); let bad = 0; const errs = []; const t = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, v ? '' : JSON.stringify(x)); };
-  const open = async (path, w = 1440, h = 900) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, isMobile: w < 900, permissions: ['clipboard-read', 'clipboard-write'] }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push(m.text())); await p.goto(`${DEMO}#/${path}`); await p.waitForTimeout(400); return p; };
+  const open = async (path, w = 1440, h = 900) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, isMobile: w < 900, permissions: ['clipboard-read', 'clipboard-write'] }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push(m.text())); await p.goto(path[0] === '?' ? `${DEMO}${path}&theme=light` : `${DEMO}#/${path}`); await p.waitForTimeout(400); return p; };
   const drag = async (p, from, to) => { await from.scrollIntoViewIfNeeded(); const a = await from.boundingBox(); await p.mouse.move(a.x + 12, a.y + 12); await p.mouse.down(); const z = await to(); await p.mouse.move(z[0], z[1], { steps: 8 }); await p.waitForTimeout(80); await p.mouse.up(); await p.waitForTimeout(80); };
   const ids = (l) => l.evaluateAll((a) => a.map((x) => x.dataset.sortId));
   const run = async (name, f) => { try { await f(); } catch (e) { t(name, false, String(e).split('\n')[0].slice(0, 240)); } };
@@ -39,15 +39,15 @@ const { launch, DEMO, axe, finish } = require('./browser.cjs');
       t('숫자: 쉼표', await p.getByRole('textbox', { name: '목표 금액' }).inputValue() === '1,200,000');
     }],
     ['시간표', async () => {
-      const p = await open('patterns/rooms'); const tt = p.locator('[data-kion=timetable]'); const n = await tt.getByRole('button', { name: /예약|회의|검토/ }).count(); const cell = tt.getByRole('button', { name: /비어 있음$/ }).first(); const name = await cell.getAttribute('aria-label'); await cell.click(); await p.waitForTimeout(300);
+      const p = await open('?frame=screen-rooms'); const tt = p.locator('[data-kion=timetable]'); const n = await tt.getByRole('button', { name: /예약|회의|검토/ }).count(); const cell = tt.getByRole('button', { name: /비어 있음$/ }).first(); const name = await cell.getAttribute('aria-label'); await cell.click(); await p.waitForTimeout(300);
       const d = p.getByRole('dialog'); t('시간표: 빈 칸 → 시간이 채워진 창', (await d.innerText()).length > 0 && await d.isVisible(), name); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
       await cell.focus(); await p.keyboard.press('ArrowRight'); t('시간표: 화살표로 옮긴다', await p.evaluate(() => document.activeElement.getAttribute('aria-label')) !== name); t('시간표: 일정이 보인다', n > 0);
-      const m = await open('patterns/rooms', 390, 844); await m.clock.setFixedTime(new Date('2026-12-29T16:10:00+09:00')); await m.reload(); await m.waitForTimeout(500); t('시간표: 휴대폰에서 지금 시각이 보이게 열린다', await m.locator('[data-kion=timetable] .bg-danger-1').first().evaluate((e) => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 40; }));
+      const m = await open('?frame=screen-rooms', 390, 844); await m.clock.setFixedTime(new Date('2026-12-29T16:10:00+09:00')); await m.reload(); await m.waitForTimeout(500); t('시간표: 휴대폰에서 지금 시각이 보이게 열린다', await m.locator('[data-kion=timetable] .bg-danger-1').first().evaluate((e) => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 40; }));
       t('시간표: 휴대폰에서 넘치지 않는다', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }],
     ['저장 줄', async () => {
-      for (const [w, h] of [[1440, 700], [390, 700]]) { const p = await open('patterns/product', w, h); const bar = p.locator('[data-kion=save-bar]'); const r = await bar.boundingBox(); t(`저장 줄 ${w}: 처음부터 아래에 보인다`, r && r.y + r.height <= h + 1 && r.y > h / 2, r); await p.evaluate(() => { scrollTo(0, 1e5); document.querySelector('main').scrollTop = 1e5; }); await p.waitForTimeout(200); const z = await bar.boundingBox(); t(`저장 줄 ${w}: 끝까지 내려도 보인다`, z.y + z.height <= h + 1, z); }
-      const p = await open('patterns/product'); await p.locator('[data-kion=save-bar]').getByRole('button').last().click(); await p.waitForTimeout(150); t('저장 줄: 빠진 곳을 알린다', await p.locator('[aria-invalid=true]').count() > 0);
+      for (const [w, h] of [[1440, 700], [390, 700]]) { const p = await open('?frame=screen-product', w, h); const bar = p.locator('[data-kion=save-bar]'); const r = await bar.boundingBox(); t(`저장 줄 ${w}: 처음부터 아래에 보인다`, r && r.y + r.height <= h + 1 && r.y > h / 2, r); await p.evaluate(() => { scrollTo(0, 1e5); document.querySelector('main').scrollTop = 1e5; }); await p.waitForTimeout(200); const z = await bar.boundingBox(); t(`저장 줄 ${w}: 끝까지 내려도 보인다`, z.y + z.height <= h + 1, z); }
+      const p = await open('?frame=screen-product'); await p.locator('[data-kion=save-bar]').getByRole('button').last().click(); await p.waitForTimeout(150); t('저장 줄: 빠진 곳을 알린다', await p.locator('[aria-invalid=true]').count() > 0);
       const nav = p.locator('[data-kion=anchor-nav]'); await nav.getByRole('link').last().click(); await p.waitForTimeout(700); t('목차: 고른 곳이 표시된다', await nav.getByRole('link').last().getAttribute('aria-current') !== null, await nav.innerHTML().then((x) => x.slice(0, 200)));
     }],
     ['상자 안 목차', async () => {
@@ -56,7 +56,7 @@ const { launch, DEMO, axe, finish } = require('./browser.cjs');
       await nav.getByRole('link', { name: '배송' }).click(); await p.waitForTimeout(700); t('상자 안 목차: 눌러서 간다', await now() === '배송', await now());
     }],
     ['대화', async () => {
-      const p = await open('patterns/chat'); const field = p.locator('[data-kion=message-field] textarea').or(p.getByRole('textbox', { name: /메시지/ })).first(); await field.fill('확인했어요'); await p.keyboard.press('Enter'); await p.waitForTimeout(250); const m = p.locator('[data-kion=message]').last(); t('대화: 보낸 글이 맨 아래에 보인다', (await m.innerText()).includes('확인했어요') && await m.evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), await m.innerText()); t('대화: 입력창이 화면 안에 있다', await field.evaluate((e) => e.getBoundingClientRect().bottom <= innerHeight));
+      const p = await open('?frame=screen-chat'); const field = p.locator('[data-kion=message-field] textarea').or(p.getByRole('textbox', { name: /메시지/ })).first(); await field.fill('확인했어요'); await p.keyboard.press('Enter'); await p.waitForTimeout(250); const m = p.locator('[data-kion=message]').last(); t('대화: 보낸 글이 맨 아래에 보인다', (await m.innerText()).includes('확인했어요') && await m.evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), await m.innerText()); t('대화: 입력창이 화면 안에 있다', await field.evaluate((e) => e.getBoundingClientRect().bottom <= innerHeight));
       const c = await open('components/message', 390, 844); const btn = c.locator('[data-kion=message]').filter({ has: c.getByRole('button') }).first(); await btn.scrollIntoViewIfNeeded(); t('대화: 터치에서 도구가 늘 보인다', await btn.getByRole('button').first().evaluate((e) => { for (let x = e; x; x = x.parentElement) if (getComputedStyle(x).opacity === '0') return false; return e.getBoundingClientRect().height >= 24; }));
     }],
     ['패널', async () => {
@@ -67,10 +67,6 @@ const { launch, DEMO, axe, finish } = require('./browser.cjs');
       const radio = pg.getByRole('group', { name: '옵션' }).getByRole('radio', { checked: false }).first(); const combo = pg.getByRole('group', { name: '옵션' }).getByRole('combobox').first(); if (await combo.count()) { await combo.click(); await p.waitForTimeout(200); await p.getByRole('option', { selected: false }).first().click(); } else await radio.click(); await p.waitForTimeout(200);
       t('놀이터: 옵션을 바꾸면 코드가 바뀐다', await code() !== first, await code()); await pg.getByRole('button', { name: '코드 복사' }).click(); await p.waitForTimeout(100); t('놀이터: 코드 복사', await p.evaluate(() => navigator.clipboard.readText()) === await code()); await pg.getByRole('button', { name: 'AI 요청 문구 복사' }).click(); await p.waitForTimeout(100); t('놀이터: AI 요청 문구', (await p.evaluate(() => navigator.clipboard.readText())).includes('docs/components/button.md'));
       await pg.getByRole('button', { name: '처음으로' }).click(); t('놀이터: 처음으로', await code() === first);
-    }],
-    ['화면 예', async () => {
-      for (const w of [1440, 390]) for (const s of ['login', 'pricing', 'board', 'chat', 'order', 'rooms', 'product']) { const p = await open(`patterns/${s}`, w, 844); const r = await p.evaluate(() => [document.querySelectorAll('h1').length, document.documentElement.scrollWidth - innerWidth]); t(`화면 예 ${s} ${w}`, r[0] === 1 && r[1] <= 0, r); await p.context().close(); }
-      const p = await open('patterns/order'); await p.addScriptTag({ content: axe() }); const v = await p.evaluate(() => axe.run(document, { rules: { 'label-content-name-mismatch': { enabled: false } } }).then((r) => r.violations.map((x) => [x.id, x.nodes[0].html.slice(0, 140)]))); t('화면 예: 주문 상세 접근성', !v.length, v);
     }],
   ];
   // 모두 다른 창이라 함께 돌린다

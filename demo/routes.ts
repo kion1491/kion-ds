@@ -1,4 +1,5 @@
 import parts from './components.json';
+import patterns from './patterns.gen.json';
 
 export type Part = { slug: string; title: string; ko: string; group: string; summary: string; names: string[] };
 export const PARTS = parts as Part[];
@@ -14,15 +15,15 @@ export const FOUNDATIONS: Link[] = [
   { path: 'foundations', title: '파운데이션 길잡이' }, { path: 'foundations/color', title: '색' }, { path: 'foundations/primitives', title: '원색' }, { path: 'foundations/typography', title: '글자' },
   { path: 'foundations/shape', title: '모양 · 크기' }, { path: 'foundations/layout', title: '배치' }, { path: 'foundations/icons', title: '아이콘' }, { path: 'foundations/tokens', title: '토큰 표' },
 ];
-export const PATTERNS: Link[] = [
-  { path: 'patterns', title: '패턴 길잡이' }, { path: 'patterns/tasks', title: '목록 · 표' }, { path: 'patterns/dashboard', title: '대시보드' },
-  { path: 'patterns/settings', title: '설정 · 폼' }, { path: 'patterns/schedule', title: '일정' }, { path: 'patterns/login', title: '로그인' }, { path: 'patterns/pricing', title: '요금제' }, { path: 'patterns/board', title: '칸반 보드' },
-  { path: 'patterns/chat', title: '대화' }, { path: 'patterns/order', title: '주문 상세' }, { path: 'patterns/rooms', title: '회의실 예약' }, { path: 'patterns/product', title: '긴 양식' },
-];
+export type Screen = { slug: string; title: string; group: string; when: string; shape: string; swap: string; alone: boolean; name: string; parts: string[] };
+/** patterns/*.tsx의 머리글에서 — scripts/build-catalog.mjs가 만든다 */
+export const SCREENS = patterns.patterns as Screen[];
+export const KINDS = patterns.kinds.map((k) => ({ ...k, screens: SCREENS.filter((s) => s.group === k.name) }));
+export const PATTERNS: Link[] = [{ path: 'patterns', title: '패턴 전체 보기' }, { path: 'patterns/guide', title: '패턴 쓰는 법' }, ...SCREENS.map((s) => ({ path: `patterns/${s.slug}`, title: s.title }))];
 export const RULES: Link[] = [{ path: 'rules', title: '철칙' }, { path: 'rules/ui', title: '화면 규칙' }, { path: 'rules/check', title: '검사기' }];
 export const MENU = [{ label: '파운데이션', path: 'foundations' }, { label: '컴포넌트', path: 'components' }, { label: '패턴', path: 'patterns' }, { label: '규칙', path: 'rules' }];
 
-/** 예전 주소. 앞의 넷은 demo/screens.tsx 안의 링크가 쓴다 */
+/** 예전 주소 */
 export const ALIAS: Record<string, string> = {
   업무: 'patterns/tasks', 대시보드: 'patterns/dashboard', 일정: 'patterns/schedule', 설정: 'patterns/settings',
   'components/color-file': 'components/color-picker', 'components/date-time': 'components/date-field',

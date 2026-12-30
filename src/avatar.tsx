@@ -76,8 +76,8 @@ export function AvatarGroup({ people, layout = 'stack', className }: AvatarGroup
   }
   return (
     <span {...root} className={cn('relative inline-flex flex-none align-middle', className)}>
-      <Avatar src={people[0].src} />
-      <span className="absolute inset-0 flex items-center justify-center rounded-[40%] bg-overlay-3 text-caption-bold text-inverse-1">+{people.length - 1}</span>
+      <Avatar src={people[0].src} icon={<span />} />
+      <span className={cn('absolute inset-0 flex items-center justify-center rounded-[40%] text-caption-bold text-inverse-1', people[0].src ? 'bg-overlay-3' : 'bg-inverse-2')}>+{people.length - 1}</span>
     </span>
   );
 }

@@ -42,7 +42,7 @@ export function Box({ children, wide }: { children: ReactNode; wide?: boolean })
 
 const WIDE = 1280;
 /** 화면 전체를 쓰는 것은 따로 띄운 작은 창에서 본다 — 이 사이트의 틀 안에 또 틀을 넣지 않는다. 데스크톱은 1280 폭을 줄여 그린다 */
-export function Frame({ id, title, phone }: { id: string; title: string; phone?: boolean }) {
+export function Frame({ id, title, phone, view, tall }: { id: string; title: string; phone?: boolean; /** 상태가 여럿일 때 보일 것 */ view?: string; tall?: boolean }) {
   const compact = useContext(Compact);
   const { theme } = useTheme();
   const box = useRef<HTMLDivElement>(null);
@@ -53,7 +53,7 @@ export function Frame({ id, title, phone }: { id: string; title: string; phone?:
     size.observe(box.current);
     return () => size.disconnect();
   }, [compact]);
-  const url = `?frame=${id}&theme=${theme}`;
+  const url = `?frame=${id}&theme=${theme}${view ? `&v=${view}` : ''}`;
   const link = <Button variant="secondary" size="s" render={<a href={url} target="_blank" rel="noreferrer" />}><ExternalLink />새 창에서 보기</Button>;
   if (compact) return link;
   // 휴대폰 폭으로 보면 줄이지 않고 그 폭의 화면을 그린다
@@ -61,7 +61,7 @@ export function Frame({ id, title, phone }: { id: string; title: string; phone?:
   const scale = small ? 1 : Math.min(1, width / WIDE);
   return (
     <div className="flex w-full min-w-0 flex-col items-start gap-space-12">
-      <div ref={box} className={`frame min-w-0 max-w-full overflow-hidden rounded-8 border border-neutral-1 bg-neutral-1 ${phone ? 'frame-phone' : 'w-full'}`}>
+      <div ref={box} className={`${tall ? 'frame-tall' : 'frame'} min-w-0 max-w-full overflow-hidden rounded-8 border border-neutral-1 bg-neutral-1 ${phone ? 'frame-phone' : 'w-full'}`}>
         {width > 0 && <iframe key={url} src={url} title={title} loading="lazy" className="block origin-top-left" style={small ? { width: '100%', height: '100%' } : { width: `${100 / scale}%`, height: `${100 / scale}%`, transform: `scale(${scale})` }} />}
       </div>
       {link}

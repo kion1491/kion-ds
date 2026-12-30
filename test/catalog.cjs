@@ -4,7 +4,8 @@ const parts = require('../demo/components.json');
 const { existsSync } = require('node:fs'); const { resolve } = require('node:path');
 (async () => {
   let fail = 0; const b = await launch();
-  await Promise.all([['desktop', 1440, 844], ['wide', 2560, 1200], ['phone', 390, 844]].map(async ([n, w, h]) => {
+  // 휴대폰은 링크마다 서랍을 여닫아 느리다 — 넷으로 나눠 함께 누른다
+  await Promise.all([['desktop', 1440, 844], ['wide', 2560, 1200], ...[0, 1, 2, 3].map((k) => ['phone', 390, 844, k])].map(async ([n, w, h, k]) => {
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }); const p = await c.newPage(); const errs = [], net = [], bad = [];
     p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push(m.text())); p.on('request', (r) => /^https?:/.test(r.url()) && net.push(r.url()));
     await p.goto(DEMO); await p.waitForTimeout(500);
@@ -14,7 +15,7 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
     // 왼쪽 메뉴(좁으면 서랍)의 모든 링크
     const open = async () => { if (w < 1024) { await p.locator('header').getByRole('button', { name: '메뉴 열기' }).tap({ timeout: 3000 }); await p.waitForTimeout(350); } };
     const side = () => p.locator(w < 1024 ? '[data-kion=nav-drawer] nav[aria-label="메뉴"]' : '[data-kion=app-shell] > div > nav');
-    await open(); const hrefs = await side().locator('a[href^="#/"]:visible').evaluateAll((a) => a.map((x) => x.getAttribute('href'))); if (w < 1024) await p.keyboard.press('Escape');
+    await open(); const all = await side().locator('a[href^="#/"]:visible').evaluateAll((a) => a.map((x) => x.getAttribute('href'))); if (w < 1024) await p.keyboard.press('Escape'); const hrefs = k === undefined ? all : all.filter((_, i) => i % 4 === k);
     let ok = 0;
     for (const href of hrefs) {
       try {
@@ -29,7 +30,8 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
       } catch (e) { bad.push([href, String(e).split('\n')[0]]); }
     }
     console.log(n, '메뉴', `${ok}/${hrefs.length}`, JSON.stringify(bad));
-    if (hrefs.length < parts.length + 15) bad.push(['메뉴 수', hrefs.length]);
+    if (all.length < parts.length + 45) bad.push(['메뉴 수', all.length]);
+    if (k) { fail += bad.length + errs.length + net.length; console.log(n, k, '오류', errs.length, errs.slice(0, 3)); return; }
     // 넓은 모니터에서 틀이 1840에 멈춘다
     if (w > 1840) { const box = await p.evaluate(() => { const r = (s) => { const x = document.querySelector(s).getBoundingClientRect(); return [Math.round(x.left), Math.round(x.width)]; }; return { header: r('header > div'), page: r('main > div') }; }); const good = box.header[1] === 1840 && box.header[0] === (w - 1840) / 2 && box.page[0] + box.page[1] <= box.header[0] + 1840; if (!good) bad.push(['폭 제한', box]); console.log('  폭 제한', JSON.stringify(box)); }
     // 한 화면에 모두 — 컴포넌트 묶음이 다 있다

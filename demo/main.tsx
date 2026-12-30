@@ -5,14 +5,12 @@ import { Accordion, AppShell, EmptyState, IconButton, List, ListItem, Page, Segm
 import { version } from '../package.json';
 import { ComponentPage, ComponentsAll, ComponentsIndex } from './component-pages';
 import { Foundations } from './foundations';
-import { DocPage, PatternsIndex, RulesIndex, Start, Structure } from './pages';
+import { DocPage, RulesIndex, Start, Structure } from './pages';
 import { FRAMES } from './parts';
-import { ALIAS, FOUNDATIONS, GROUPS, GUIDE, MENU, PARTS, PATTERNS, RULES, to, type Link } from './routes';
+import { ALIAS, FOUNDATIONS, GROUPS, GUIDE, MENU, PARTS, KINDS, RULES, SCREENS, to, type Link } from './routes';
 import { Mark } from './logo';
 import { Search } from './search';
-import { Dashboard, ProjectSettings, Schedule, TaskList } from './screens';
-import { Chat, Kanban, Login, OrderDetail, Pricing, ProductForm, Rooms } from './screens-more';
-import { Frame } from './kit';
+import { PatternPage, PatternsGuide, PatternsIndex, screen } from './patterns';
 import './app.css';
 
 const read = () => { const raw = decodeURIComponent(location.hash.replace(/^#\/?/, '').split('?')[0]); return ALIAS[raw] ?? raw; };
@@ -32,6 +30,8 @@ const usePath = () => useSyncExternalStore((go) => { addEventListener('hashchang
 function View({ path }: { path: string }) {
   const part = PARTS.find((p) => `components/${p.slug}` === path);
   if (part) return <ComponentPage part={part} />;
+  const one = SCREENS.find((s) => `patterns/${s.slug}` === path);
+  if (one) return <PatternPage key={one.slug} s={one} />;
   switch (path) {
     case '': return <Start />;
     case 'guide/install': return <DocPage title="설치 지침 원본" file="docs/start.md" />;
@@ -48,17 +48,7 @@ function View({ path }: { path: string }) {
     case 'components': return <ComponentsIndex />;
     case 'components/all': return <ComponentsAll />;
     case 'patterns': return <PatternsIndex />;
-    case 'patterns/tasks': return <TaskList />;
-    case 'patterns/dashboard': return <Dashboard />;
-    case 'patterns/settings': return <ProjectSettings />;
-    case 'patterns/schedule': return <Schedule />;
-    case 'patterns/login': return <Page title="로그인" description="틀이 없는 화면이라 따로 띄워 보인다. 코드는 demo/screens-more.tsx"><Frame id="screen-login" title="로그인 화면" /></Page>;
-    case 'patterns/pricing': return <Pricing />;
-    case 'patterns/board': return <Kanban />;
-    case 'patterns/chat': return <Chat />;
-    case 'patterns/order': return <OrderDetail />;
-    case 'patterns/rooms': return <Rooms />;
-    case 'patterns/product': return <ProductForm />;
+    case 'patterns/guide': return <PatternsGuide />;
     case 'rules': return <RulesIndex />;
     case 'rules/ui': return <DocPage title="화면 규칙" file="docs/ui-rules.md" crumb={{ label: '규칙', path: 'rules' }} />;
     case 'rules/check': return <DocPage title="검사기" file="docs/check.md" crumb={{ label: '규칙', path: 'rules' }} />;
@@ -87,7 +77,15 @@ function Nav({ path }: { path: string }) {
           </div>
         ))}
       </Accordion>
-      <Accordion title="패턴"><Links label="패턴" links={PATTERNS} path={path} /></Accordion>
+      <Accordion title="패턴" count={SCREENS.length - 1}>
+        <Links label="패턴" links={[{ path: 'patterns', title: '전체 보기' }, { path: 'patterns/guide', title: '쓰는 법' }, { path: 'patterns/frame', title: '서비스 틀' }]} path={path} />
+        {KINDS.map((k) => (
+          <div key={k.name}>
+            <p className="px-space-12 pt-space-16 pb-space-4 text-caption-bold text-neutral-2">{k.name}</p>
+            <Links label={k.name} links={k.screens.map((s) => ({ path: `patterns/${s.slug}`, title: s.title }))} path={path} />
+          </div>
+        ))}
+      </Accordion>
       <Accordion title="규칙"><Links label="규칙" links={RULES} path={path} /></Accordion>
     </>
   );
@@ -121,5 +119,5 @@ function App() {
 const query = new URLSearchParams(location.search);
 const frame = query.get('frame');
 document.documentElement.dataset.theme = (frame && query.get('theme')) || (() => { try { return localStorage.getItem('theme'); } catch { return null; } })() || 'light';
-const Alone = frame === 'screen-login' ? Login : frame ? FRAMES[frame] : undefined;
+const Alone = frame?.startsWith('screen-') ? () => screen(frame.slice(7), query.get('v')) : frame ? FRAMES[frame] : undefined;
 createRoot(document.getElementById('root')!).render(<>{Alone ? <Alone /> : <App />}<Toaster /></>);
