@@ -20,6 +20,11 @@ const VIEWS = { states: ['loading', 'empty', 'error', 'ready'], 'not-found': ['m
     const p = await open(slug, w, mode, view); const name = `${slug} ${view} ${w} ${mode}`;
     const r = await p.evaluate(() => [document.querySelectorAll('h1').length, document.documentElement.scrollWidth - innerWidth, /* 저장 줄은 일부러 화면 끝까지 넓힌다 */ document.querySelector('[data-kion=save-bar]') ? 0 : (document.querySelector('main')?.scrollWidth ?? 0) - (document.querySelector('main')?.clientWidth ?? 0)]);
     t(`${name}: 제목 하나 · 넘침 없음`, r[0] === 1 && r[1] <= 0 && r[2] <= 0, r);
+    // 마우스를 올리면 칠해지는 줄 — 바탕의 가장자리에 내용이 붙지 않는다
+    const tight = await p.evaluate(() => [...document.querySelectorAll('[data-kion=list-item]')].filter((e) => /(^|\s)hover:(before:)?bg-/.test(e.className)).flatMap((e) => {
+      const q = getComputedStyle(e, '::before'); const out = /(^|\s)hover:before:bg-/.test(e.className) ? [parseFloat(q.left), parseFloat(q.right)] : [0, 0]; const row = e.firstElementChild; const pad = getComputedStyle(row); const l = parseFloat(pad.paddingLeft) - out[0], r = parseFloat(pad.paddingRight) - out[1];
+      return l < 6 || r < 6 ? [[e.innerText.slice(0, 20), l, r]] : []; }));
+    if (tight.length) t(`${name}: 줄의 바탕이 내용에 붙었다`, false, tight.slice(0, 3));
     await p.addScriptTag({ content: code });
     const v = await p.evaluate(() => axe.run(document, { rules: { 'label-content-name-mismatch': { enabled: false } } }).then((r) => r.violations.flatMap((x) => x.nodes.filter((n) => !(x.id === 'color-contrast' && document.querySelector(n.target[0])?.closest('[class*=palette]'))).map((n) => [x.id, n.html.slice(0, 140)]))));
     t(`${name}: 접근성`, !v.length, v.slice(0, 3)); await p.context().close();

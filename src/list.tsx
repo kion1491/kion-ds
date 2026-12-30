@@ -11,7 +11,7 @@ const ListContext = createContext<{ padding: 'container' | 'inset' | 'none'; out
 export type ListProps = {
   /** 목록의 이름 */
   label: string;
-  /** container(기본) 카드 · 창 가장자리까지 · inset 패널 · 메뉴처럼 줄이 둥근 것 · none 여백 없음 */
+  /** container(기본) 카드 · 창 가장자리까지 · inset 패널 · 메뉴처럼 줄이 둥근 것 · none 이미 여백이 있는 카드 안 — 글은 제목 줄에 맞고 바탕만 양옆으로 나간다 */
   padding?: 'container' | 'inset' | 'none';
   /** 목록 전체를 테두리로 두른다 */
   outlined?: boolean;
@@ -86,13 +86,16 @@ export function ListItem({ id, title, actor, count, tag, supporting, meta, leadi
   const tall = Boolean(supporting || meta);
   const control = Boolean(checkbox || toggle);
   const press = !disabled && Boolean(href || onClick);
+  const live = !disabled && (press || Boolean(checkbox));
+  const bleed = padding === 'none' && !outlined;
   const Row = control ? 'label' : 'div';
   const text = cn(strong ? 'text-body-bold' : 'text-body-regular', disabled ? 'text-neutral-disabled' : done && 'text-body-strikethrough text-neutral-3');
   return (
     <li
       data-kion="list-item" data-sort-id={sort ? id : undefined}
-      className={cn('group/row relative min-w-0 text-body-regular text-neutral-1', padding === 'inset' && !divided && !outlined && 'rounded-4', current && 'bg-brand-selected',
-        !disabled && (press || checkbox) && (current ? 'hover:bg-brand-selected-hover' : 'hover:bg-neutral-1-hover active:bg-neutral-1-pressed'),
+      className={cn('group/row relative min-w-0 text-body-regular text-neutral-1', padding === 'inset' && !divided && !outlined && 'rounded-4', // 여백이 없는 목록은 글의 줄을 지키고 바탕만 양옆으로 나간다 — 바탕이 글에 붙지 않게
+        bleed ? cn('isolate before:absolute before:inset-y-0 before:-inset-x-space-8 before:-z-1 before:rounded-8 has-[[data-row-link]:focus-visible]:after:-inset-x-space-6!', current && 'before:bg-brand-selected', live && (current ? 'hover:before:bg-brand-selected-hover' : 'hover:before:bg-neutral-1-hover active:before:bg-neutral-1-pressed'))
+          : cn(current && 'bg-brand-selected', live && (current ? 'hover:bg-brand-selected-hover' : 'hover:bg-neutral-1-hover active:bg-neutral-1-pressed')),
         'has-[[data-row-link]:focus-visible]:after:pointer-events-none has-[[data-row-link]:focus-visible]:after:absolute has-[[data-row-link]:focus-visible]:after:inset-space-2 has-[[data-row-link]:focus-visible]:after:rounded-4 has-[[data-row-link]:focus-visible]:after:shadow-focus-in',
         divided && 'not-last:border-b not-last:border-neutral-2', className)}
     >

@@ -29,7 +29,7 @@
 
 - 줄을 누르는 방식은 `href` · `onClick` · `checkbox` · `toggle` 가운데 하나만.
 - `trailing`의 버튼은 줄과 따로 눌린다. 크기를 적지 않는다.
-- `padding`: 카드 · 창의 가장자리까지 닿으면 기본, 메뉴처럼 줄이 둥글면 `inset`.
+- `padding`: 카드 · 창의 가장자리까지 닿으면 기본, 메뉴처럼 줄이 둥글면 `inset`, 이미 여백이 있는 `Card` · `Section` 안이면 `none` — 글은 제목과 같은 줄에 맞고, 올렸을 때의 바탕만 양옆으로 8 나간다.
 - 지금 보고 있는 줄은 `current`, 읽지 않은 줄은 `strong`, 끝낸 일은 `done`.
 - **끌어서 순서를 바꾸려면 `List`에 `onMove`, `ListItem`마다 `id`.** 손잡이 · 화살표 키 · 자리 표시가 함께 붙는다. 끄는 라이브러리를 더하지 않는다. 저장은 화면이 한다.
 - 줄 끝의 더보기는 `action={<Menu trigger={<RowAction />}>…</Menu>}`.
