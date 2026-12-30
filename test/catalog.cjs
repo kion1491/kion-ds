@@ -13,7 +13,7 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
     // 헤더의 큰 갈래
     if (w >= 1024) for (const m of ['파운데이션', '컴포넌트', '패턴', '규칙']) { await p.locator('header nav').getByRole('link', { name: m, exact: true }).click(); await p.waitForTimeout(150); const r = await look(); if (r.h1 !== m || r.over > 0) bad.push(['헤더', m, r]); }
     // 왼쪽 메뉴(좁으면 서랍)의 모든 링크
-    const open = async () => { if (w < 1024) { await p.locator('header').getByRole('button', { name: '메뉴 열기' }).tap({ timeout: 3000 }); await p.waitForTimeout(350); } };
+    const open = async () => { if (w < 1024) { await p.locator('header').getByRole('button', { name: '메뉴 열기' }).tap({ timeout: 20000 }); await p.waitForTimeout(350); } };
     const side = () => p.locator(w < 1024 ? '[data-kion=nav-drawer] nav[aria-label="메뉴"]' : '[data-kion=app-shell] > div > nav');
     await open(); const all = await side().locator('a[href^="#/"]:visible').evaluateAll((a) => a.map((x) => x.getAttribute('href'))); if (w < 1024) await p.keyboard.press('Escape'); const hrefs = k === undefined ? all : all.filter((_, i) => i % 4 === k);
     let ok = 0;
@@ -21,10 +21,10 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
       try {
         await open();
         const link = side().locator(`a[href="${href}"]:visible`).first();
-        if (w < 1024) await link.tap({ timeout: 10000 }); else await link.click({ timeout: 10000 });
+        if (w < 1024) await link.tap({ timeout: 20000 }); else await link.click({ timeout: 20000 });
         await p.waitForTimeout(w < 1024 ? 450 : 200);
         // 느린 컴퓨터에서는 닫히는 데 더 걸린다 — 시간이 아니라 닫힌 것을 기다린다
-        await p.locator('[data-kion=nav-drawer]').waitFor({ state: 'detached', timeout: 5000 });
+        await p.locator('[data-kion=nav-drawer]').waitFor({ state: 'detached', timeout: 20000 });
         const r = await look();
         if (r.h1 && r.h1 !== '없는 화면' && r.over <= 0 && r.hash === href && !(await p.locator('[data-kion=nav-drawer]').count())) ok++; else bad.push([href, r]);
       } catch (e) { bad.push([href, String(e).split('\n')[0]]); }
@@ -41,7 +41,7 @@ const { existsSync } = require('node:fs'); const { resolve } = require('node:pat
     for (const s of ['업무', '대시보드', '일정', '설정']) { await p.evaluate((s) => { location.hash = s; }, s); await p.waitForTimeout(250); const r = await look(); if (!r.h1 || r.h1 === '없는 화면' || r.over > 0) bad.push([s, r]); }
     // 모드
     await p.evaluate(() => { location.hash = '/'; }); await p.waitForTimeout(250);
-    for (const [name, want] of [['어둡게', 'dark'], ['밝게', 'light']]) { await p.locator('header').getByRole('radio', { name }).click({ timeout: 3000 }); await p.waitForTimeout(150); const now = await p.evaluate(() => document.documentElement.dataset.theme); if (now !== want) bad.push(['모드', name, now]); }
+    for (const [name, want] of [['어둡게', 'dark'], ['밝게', 'light']]) { await p.locator('header').getByRole('radio', { name }).click({ timeout: 20000 }); await p.waitForTimeout(150); const now = await p.evaluate(() => document.documentElement.dataset.theme); if (now !== want) bad.push(['모드', name, now]); }
     // 로고와 탭 아이콘
     const logo = await p.evaluate(() => ({ seen: (document.querySelector('header a[aria-label^="Kion DS"] svg')?.getBoundingClientRect().width ?? 0) > 20, icons: [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map((l) => l.getAttribute('href')) }));
     if (!logo.seen || logo.icons.length !== 3 || logo.icons.some((x) => !existsSync(resolve(__dirname, '../demo-dist', x)))) bad.push(['로고', logo]);

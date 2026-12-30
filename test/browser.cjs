@@ -15,6 +15,8 @@ async function launch() {
   const newContext = async (options) => {
     const context = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul', ...options });
     await context.clock.setFixedTime(NOW);
+    // SLOW=4 node test/<이름>.cjs — 네 배 느린 컴퓨터처럼 돌려, 시간에 기대는 자리를 찾는다
+    if (process.env.SLOW) { const open = context.newPage.bind(context); context.newPage = async () => { const page = await open(); await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.SLOW) }); return page; }; }
     return context;
   };
   return { newContext, close: () => browser.close() };
@@ -24,6 +26,8 @@ const settle = async (page) => {
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity), null, { timeout: 15000 });
 };
+/** 맞을 때까지 다시 본다 — 정한 시간만 기다리면 느린 컴퓨터에서 틀리게 실패한다. 끝내 아니면 마지막 값을 돌려준다 */
+const until = async (look, ms = 8000) => { const end = Date.now() + ms; for (;;) { const v = await look(); if (v === true || Date.now() > end) return v; await new Promise((go) => setTimeout(go, 40)); } };
 /** 하나라도 틀리면 종료 코드 1 */
 const finish = (name, bad) => { if (bad) process.exitCode = 1; console.log(`${name}: ${bad ? `실패 ${bad}` : '통과'}`); };
-module.exports = { launch, DEMO, ALL, axe, settle, finish };
+module.exports = { launch, DEMO, ALL, axe, settle, until, finish };

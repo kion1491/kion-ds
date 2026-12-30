@@ -5,7 +5,7 @@ const root = join(__dirname, '..'); const { patterns } = JSON.parse(readFileSync
 const VIEWS = { states: ['loading', 'empty', 'error', 'ready'], 'not-found': ['missing', 'locked', 'broken'], 'quick-add': ['', 'open'] };
 (async () => {
   const b = await launch(); let bad = 0; const errs = []; const t = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, v ? '' : JSON.stringify(x)); };
-  const open = async (slug, w = 1440, mode = 'light', view = '') => { const c = await b.newContext({ viewport: { width: w, height: 860 }, hasTouch: w < 900, isMobile: w < 900 }); const p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', (e) => errs.push([slug, String(e)])); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push([slug, m.text()])); await p.goto(`${DEMO}?frame=screen-${slug}&theme=${mode}${view && `&v=${view}`}`); await p.waitForTimeout(350); return p; };
+  const open = async (slug, w = 1440, mode = 'light', view = '') => { const c = await b.newContext({ viewport: { width: w, height: 860 }, hasTouch: w < 900, isMobile: w < 900 }); const p = await c.newPage(); p.setDefaultTimeout(20000); p.on('pageerror', (e) => errs.push([slug, String(e)])); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errs.push([slug, m.text()])); await p.goto(`${DEMO}?frame=screen-${slug}&theme=${mode}${view && `&v=${view}`}`); await p.waitForTimeout(350); return p; };
 
   // 파일 하나만 복사해도 되는지, 목록의 그림이 있는지
   for (const p of patterns) {
@@ -48,7 +48,7 @@ const VIEWS = { states: ['loading', 'empty', 'error', 'ready'], 'not-found': ['m
     flow('게시글', async () => { const p = await open('post'); const f = p.getByRole('textbox', { name: '댓글' }); await f.fill('확인했어요'); await f.press('Enter'); await btn(p, '댓글 삭제').click(); await W(p); await btn(p, '삭제').click(); await W(p, 400); t('게시글: 댓글을 달고 지운다', await p.getByText('확인했어요').count() === 0); }),
     flow('실패에서 다시', async () => { const p = await open('states', 1440, 'light', 'error'); await btn(p, '다시 시도').click(); await W(p, 1500); t('상태: 다시 불러온다', await p.getByRole('list', { name: '파일' }).isVisible()); }),
     flow('사이트의 패턴', async () => {
-      const c = await b.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] }); const p = await c.newPage(); p.setDefaultTimeout(5000); await p.goto(`${DEMO}#/patterns`); await W(p, 500);
+      const c = await b.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] }); const p = await c.newPage(); p.setDefaultTimeout(20000); await p.goto(`${DEMO}#/patterns`); await W(p, 500);
       t('사이트: 그림이 모두 있다', await p.locator('#main a img').count() === 34); await p.getByRole('searchbox', { name: '패턴 찾기' }).fill('결재'); await p.locator('#main a', { hasText: '결재함' }).click(); await W(p, 600);
       t('사이트: 패턴이 열린다', await p.frameLocator('iframe').getByRole('heading', { level: 1 }).innerText() === '결재함'); await btn(p, '부탁하는 말 복사').click(); t('사이트: 부탁하는 말', (await p.evaluate(() => navigator.clipboard.readText())).includes('patterns/approvals.tsx'));
       await btn(p, '코드 복사').click(); t('사이트: 코드가 파일과 같다', await p.evaluate(() => navigator.clipboard.readText()) === readFileSync(join(root, 'patterns/approvals.tsx'), 'utf8')); await p.getByRole('radio', { name: '휴대폰' }).click(); await W(p, 400); t('사이트: 휴대폰 폭', Math.abs((await p.locator('iframe').boundingBox()).width - 388) <= 2, await p.locator('iframe').boundingBox());
