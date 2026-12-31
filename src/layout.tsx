@@ -63,6 +63,29 @@ function NavHandle({ label, controls, width, onChange }: { label: string; contro
   );
 }
 
+/** 지금 있는 메뉴가 바뀌었는데 보이지 않으면 가운데로 데려온다 — 검색이나 본문의 링크로 들어왔을 때. 이미 보이면 가만히 둔다 */
+function follow(box: HTMLElement | null) {
+  if (!box) return;
+  let last: string | null = null;
+  const look = () => {
+    if (!box.clientHeight) return;
+    const all = (query: string) => [...box.querySelectorAll<HTMLElement>(query)].at(-1); // 큰 갈래와 그 안의 메뉴가 함께 켜지면 안쪽의 것
+    const at = all('[aria-current=page]') ?? all('[aria-current]:not([aria-current=false])');
+    const row = at?.closest('li') ?? at;
+    const key = row?.getClientRects().length ? at!.getAttribute('href') ?? at!.textContent : null;
+    if (key === last) return;
+    last = key;
+    if (key === null) return;
+    const a = row!.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.top < b.top || a.bottom > b.bottom) box.scrollTop += (a.top + a.bottom - b.top - b.bottom) / 2;
+  };
+  look();
+  const changed = new MutationObserver(look), sized = new ResizeObserver(look);
+  changed.observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+  sized.observe(box);
+  return () => { changed.disconnect(); sized.disconnect(); };
+}
+
 /** 앱의 틀 — 헤더 · 왼쪽 메뉴 · 본문. 앱에 한 번 둔다 */
 export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav, navLabel = '메뉴', navResizable, width = 'full', children }: AppShellProps) {
   const max = width === 'max';
@@ -97,7 +120,7 @@ export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav
                 className="surface-raised fixed inset-y-0 start-0 z-layer flex w-size-layout-lnb max-w-[85vw] flex-col text-body-regular text-neutral-1 shadow-3 outline-none pb-[env(safe-area-inset-bottom)]"
               >
                 <div className="flex h-size-layout-header flex-none items-center gap-space-8 px-space-16"><div className="min-w-0 flex-1">{brand}</div><Base.Close render={<IconButton label="닫기" variant="ghost"><X /></IconButton>} /></div>
-                <div className="scroll-area flex min-h-0 flex-1 flex-col gap-space-12 p-space-16 pt-space-4">
+                <div ref={follow} className="scroll-area flex min-h-0 flex-1 flex-col gap-space-12 p-space-16 pt-space-4">
                   {menu && <nav aria-label={menuLabel}><List label={menuLabel} padding="inset">{menu.map((m) => <ListItem key={m.href} title={m.label} href={m.href} current={m.current} />)}</List></nav>}
                   {menu && nav && <Divider />}
                   {nav && <nav aria-label={navLabel} className="flex flex-col gap-space-12">{nav}</nav>}
@@ -122,7 +145,7 @@ export function AppShell({ brand, header, menu, menuLabel = '주요 메뉴', nav
       <div className={cn('flex min-h-0 flex-1', max && 'ps-[max(0px,calc((100vw_-_var(--spacing-size-layout-max))_/_2))]')}>
         {nav && (
           <nav id={navId} aria-label={navLabel} className="relative flex w-(--app-nav) flex-none border-e border-neutral-2 max-lg:hidden">
-            <div className="scroll-area flex min-w-0 flex-1 flex-col gap-space-12 p-space-16">{nav}</div>
+            <div ref={follow} className="scroll-area flex min-w-0 flex-1 flex-col gap-space-12 p-space-16">{nav}</div>
             {navResizable && <NavHandle label={`${navLabel} 폭`} controls={navId} width={navWidth} onChange={setNavWidth} />}
           </nav>
         )}
@@ -159,7 +182,7 @@ export function Page({ title, description, breadcrumb, actions, tabs, width = 'f
         <div data-page-head="" className={cn('flex flex-none flex-col gap-space-8', bottom ? 'mb-space-12' : 'mb-space-layout-group')}>
           {breadcrumb}
           <div className="flex flex-wrap items-center gap-x-space-16 gap-y-space-12">
-            <div className="flex min-w-0 flex-1 basis-[240px] flex-col gap-space-4">
+            <div className="flex min-w-0 flex-1 basis-[160px] flex-col gap-space-4">
               <h1 className="text-heading-3-bold wrap-anywhere">{title}</h1>
               {description && <p className="text-neutral-3">{description}</p>}
             </div>
@@ -177,7 +200,7 @@ export function Page({ title, description, breadcrumb, actions, tabs, width = 'f
   );
   return (
     <main id="main" tabIndex={-1} data-kion="page" className={cn('scroll-area relative flex min-w-0 flex-1 flex-col overflow-x-hidden px-space-layout-margin pt-space-layout-top pb-space-layout-section outline-none has-[[data-kion=floating-button][data-fixed]]:pb-space-96', fill && 'md:overflow-hidden md:pb-space-layout-group')}>
-      <div className={cn('flex w-full min-w-0 flex-col', fill && 'md:min-h-0 md:flex-1', room)}>
+      <div className={cn('flex w-full min-w-0 flex-none grow flex-col [&>[data-kion=empty-state]]:flex-auto', fill && 'md:min-h-0 md:flex-1', room)}>
         {head}
         {children}
       </div>

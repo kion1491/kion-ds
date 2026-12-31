@@ -185,7 +185,7 @@ function CompactMonth({ at, onDate, events, today, onEventClick, onSlotClick }: 
       </div>
       <div role="group" aria-label={`${D.readDate(at)} 일정`} className="flex min-w-0 flex-col gap-space-8">
         <div className="flex min-h-size-control-s items-center justify-between"><h3 className="text-body-bold text-neutral-1">{D.formatDate(at)}</h3>{onSlotClick && <Button variant="ghost" size="s" onClick={() => onSlotClick(at)}>일정 만들기</Button>}</div>
-        {list.length ? list.map((e) => <Event key={e.id} event={e} onClick={onEventClick} className="mx-0 h-size-list-m text-body-regular" />) : <p className="text-body-regular text-neutral-3">일정이 없습니다.</p>}
+        {list.length ? list.map((e) => <Event key={e.id} event={e} onClick={onEventClick} className="mx-0 h-size-list-m px-space-12 text-body-regular" />) : <p className="text-body-regular text-neutral-3">일정이 없습니다.</p>}
       </div>
     </div>
   );

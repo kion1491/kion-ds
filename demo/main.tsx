@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Code, Monitor, Moon, Sun } from 'lucide-react';
 import { Accordion, AppShell, EmptyState, IconButton, List, ListItem, Page, SegmentedControl, Toaster, useTheme } from 'kion-ds';
@@ -60,15 +60,23 @@ function Links({ label, links, path }: { label: string; links: Link[]; path: str
   return <List label={label} padding="inset">{links.map((l) => <ListItem key={l.path} title={l.title} href={to(l.path)} current={l.path === path} />)}</List>;
 }
 
+/** 메뉴의 한 묶음 — 접어 둔 묶음의 화면으로 들어오면(검색 · 링크) 다시 펼친다 */
+function Group({ title, count, here, children }: { title: string; count?: number; here: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  const path = usePath();
+  useEffect(() => { if (here) setOpen(true); }, [here, path]);
+  return <Accordion title={title} count={count} open={open} onOpenChange={setOpen}>{children}</Accordion>;
+}
+
 function Nav({ path }: { path: string }) {
   return (
     <>
       <a href={to('')} className="flex min-w-0 flex-col rounded-8 p-space-8 text-neutral-1 no-underline hover:bg-neutral-1-hover max-lg:hidden">
         <span className="text-body-bold">Kion DS</span><span className="truncate text-caption-regular text-neutral-3">{`v${version} · React · Tailwind`}</span>
       </a>
-      <Accordion title="가이드"><Links label="가이드" links={GUIDE} path={path} /><div className="md:hidden"><List label="바깥 링크" padding="inset"><ListItem title="GitHub 저장소" href="https://github.com/kion1491/kion-ds" /></List></div></Accordion>
-      <Accordion title="파운데이션"><Links label="파운데이션" links={FOUNDATIONS} path={path} /></Accordion>
-      <Accordion title="컴포넌트" count={PARTS.length}>
+      <Group title="가이드" here={GUIDE.some((l) => l.path === path)}><Links label="가이드" links={GUIDE} path={path} /><div className="md:hidden"><List label="바깥 링크" padding="inset"><ListItem title="GitHub 저장소" href="https://github.com/kion1491/kion-ds" /></List></div></Group>
+      <Group title="파운데이션" here={FOUNDATIONS.some((l) => l.path === path)}><Links label="파운데이션" links={FOUNDATIONS} path={path} /></Group>
+      <Group title="컴포넌트" here={path.startsWith('components')} count={PARTS.length}>
         <Links label="컴포넌트" links={[{ path: 'components', title: '전체 보기' }, { path: 'components/all', title: '한 화면에 모두' }]} path={path} />
         {GROUPS.map((g) => (
           <div key={g.name}>
@@ -76,8 +84,8 @@ function Nav({ path }: { path: string }) {
             <List label={g.name} padding="inset">{g.parts.map((p) => <ListItem key={p.slug} title={p.title} href={to(`components/${p.slug}`)} current={`components/${p.slug}` === path} trailing={<span className="text-caption-regular text-neutral-3">{p.ko}</span>} />)}</List>
           </div>
         ))}
-      </Accordion>
-      <Accordion title="패턴" count={SCREENS.length - 1}>
+      </Group>
+      <Group title="패턴" here={path.startsWith('patterns')} count={SCREENS.length - 1}>
         <Links label="패턴" links={[{ path: 'patterns', title: '전체 보기' }, { path: 'patterns/guide', title: '쓰는 법' }, { path: 'patterns/frame', title: '서비스 틀' }]} path={path} />
         {KINDS.map((k) => (
           <div key={k.name}>
@@ -85,8 +93,8 @@ function Nav({ path }: { path: string }) {
             <Links label={k.name} links={k.screens.map((s) => ({ path: `patterns/${s.slug}`, title: s.title }))} path={path} />
           </div>
         ))}
-      </Accordion>
-      <Accordion title="규칙"><Links label="규칙" links={RULES} path={path} /></Accordion>
+      </Group>
+      <Group title="규칙" here={RULES.some((l) => l.path === path)}><Links label="규칙" links={RULES} path={path} /></Group>
     </>
   );
 }

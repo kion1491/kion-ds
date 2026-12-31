@@ -5,7 +5,7 @@ const root = join(__dirname, '..'); const out = join(root, 'demo/public/shots');
 const only = process.argv.slice(2); const VIEW = { 'quick-add': 'open', states: 'loading' };
 const jobs = JSON.parse(readFileSync(join(root, 'demo/patterns.gen.json'), 'utf8')).patterns.map((p) => p.slug).filter((s) => !only.length || only.includes(s)).flatMap((s) => ['light', 'dark'].map((mode) => [s, mode]));
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] }) /* 막대 자리까지 실제와 같게 — 숨기면 창의 오른쪽 여백이 좁아 보인다 */;
   await Promise.all([0, 1, 2, 3].map(async () => {
     for (let job; (job = jobs.shift());) {
       const [slug, mode] = job; const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });

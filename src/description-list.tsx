@@ -18,7 +18,8 @@ export type DescriptionListProps = {
 
 /** 이름과 값이 짝을 이룬 줄들 — 주문 정보 · 받는 사람 · 결제 금액. 견줄 것이 여럿이면 Table */
 export function DescriptionList({ align = 'start', columns = 1, divided, children, className }: DescriptionListProps) {
-  return <Look value={{ align, divided }}><dl data-kion="description-list" className={cn('grid min-w-0 gap-x-space-32 text-body-regular text-neutral-1', !divided && (align === 'stack' ? 'gap-y-space-16' : 'gap-y-space-8'), COLUMNS[columns], className)}>{children}</dl></Look>;
+  return <Look value={{ align, divided }}><dl data-kion="description-list" className={cn('grid min-w-0 gap-x-space-32 text-body-regular text-neutral-1', !divided && (align === 'stack' ? 'gap-y-space-16' : 'gap-y-space-8'), align === 'start' && !divided && 'has-[[data-kion^=inline-]]:gap-y-space-4 has-[[data-kion^=inline-]]:*:min-h-size-control-m has-[[data-kion^=inline-]]:*:items-center', // 고치는 칸이 섞이면 줄 높이를 모두 맞춘다
+    COLUMNS[columns], className)}>{children}</dl></Look>;
 }
 
 export type DescriptionItemProps = {

@@ -43,7 +43,7 @@ export function StatisticGrid({ label, lead, children, className }: StatisticGri
   const count = Children.toArray(children).length + (lead ? 1 : 0);
   return (
     <Boxed value>
-      <div data-kion="statistic-grid" role="group" aria-label={label} className={cn('grid min-w-0 grid-cols-2 gap-space-layout-gutter max-md:gap-space-12', COLUMNS[Math.min(5, count)], count === 3 && !lead && 'max-lg:*:last:col-span-2', lead && '*:first:col-span-2 *:first:border-brand-2 *:first:bg-brand-3', className)}>{children}</div>
+      <div data-kion="statistic-grid" role="group" aria-label={label} className={cn('grid min-w-0 grid-cols-2 gap-space-layout-gutter max-md:gap-space-12', COLUMNS[Math.min(5, count)], count % 2 === 1 && 'max-lg:*:last:col-span-2', lead && '*:first:col-span-2 *:first:border-brand-2 *:first:bg-brand-3', className)}>{children}</div>
     </Boxed>
   );
 }
@@ -54,7 +54,7 @@ export function Statistic({ label, value, unit, size, leading, info, delta, mete
   const l = (size ?? (boxed ? 'l' : 'm')) === 'l';
   const Arrow = delta?.direction === 'up' ? ArrowUp : ArrowDown;
   return (
-    <div data-kion="statistic" className={cn('flex min-w-0 flex-col', l ? 'gap-space-8' : 'gap-space-4', boxed && 'relative rounded-8 border border-neutral-1 bg-neutral-1 p-space-20 max-md:p-space-12', boxed && href && 'hover:bg-neutral-1-hover has-[a:focus-visible]:shadow-focus', className)}>
+    <div data-kion="statistic" className={cn('flex min-w-0 flex-col', l ? 'gap-space-8' : 'gap-space-4', boxed && 'relative rounded-8 border border-neutral-1 bg-neutral-1 p-space-inset-container-m max-md:p-space-12', boxed && href && 'hover:bg-neutral-1-hover has-[a:focus-visible]:shadow-focus', className)}>
       <div className={cn('flex min-w-0 items-center gap-space-6 text-neutral-2', l ? 'text-body-bold' : 'text-caption-bold')}>
         {leading}
         {href ? <a href={href} className="min-w-0 truncate text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-8">{label}</a> : <Truncate>{label}</Truncate>}

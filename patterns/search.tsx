@@ -51,10 +51,10 @@ export function SearchResults() {
             <TabList label="종류"><Tab value="all" count={found.length}>전체</Tab>{KINDS.map((k) => <Tab key={k} value={k} count={found.filter((i) => i.kind === k).length}>{k}</Tab>)}</TabList>
             <TabPanel value={kind}>
               {groups.length ? (
-                <List label={`"${word}" 검색 결과`} padding="inset">
+                <List label={`"${word}" 검색 결과`} padding="none">
                   {groups.map((g) => (
                     <ListGroup key={g.kind} title={g.kind} end={<Count>{g.items.length}</Count>}>
-                      {g.items.map((i) => <ListItem key={i.id} leading={i.kind === '사람' ? <Avatar size="m" /> : <LeadingTile>{ICON[i.kind]}</LeadingTile>} title={<Mark text={i.title} word={word} />} supporting={<Mark text={i.note} word={word} />} meta={<Meta>{i.meta}</Meta>} href={`#result-${i.id}`} />)}
+                      {g.items.map((i) => <ListItem key={i.id} leading={i.kind === '사람' ? <Avatar size="l" /> : <LeadingTile>{ICON[i.kind]}</LeadingTile>} title={<Mark text={i.title} word={word} />} supporting={<Mark text={i.note} word={word} />} meta={<Meta>{i.meta}</Meta>} href={`#result-${i.id}`} />)}
                     </ListGroup>
                   ))}
                 </List>

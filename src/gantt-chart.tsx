@@ -103,8 +103,8 @@ export function GanttChart<T extends GanttRow>({ label, rows, scale = 'day', col
   return (
     <div ref={box} data-kion="gantt-chart" className={cn('flex min-w-0 overflow-hidden rounded-8 border border-neutral-2 bg-neutral-1', className)}>
       <Table<T>
-        label={label} rowKey={(r) => r.id} rowName={(r) => r.name} rows={rows} childRows={(r) => r.children as T[] | undefined} expanded={ids.filter((id) => !closed.includes(id))} onExpandedChange={(open) => setClosed(ids.filter((id) => !open.includes(id)))} onRowClick={onRowClick}
-        columns={[{ key: 'name', header: nameHeader, width: small ? 135 : undefined }, ...(small ? [] : columns)]} narrow="scroll" className={cn(small ? 'w-[136px] [&_td]:px-space-8 [&_th]:px-space-8' : 'w-1/2', 'flex-none rounded-none border-0 border-e border-neutral-1')}
+        label={label} rowKey={(r) => r.id} rowName={(r) => r.name} rows={rows} childRows={ids.length ? (r) => r.children as T[] | undefined : undefined} expanded={ids.filter((id) => !closed.includes(id))} onExpandedChange={(open) => setClosed(ids.filter((id) => !open.includes(id)))} onRowClick={onRowClick}
+        columns={[{ key: 'name', header: nameHeader, width: small ? 151 : undefined }, ...(small ? [] : columns)]} narrow="scroll" className={cn(small ? 'w-[152px] [--tree-gap:4px] [--tree-step:8px] [&_td]:px-space-8 [&_th]:px-space-8' : 'w-1/2', 'flex-none rounded-none border-0 border-e border-neutral-1')}
       />
       <div ref={line} role="group" aria-label={`${label} 막대`} className="scroll-area min-w-0 flex-1 overflow-y-hidden">
         <div className="relative" style={{ width: units.length * w }}>
@@ -141,7 +141,7 @@ function Bar({ row, at, group, x, dayAt, onChange, onClick }: { row: GanttRow; a
   const done = row.progress === undefined ? null : Math.min(100, Math.max(0, row.progress));
   // 막대 뒤의 글. 끄는 동안에는 옮겨질 날짜가 보인다. 막대가 화면 밖으로 나가도 끝에 남는다
   const note = (draft || row.note) && (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 flex items-center">
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-2 flex items-center">
       <span className="flex-none" style={{ width: left + width }} />
       <span className={cn('sticky start-0 end-0 ms-space-4 inline-flex flex-none items-center gap-space-4 rounded-4 px-space-4 text-caption-medium whitespace-nowrap [&>svg]:size-space-12', draft ? 'bg-inverse-2 text-inverse-1' : cn('bg-neutral-1', row.late ? 'text-danger-1' : 'text-neutral-2'))}>
         {draft ? `${D.formatDate(shown.start)} ~ ${D.formatDate(shown.end)}` : <>{row.late && <TriangleAlert />}{row.note}</>}

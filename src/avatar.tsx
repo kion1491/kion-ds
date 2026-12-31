@@ -50,7 +50,7 @@ export function Avatar({ src, name, size = 'm', project, icon, presence, classNa
 export type AvatarGroupProps = {
   /** 첫 사람부터 */
   people: { name: string; src?: string }[];
-  /** stack(기본) 첫 사진 위에 넘친 수 · grid 네 명까지 나눠 담기(단체 채팅방) */
+  /** stack(기본) 넷까지 겹치고, 다섯부터는 셋과 +수 · grid 네 명까지 나눠 담기(단체 채팅방) */
   layout?: 'stack' | 'grid';
   className?: string;
 };
@@ -75,9 +75,9 @@ export function AvatarGroup({ people, layout = 'stack', className }: AvatarGroup
     );
   }
   return (
-    <span {...root} className={cn('relative inline-flex flex-none align-middle', className)}>
-      <Avatar src={people[0].src} icon={<span />} />
-      <span className={cn('absolute inset-0 flex items-center justify-center rounded-[40%] text-caption-bold text-inverse-1', people[0].src ? 'bg-overlay-3' : 'bg-inverse-2')}>+{people.length - 1}</span>
+    <span {...root} className={cn('relative inline-flex flex-none align-middle *:not-first:-ms-space-8 *:not-first:shadow-cutout', className)}>
+      {people.slice(0, people.length > 4 ? 3 : 4).map((p, i) => <Avatar key={i} src={p.src} />)}
+      {people.length > 4 && <span className="relative inline-flex size-space-32 flex-none items-center justify-center rounded-[40%] bg-neutral-4 text-caption-bold text-neutral-2">+{people.length - 3}</span>}
     </span>
   );
 }

@@ -41,7 +41,7 @@ export function Post() {
               {replies.map((r) => <li key={r.id} className="flex flex-col gap-space-8"><div className="flex items-start justify-between gap-space-8"><UserProfile name={r.who} time={r.time} size="s" />{r.mine && <IconButton label="댓글 삭제" variant="ghost" size="s" onClick={() => setOut(r)}><Trash2 /></IconButton>}</div><p className="ps-space-32">{r.text}</p></li>)}
             </ul>
           ) : <EmptyState size="s">첫 댓글을 남겨 보세요.</EmptyState>}
-          <MessageField label="댓글" avatar={<Avatar size="l" />} hideSend onSend={(text) => setReplies((all) => [...all, { id: all.length + 1, who: '김하늘', text, time: '방금', mine: true }])} />
+          <MessageField label="댓글" avatar={<Avatar size="s" />} hideSend onSend={(text) => setReplies((all) => [...all, { id: all.length + 1, who: '김하늘', text, time: '방금', mine: true }])} />
         </div>
       </Section>
       <AlertDialog open={out !== null} onOpenChange={(next) => { if (!next) setOut(null); }} title="댓글을 삭제할까요?" description="삭제한 댓글은 되돌릴 수 없습니다." confirmLabel="삭제" danger onConfirm={() => { setReplies((all) => all.filter((r) => r.id !== out?.id)); setOut(null); toast('삭제했습니다'); }} />

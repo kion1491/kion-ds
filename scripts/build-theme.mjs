@@ -268,7 +268,7 @@ ${textStyles.map((t) => `@utility text-${t.name} { font: ${t.value};${t.decorati
   }
   .lucide > * { vector-effect: non-scaling-stroke; }
   .lucide:is(.size-space-32, .size-space-40, .size-space-48, .size-space-64) { stroke-width: 2px; }
-  body { font: ${v('body-regular')}; color: ${ref('fg-neutral-1')}; background: ${ref('bg-neutral-1')}; }
+  body { font: ${v('body-regular')}; color: ${ref('fg-neutral-1')}; background: ${ref('bg-neutral-1')}; word-break: keep-all; overflow-wrap: break-word; } /* 줄 끝에서 낱말을 쪼개지 않는다. 한 줄보다 긴 낱말만 나눈다 */
 }
 `);
 

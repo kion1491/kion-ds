@@ -38,7 +38,7 @@ export function Members() {
   const columns: Column<Person>[] = [
     { key: 'name', header: '이름', actions: (p) => <Menu align="end" trigger={<IconButton label={`${p.name} 더 보기`} variant="ghost"><Ellipsis /></IconButton>}>{p.waiting && <MenuItem icon={<Mail />} onClick={() => toast('다시 보냈습니다')}>다시 부르기</MenuItem>}{p.waiting && <MenuDivider />}<MenuItem icon={<UserMinus />} danger disabled={locked(p)} onClick={() => setOut(p)}>내보내기</MenuItem></Menu>, cell: (p) => <div className="flex min-w-0 items-center gap-space-8"><UserProfile name={p.name} size="s" />{p.waiting && <InfoTag>답 기다림</InfoTag>}</div> },
     { key: 'email', header: '이메일', width: 240 },
-    { key: 'role', header: '권한', width: 140, cell: (p) => <InlineDropdown label={`${p.name}의 권한`} options={ROLES} value={p.role} disabled={locked(p)} onValueChange={(next) => { setPeople((all) => all.map((x) => (x.id === p.id ? { ...x, role: next ?? x.role } : x))); toast('권한을 바꿨습니다'); }} /> },
+    { key: 'role', header: '권한', width: 140, cell: (p) => <InlineDropdown className="-ms-space-12" label={`${p.name}의 권한`} options={ROLES} value={p.role} disabled={locked(p)} onValueChange={(next) => { setPeople((all) => all.map((x) => (x.id === p.id ? { ...x, role: next ?? x.role } : x))); toast('권한을 바꿨습니다'); }} /> },
     { key: 'seen', header: '마지막 접속', width: 120, align: 'center' },
   ];
 

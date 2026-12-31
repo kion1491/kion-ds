@@ -136,7 +136,7 @@ export function ListGroup({ title, end, children }: { /** "12월 29일 월요일
   const id = useId();
   const { padding } = useContext(ListContext);
   return (
-    <li data-kion="list-group" className="min-w-0 not-first:border-t not-first:border-neutral-2">
+    <li data-kion="list-group" className="min-w-0 not-first:border-t not-first:border-neutral-2 not-last:pb-space-8">
       <div className={cn('flex min-w-0 items-baseline gap-space-8 pt-space-16 pb-space-4 text-caption-bold text-neutral-2', { container: 'px-space-inset-container-m', inset: 'px-space-inset-control-m', none: '' }[padding])}>
         <span id={id} className="min-w-0 flex-1 truncate">{title}</span>
         {end !== undefined && <span className="flex-none text-caption-medium tabular-nums text-neutral-3">{end}</span>}

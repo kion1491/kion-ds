@@ -124,7 +124,7 @@ export function TextArea({ label, hideLabel, labelPosition, optional, help, erro
         placeholder={placeholder}
         aria-label={hideLabel ? label : undefined}
         onChange={(e) => { setTyped(e.target.value); onChange?.(e as never); }}
-        className={cn('block min-h-space-80 w-full resize-none overflow-y-auto rounded-4 border bg-neutral-1 px-control-l py-[9px] text-body-regular wrap-anywhere text-neutral-1 outline-2 pointer-coarse:text-heading-5-regular outline-transparent field-sizing-content placeholder:text-neutral-4 placeholder:opacity-100 disabled:pointer-events-none disabled:border-neutral-disabled disabled:bg-neutral-disabled disabled:text-neutral-disabled disabled:opacity-100',
+        className={cn('block min-h-space-80 w-full resize-none overflow-y-auto rounded-4 border bg-neutral-1 px-control-m py-[9px] text-body-regular wrap-anywhere text-neutral-1 outline-2 pointer-coarse:text-heading-5-regular outline-transparent field-sizing-content placeholder:text-neutral-4 placeholder:opacity-100 disabled:pointer-events-none disabled:border-neutral-disabled disabled:bg-neutral-disabled disabled:text-neutral-disabled disabled:opacity-100',
           error ? 'border-danger-1' : 'border-neutral-1 hover:border-neutral-1-hover focus:border-neutral-focus')}
       />
     </FieldFrame>

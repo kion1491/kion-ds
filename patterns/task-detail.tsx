@@ -59,7 +59,7 @@ export function TaskDetail() {
           <Section title={`댓글 ${talks.length}`}>
             <div className="flex flex-col gap-space-16">
               <ul className="flex flex-col gap-space-20">{talks.map((t) => <li key={t.id} className="flex flex-col gap-space-8"><UserProfile name={t.who} time={t.time} size="s" /><p className="ps-space-32">{t.text}</p></li>)}</ul>
-              <MessageField label="댓글" avatar={<Avatar size="l" />} hideSend onSend={(text) => setTalks((all) => [...all, { id: all.length + 1, who: '김하늘', text, time: '방금' }])} />
+              <MessageField label="댓글" avatar={<Avatar size="s" />} hideSend onSend={(text) => setTalks((all) => [...all, { id: all.length + 1, who: '김하늘', text, time: '방금' }])} />
             </div>
           </Section>
         </div>

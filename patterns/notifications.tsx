@@ -27,10 +27,10 @@ export function Notifications() {
       <div className="flex flex-col gap-space-16">
         <ChipGroup label="알림 거르기" value={scope} onValueChange={(next) => setScope(next ?? 'all')}><Chip value="all">전체</Chip><Chip value="unread" count={unread}>안 읽음</Chip><Chip value="mention">나를 부름</Chip></ChipGroup>
         {shown.length ? (
-          <List label="알림" padding="inset">
+          <List label="알림" padding="none">
             {(['오늘', '어제'] as const).map((day) => { const list = shown.filter((n) => n.day === day); return list.length > 0 && (
               <ListGroup key={day} title={day}>
-                {list.map((n) => <ListItem key={n.id} strong={n.unread} leading={n.who ? <Avatar size="m" /> : <LeadingTile><AlarmClock /></LeadingTile>} actor={n.who} title={n.text} supporting={n.where} stack={{ top: n.time, bottom: n.unread ? <InfoTag tone="info">새 알림</InfoTag> : undefined }} onClick={() => read(n.id)} />)}
+                {list.map((n) => <ListItem key={n.id} strong={n.unread} leading={n.who ? <Avatar size="l" /> : <LeadingTile><AlarmClock /></LeadingTile>} actor={n.who} title={n.text} supporting={n.where} stack={{ top: n.time, bottom: n.unread ? <InfoTag tone="info">새 알림</InfoTag> : undefined }} onClick={() => read(n.id)} />)}
               </ListGroup>
             ); })}
           </List>

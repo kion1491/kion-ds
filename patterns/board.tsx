@@ -5,7 +5,7 @@
 // 바꿀 것: STEPS, DEALS, 옮긴 것을 저장하는 일(move)
 // 틀: AppShell 안에
 import { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { AlertDialog, Board, Button, InfoTag, MenuItem, Meta, Page, toast, type BoardColumn } from 'kion-ds';
 
 type Deal = { id: string; name: string; step: string; owner: string; due: string; tag: string };
@@ -26,13 +26,13 @@ export function Kanban() {
     return [...rest.slice(0, at), one, ...rest.slice(at)];
   });
   return (
-    <Page title="할 일 보드" description="단계마다 카드를 옮깁니다" actions={<Button>업무 추가</Button>}>
+    <Page title="할 일 보드" description="단계마다 카드를 옮깁니다" actions={<Button><Plus />업무 추가</Button>}>
       <Board
         label="할 일" columns={STEPS} items={deals} itemKey={(d) => d.id} itemColumn={(d) => d.step} onMove={move}
-        card={(d) => ({ title: d.name, onClick: () => toast(`${d.name}을 열었습니다`), children: <div className="flex items-center justify-between gap-space-8"><Meta>{[d.owner, d.due]}</Meta><InfoTag>{d.tag}</InfoTag></div> })}
+        card={(d) => ({ title: d.name, onClick: () => toast(`"${d.name}" 업무를 엽니다`), children: <div className="flex items-center justify-between gap-space-8"><Meta>{[d.owner, d.due]}</Meta><InfoTag>{d.tag}</InfoTag></div> })}
         menu={(d) => <MenuItem icon={<Trash2 />} danger onClick={() => setAsking(d)}>삭제</MenuItem>}
       />
-      <AlertDialog open={asking !== null} onOpenChange={(next) => { if (!next) setAsking(null); }} title={`${asking?.name ?? '업무'}를 삭제할까요?`} description="삭제한 업무는 되돌릴 수 없습니다." confirmLabel="삭제" danger onConfirm={() => { setDeals((all) => all.filter((d) => d.id !== asking?.id)); setAsking(null); toast('삭제했습니다'); }} />
+      <AlertDialog open={asking !== null} onOpenChange={(next) => { if (!next) setAsking(null); }} title={`"${asking?.name ?? ''}" 업무를 삭제할까요?`} description="삭제한 업무는 되돌릴 수 없습니다." confirmLabel="삭제" danger onConfirm={() => { setDeals((all) => all.filter((d) => d.id !== asking?.id)); setAsking(null); toast('삭제했습니다'); }} />
     </Page>
   );
 }

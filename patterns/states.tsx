@@ -18,8 +18,8 @@ export function ListStates({ state: first = 'loading' }: { state?: State }) {
   return (
     <Page title="파일" width="post" actions={<Button onClick={() => setState('ready')}><Upload />파일 올리기</Button>}>
       {state === 'loading' && (
-        <div aria-busy="true" aria-label="파일을 불러오는 중" role="status" className="flex flex-col gap-space-20 rounded-8 border border-neutral-2 p-space-16">
-          {[0, 1, 2].map((i) => <div key={i} className="flex items-center gap-space-12"><Skeleton shape="rect" className="size-space-36" /><div className="flex min-w-0 flex-1 flex-col gap-space-8"><Skeleton className="w-1/2" /><Skeleton className="w-1/4" /></div></div>)}
+        <div aria-busy="true" aria-label="파일을 불러오는 중" role="status" className="flex flex-col divide-y divide-neutral-2 rounded-8 border border-neutral-1">
+          {[0, 1, 2].map((i) => <div key={i} className="flex items-center gap-space-10 px-space-inset-container-m py-space-8"><Skeleton shape="rect" className="size-space-40" /><div className="flex min-w-0 flex-1 flex-col gap-space-8"><Skeleton className="w-1/2" /><Skeleton className="w-1/4" /></div></div>)}
         </div>
       )}
       {state === 'empty' && <EmptyState size="l" icon={<FolderOpen />} title="아직 파일이 없습니다">파일을 올리면 팀 사람 모두가 여기에서 봅니다.</EmptyState>}

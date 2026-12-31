@@ -136,7 +136,7 @@ export function Table<T>({ label, columns, rows, groups, rowKey, rowName, select
                 {lead || c.actions ? (
                   <span className={cn('flex min-w-0', cell === TALL ? 'items-start' : 'h-full items-center', JUSTIFY[c.align ?? 'left'])}>
                     {tree && (
-                      <span className="me-space-inset-control-m flex flex-none items-center justify-end" style={{ width: 16 + (level - 1) * 24 }}>
+                      <span className="me-(--tree-gap,var(--spacing-space-inset-control-m)) flex flex-none items-center justify-end" style={{ width: `calc(16px + ${level - 1} * var(--tree-step, 24px))` }}>
                         {kids?.length ? <IconButton label={`${name(row)} 하위 줄`} variant="ghost" size="xs" aria-expanded={isOpen} onClick={() => setExpanded(flip(expanded, key))} className="-mx-space-4 text-neutral-3 aria-expanded:bg-transparent [&>svg]:transition-transform aria-expanded:[&>svg]:rotate-90 motion-reduce:[&>svg]:transition-none"><ChevronRight /></IconButton> : null}
                       </span>
                     )}
@@ -170,7 +170,7 @@ export function Table<T>({ label, columns, rows, groups, rowKey, rowName, select
             {childRows && kids?.length ? <IconButton label={`${name(row)} 하위 줄`} variant="ghost" size="xs" aria-expanded={isOpen} onClick={() => setExpanded(flip(expanded, key))} className="z-1 -my-space-2 aria-expanded:bg-transparent aria-expanded:[&>svg]:rotate-90"><ChevronRight /></IconButton> : null}
             <div className="flex min-w-0 flex-1 flex-col gap-space-8">
               {onRowClick && !off ? <button type="button" onClick={() => onRowClick(row)} className={cn(text, 'cursor-pointer outline-none after:absolute after:inset-0 focus-visible:after:shadow-focus-in')}>{show(first)}</button> : <span className={text}>{show(first)}</span>}
-              {rest.length > 0 && <dl className="flex min-w-0 flex-wrap items-center gap-x-space-16 gap-y-space-4 text-caption-regular">{rest.map((c) => <div key={c.key} className="relative z-1 flex min-w-0 items-center gap-space-4"><dt className="flex-none text-neutral-3">{c.header}</dt><dd className="min-w-0">{show(c)}</dd></div>)}</dl>}
+              {rest.length > 0 && <dl className="flex min-w-0 flex-wrap items-center gap-x-space-16 gap-y-space-4 text-caption-regular">{rest.map((c) => <div key={c.key} className="relative z-1 flex min-w-0 items-center gap-space-4"><dt className="flex-none text-neutral-3">{c.header}</dt><dd className="min-w-0 has-[>[data-kion^=inline-]]:-ms-space-12 [&>[data-kion^=inline-]]:ms-0!">{show(c)}</dd></div>)}</dl>}
             </div>
             {!off && actions.length > 0 && <SizeContext value="xs"><span className="relative z-1 flex flex-none gap-space-4">{actions.map((c) => <Fragment key={c.key}>{c.actions!(row)}</Fragment>)}</span></SizeContext>}
           </li>

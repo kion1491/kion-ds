@@ -10,7 +10,7 @@ export type MessageFieldProps = {
   placeholder?: string;
   /** Enter나 보내기 버튼을 누르면. 보낸 뒤 비운다 */
   onSend: (text: string) => void;
-  /** 쓴 사람 — <Avatar size="l" /> */
+  /** 쓴 사람 — 위의 댓글과 같은 크기의 <Avatar size="s" /> */
   avatar?: ReactElement;
   /** 보내기 앞의 IconButton들(크기는 필드가 정한다) */
   actions?: ReactNode;
@@ -28,8 +28,8 @@ export function MessageField({ label, placeholder = `${label} 입력`, onSend, a
   const ready = Boolean(text.trim()) || Boolean(canSendEmpty);
   const send = () => { if (ready) { onSend(text.trim()); setText(''); } };
   return (
-    <div data-kion="message-field" className={cn('flex w-full min-w-0 items-start gap-space-gap-control-m', className)}>
-      {avatar}
+    <div data-kion="message-field" className={cn('flex w-full min-w-0 items-start gap-space-8', className)}>
+      {avatar && <span className="flex h-size-control-l flex-none items-center">{avatar}</span>}
       <div className={cn('flex min-w-0 flex-1 items-end gap-space-gap-icon-l rounded-4 border px-control-l py-[7px] transition-colors', disabled ? 'border-neutral-disabled bg-neutral-disabled' : 'border-neutral-1 bg-neutral-1 hover:border-neutral-1-hover has-[textarea:focus]:border-neutral-focus')}>
         <textarea
           rows={1} value={text} disabled={disabled} aria-label={label} placeholder={placeholder}

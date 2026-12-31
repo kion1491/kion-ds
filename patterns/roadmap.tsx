@@ -17,6 +17,8 @@ const PLAN: GanttRow[] = [
   { id: 'c', name: '개발', color: 'green', children: [{ id: 'c1', name: '로그인 · 가입', start: '2026-12-21', end: '2027-01-05', color: 'green', progress: 55 }, { id: 'c2', name: '결제 연결', start: '2027-01-04', end: '2027-01-20', color: 'green', progress: 0 }] },
   { id: 'd', name: '공개', start: '2027-01-25', end: '2027-01-29', color: 'orange', progress: 0 },
 ];
+/** 아래에 든 일로 셈한 기간과 진행 — 묶음에는 날짜를 적지 않는다 */
+const sum = (r: GanttRow) => { const all = flat([r]).filter((x) => !x.children); return { start: all.map((x) => x.start ?? '').sort()[0], end: all.map((x) => x.end ?? '').sort().at(-1), done: Math.round(all.reduce((n, x) => n + (x.progress ?? 0), 0) / all.length), late: all.find((x) => x.late) }; };
 const flat = (rows: GanttRow[]): GanttRow[] => rows.flatMap((r) => [r, ...flat(r.children ?? [])]);
 
 /** 기간 계획 — 막대를 끌거나 화살표 키로 옮긴다 */
@@ -25,6 +27,7 @@ export function Roadmap() {
   const [scale, setScale] = useState<'day' | 'week' | 'month'>('day');
   const [open, setOpen] = useState<string | null>(null);
   const row = flat(plan).find((r) => r.id === open);
+  const total = row && sum(row);
   const late = flat(plan).filter((r) => r.late);
   const move = (id: string, range: { start: string; end: string }) => {
     const change = (rows: GanttRow[]): GanttRow[] => rows.map((r) => (r.id === id ? { ...r, ...range } : r.children ? { ...r, children: change(r.children) } : r));
@@ -42,8 +45,8 @@ export function Roadmap() {
       </div>
       <Panel open={row !== undefined} onOpenChange={(next) => { if (!next) setOpen(null); }} title={row?.name ?? '일'}>
         <div className="flex flex-col gap-space-24">
-          <DescriptionList><DescriptionItem label="시작">{row?.start ?? '—'}</DescriptionItem><DescriptionItem label="끝">{row?.end ?? '—'}</DescriptionItem><DescriptionItem label="늦음" tone={row?.late ? 'danger' : 'default'}>{row?.note ?? '없음'}</DescriptionItem></DescriptionList>
-          <Meter label="진행" value={row?.progress ?? 0} valueText={`${row?.progress ?? 0}%`} />
+          <DescriptionList><DescriptionItem label="시작">{total?.start}</DescriptionItem><DescriptionItem label="끝">{total?.end}</DescriptionItem><DescriptionItem label="늦음" tone={total?.late ? 'danger' : 'default'}>{total?.late?.note ?? '없음'}</DescriptionItem></DescriptionList>
+          <Meter label="진행" value={total?.done ?? 0} valueText={`${total?.done ?? 0}%`} />
           {row?.children && <List label="안에 든 일" padding="none">{row.children.map((r) => <ListItem key={r.id} title={r.name} meta={<Meta>{[r.start, r.end]}</Meta>} onClick={() => setOpen(r.id)} />)}</List>}
         </div>
       </Panel>

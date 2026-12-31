@@ -14,14 +14,14 @@
 ## 쓰는 법
 
 ```tsx
-<MessageField label="댓글" avatar={<Avatar size="l" />} hideSend onSend={(text) => add(text)}
+<MessageField label="댓글" avatar={<Avatar size="s" />} hideSend onSend={(text) => add(text)}
   actions={<IconButton label="파일 첨부" variant="ghost"><Paperclip /></IconButton>} />
 ```
 
 ## 규칙
 
 - Enter로 보내고 Shift+Enter로 줄을 바꾼다. 보낸 뒤 스스로 비운다.
-- 댓글은 `avatar`와 `hideSend`, 채팅은 보내기 버튼을 그대로 둔다. `actions`의 `IconButton`에는 크기를 적지 않는다.
+- 댓글은 `avatar`와 `hideSend` — 사진은 위의 댓글과 같은 크기로 두어 글이 한 줄에 맞게. 채팅은 보내기 버튼을 그대로 둔다. `actions`의 `IconButton`에는 크기를 적지 않는다.
 - 채팅 화면에서는 `Page`의 `bottom`, 상세 패널에서는 `Panel`의 `bottom`에 둔다.
 
 ## 함께 지키는 화면 규칙
